@@ -1,14 +1,14 @@
 {
     "dataset_dir": "webx",
     "dataset": "Web Server Log Dataset, organization-x (MIT)",
-    "generated": "2026-10-31T14:43:40",
+    "generated": "2026-11-04T13:14:38",
     "events": 223508,
     "events_by_source": {
         "web": 219174,
         "auth": 4332,
         "ssh": 2
     },
-    "alerts": 3,
+    "alerts": 2,
     "labelled_lines": {
         "dir_scan": 10866,
         "rce_shell": 19799,
@@ -116,15 +116,6 @@
         }
     },
     "per_alert_type": {
-        "unauthorized_auth_method": {
-            "alerts": 1,
-            "alerts_on_attack": 0,
-            "events_cited": 1,
-            "attack_events_cited": 0,
-            "severity": {
-                "high": 1
-            }
-        },
         "web_credential_compromise": {
             "alerts": 1,
             "alerts_on_attack": 0,

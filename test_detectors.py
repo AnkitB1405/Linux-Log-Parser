@@ -10,6 +10,7 @@ Run from the repo root:  python3 test_detectors.py
 """
 
 import collections
+import importlib
 import os
 from datetime import datetime
 
@@ -19,6 +20,10 @@ from parser.docker_parser import identify_event as identify_docker_event
 from parser.web_parser import identify_event as identify_web_event
 from parser.auth_parser import identify_event as identify_auth_event
 from parser import audit_parser
+from parser.event_schema import create_event
+import config
+from detectors.bruteforce import detect_bruteforce
+from detectors.auth_anomaly import detect_auth_anomaly
 from detectors.container_anomaly import detect_container_anomaly
 from detectors.container_escape import detect_container_escape, assess
 from detectors.registry import (run_detectors, rate_limit,
@@ -372,6 +377,61 @@ def check_rate_limit():
           f"distinct -> all kept, 12,005 -> {ALERT_CEILING} + overflow")
 
 
+def check_site_policy():
+    """
+    Site policy applies to this site's logs and to nothing else.
+
+    `unauthorized_auth_method` was the only false positive this engine
+    produced, and it produced one on every corpus it was not written for — 1
+    on AIT v2.1, 1 on org-x, 3 on org-y, 0 of them real — because
+    SANCTIONED_AUTH_METHODS stated a local choice as a universal fact.
+
+    The switch has to reach a detector that has ALREADY imported config, which
+    is why these are read at call time. Note this cannot be checked by running
+    config.py as a script: that creates a second module instance and the
+    detectors keep reading the first.
+    """
+
+    login = create_event(
+        timestamp=datetime(2026, 8, 19, 10, 0), log_source="ssh",
+        event_type="successful_login", username="shadow", source_ip="10.0.0.5",
+        details={"auth_method": "publickey"})
+
+    # the allowlist gates a root login that SUCCEEDED, which is the thing
+    # that is routine from a tailnet peer and alarming from anywhere else
+    root = [create_event(
+        timestamp=datetime(2026, 8, 19, 10, 0), log_source="ssh",
+        event_type="successful_login", username="root",
+        source_ip="100.112.185.127")]
+
+    assert config.SANCTIONED_AUTH_METHODS == {"password"}, (
+        "the homelab runs password auth only; that is the whole basis of the alert")
+    assert len(detect_auth_anomaly([login])) == 1, "publickey stopped raising locally"
+
+    # a tailnet peer logging in as root is expected here, so it is suppressed
+    local_root = [a for a in detect_bruteforce(root)
+                  if a["alert_type"] == "unknown_root_login"]
+    assert local_root == [], f"allowlisted root IP raised anyway: {local_root}"
+
+    config.foreign_logs()
+    try:
+        assert detect_auth_anomaly([login]) == [], (
+            "foreign_logs() did not reach the detector — a value was bound at "
+            "import instead of read at call time")
+        # the other two go the opposite way: with no basis to trust an address,
+        # nothing is suppressed
+        assert [a for a in detect_bruteforce(root)
+                if a["alert_type"] == "unknown_root_login"], (
+            "a foreign log still trusted this site's root allowlist")
+        assert config.EXPECTED_PRIVILEGE == {}
+    finally:
+        importlib.reload(config)
+
+    assert config.SANCTIONED_AUTH_METHODS == {"password"}, "reload did not restore policy"
+    print("OK  site policy: publickey raises here, is silent on a foreign log, "
+          "and the root allowlist stops being trusted")
+
+
 def main():
     events, errors = build_events()
 
@@ -425,6 +485,7 @@ def main():
     check_timestamps()
     check_docker()
     check_rate_limit()
+    check_site_policy()
 
 
 if __name__ == "__main__":

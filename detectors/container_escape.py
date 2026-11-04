@@ -7,9 +7,10 @@ what Portainer is. Alerting on the *state* means alerting on your own
 infrastructure forever, which is how a detector gets muted.
 
 So this alerts on what is NOT expected: findings that are not already on the
-allowlist for that container. Until retention exists (Phase 5) the allowlist is
-the baseline; after it, the allowlist becomes the seed and the baseline is
-learned.
+allowlist for that container. That allowlist is site policy — it names the
+owner's own containers — so it lives in config.py, and is empty for a log this
+site did not write. Until retention exists (Phase 5) it is the baseline; after
+it, the allowlist becomes the seed and the baseline is learned.
 
 Requires enrichment. `docker events` does not carry any of these fields —
 verified against 84 captured events, where Privileged, PidMode, Binds, CapAdd
@@ -35,18 +36,10 @@ SENSITIVE_PATHS = (
     "/var/lib/docker",
 )
 
+import config as site
+
 # Capabilities that hand back most of what the container gave up.
 DANGEROUS_CAPS = ("SYS_ADMIN", "SYS_PTRACE", "SYS_MODULE", "DAC_READ_SEARCH")
-
-# Expected findings per container, keyed on NAME rather than id: compose
-# destroys and recreates containers, so ids change on every `up` and an
-# id-keyed baseline would re-alert on every restart.
-#
-# Seeded from the homelab's containers as of 2026-08-23. A finding listed here
-# is known and deliberate; anything else on that container is new.
-ALLOWED = {
-    "portainer": {"docker_socket"},
-}
 
 
 def detect_container_escape(events):
@@ -58,15 +51,15 @@ def detect_container_escape(events):
         if event["event_type"] not in ("container_created", "container_started"):
             continue
 
-        config = event["details"].get("host_config")
+        host_config = event["details"].get("host_config")
 
         # Not enriched — the collector was not running, or this is an archived
         # capture. Absence of evidence, so say nothing.
-        if not config:
+        if not host_config:
             continue
 
         name = event["details"].get("name")
-        findings = assess(config) - ALLOWED.get(name, set())
+        findings = assess(host_config) - site.EXPECTED_PRIVILEGE.get(name, set())
 
         if not findings:
             continue

@@ -315,6 +315,42 @@ is the reason for Phase 11.
 
 ---
 
+## Site policy vs. detection logic
+
+`config.py` holds the claims that are true of **these three machines** and of
+nothing else. Three values live there, and all three were found to be wrong
+when pointed at someone else's logs:
+
+| Value | Claim | Why it is site policy |
+|---|---|---|
+| `SANCTIONED_AUTH_METHODS` | password auth only | A deliberate local choice. Most servers prefer keys. |
+| `KNOWN_ROOT_IPS` | three tailnet peers may be root | Addresses on the owner's tailnet, meaningless elsewhere |
+| `EXPECTED_PRIVILEGE` | Portainer may hold docker.sock | Keyed on the owner's own container names |
+
+`foreign_logs()` drops all three, and `evaluate.py` calls it before every run.
+Two of them become *more* sensitive — with no basis to trust an address or a
+container, nothing is suppressed — while the auth-method policy goes silent,
+because an unknown policy cannot be violated.
+
+**This was not tidiness.** `unauthorized_auth_method` was the only false
+positive the engine produced, and it produced one on every corpus it was not
+written for. Declaring the corpora foreign removed all five and raised alert
+precision on AIT v2.1 from 0.667 to 0.800 and on org-x from 0.333 to 0.500,
+with step recall unchanged on all three — no detection was traded for it.
+
+What is deliberately **not** in `config.py`: log formats, anything about Linux
+itself, and the expected readers of `/etc/shadow`. That last one is the useful
+counter-example — it names PAM helpers, `cron` and `run-parts`, it was measured
+against *AIT's* machines rather than the owner's, and it generalised unchanged.
+A value being an allowlist does not make it site policy; being a claim about
+this site does.
+
+Detectors read these names at call time, never binding them at import, so the
+switch reaches a module that is already loaded. The test covers that
+specifically, since it is the one way this silently stops working.
+
+---
+
 ## Known structural gaps
 
 - **No history.** `outputs/*.json` are overwritten each run, so nothing can be
@@ -322,8 +358,10 @@ is the reason for Phase 11.
   detection and real escape baselining.
 - **Batch only.** The whole file is read, then processed, then the program
   exits. Nothing follows a live log.
-- **Configuration is in code.** Thresholds, windows and two allowlists
-  (`KNOWN_ROOT_IPS`, `ALLOWED`) are literals across six detectors.
+- **Detection thresholds are in code.** Windows and severity bands are
+  literals in each detector. That is deliberate — a band is part of what a
+  detector *means*, and moving it away from the logic it governs makes both
+  harder to read. **Site policy is not**: see below.
 - **Every detector rescans the full list.** Fine at fixture volume, and 57,000
   lines/sec on real data, but unbounded for a long-running process.
 - **`container_escape` cannot fire yet.** It needs `docker inspect` enrichment

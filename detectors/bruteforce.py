@@ -1,10 +1,4 @@
-# Homelab addresses that legitimately log in as root. Tailnet peers — the
-# planned trust-tier work generalises this from three literals to a rule.
-KNOWN_ROOT_IPS = {
-    "100.112.185.127",
-    "100.89.181.9",
-    "100.110.185.112",
-}
+import config
 
 PAM_WINDOW = 180
 ROOT_WINDOW = 600
@@ -69,7 +63,7 @@ def detect_bruteforce(events):
 
         elif event_type == "successful_login":
 
-            if event["username"] == "root" and ip not in KNOWN_ROOT_IPS:
+            if event["username"] == "root" and ip not in config.KNOWN_ROOT_IPS:
 
                 alerts.append(build(
                     "monitor", "unknown_root_login", ip, [entry],

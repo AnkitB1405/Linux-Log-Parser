@@ -1,14 +1,12 @@
-# Authentication methods these hosts are configured to accept.
-#
-# The homelab, the laptop and the Metasploitable VM all run password
-# authentication only, deliberately — the password is a second factor against
-# someone who has physical access to the machine.
-#
-# So a *successful* login by any other method is not a configuration detail,
-# it means a credential exists that nobody installed on purpose. Writing a key
-# into ~/.ssh/authorized_keys is the standard way an intruder keeps access
-# after the original break-in, and it survives a password change.
-SANCTIONED_AUTH_METHODS = {"password"}
+"""
+A successful login by a method this site does not use.
+
+Not an intrusion *attempt* — a persistence indicator. The sanctioned methods
+are site policy and live in config.py, because stating them as a universal
+fact produced a false positive on every corpus this was not written for.
+"""
+
+import config
 
 
 def detect_auth_anomaly(events):
@@ -21,10 +19,12 @@ def detect_auth_anomaly(events):
             continue
 
         method = event["details"].get("auth_method")
+        sanctioned = config.SANCTIONED_AUTH_METHODS
 
-        # No captured method means a parser gap, not an intrusion — don't
-        # raise on the parser's own blind spot.
-        if method is None or method in SANCTIONED_AUTH_METHODS:
+        # Three ways this is not a finding: the site's policy is unknown, so
+        # nothing can violate it; no method was captured, which is a parser gap
+        # rather than an intrusion; or the method is one the site accepts.
+        if sanctioned is None or method is None or method in sanctioned:
             continue
 
         alerts.append({

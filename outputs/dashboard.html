@@ -61,7 +61,7 @@ footer a{color:var(--muted)}
     <p class="sub">Detection engine for a Linux homelab &mdash; five log sources
     normalised into one event stream that eleven detectors read. Pure standard
     library, no dependencies.</p>
-    <p class="stamp">generated 2026-10-31 14:54</p>
+    <p class="stamp">generated 2026-11-04 13:14</p>
   </header>
 
   <section class="tiles">
@@ -80,8 +80,8 @@ footer a{color:var(--muted)}
         but never cited is a detection miss needing a detector.</p>
 <div class="table-wrap"><table><thead><tr><th>dataset</th><th class="n">events</th><th class="n">labelled lines</th><th class="n">steps</th><th class="n">step recall</th><th class="n">alerts</th><th class="n">alert precision</th></tr></thead><tbody>
 <tr><td><b>ait</b><div class='sub'>AIT Log Data Set v1.1 (Landauer et al., 2022)</div></td><td class='n'>506,582</td><td class='n'>79,581</td><td class='n'>33/55</td><td class='n'>0.600</td><td class='n'>52</td><td class='n good'>1.000</td></tr>
-<tr><td><b>ait2</b><div class='sub'>AIT Log Data Set v2.1 (Landauer et al., 2023)</div></td><td class='n'>416,365</td><td class='n'>1,369,978</td><td class='n'>8/21</td><td class='n'>0.381</td><td class='n'>6</td><td class='n fair'>0.667</td></tr>
-<tr><td><b>webx</b><div class='sub'>Web Server Log Dataset, organization-x (MIT)</div></td><td class='n'>223,508</td><td class='n'>31,054</td><td class='n'>1/10</td><td class='n'>0.100</td><td class='n'>3</td><td class='n poor'>0.333</td></tr>
+<tr><td><b>ait2</b><div class='sub'>AIT Log Data Set v2.1 (Landauer et al., 2023)</div></td><td class='n'>416,365</td><td class='n'>1,369,978</td><td class='n'>8/21</td><td class='n'>0.381</td><td class='n'>5</td><td class='n good'>0.800</td></tr>
+<tr><td><b>webx</b><div class='sub'>Web Server Log Dataset, organization-x (MIT)</div></td><td class='n'>223,508</td><td class='n'>31,054</td><td class='n'>1/10</td><td class='n'>0.100</td><td class='n'>2</td><td class='n fair'>0.500</td></tr>
 </tbody></table></div>
 <h2>Per detector</h2>
 <h3>ait</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
@@ -93,7 +93,6 @@ footer a{color:var(--muted)}
 <tr><td class='mono'>alert_flood</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 </tbody></table></div>
 <h3>ait2</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>unauthorized_auth_method</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
 <tr><td class='mono'>web_scanning</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
 <tr><td class='mono'>web_auth_bruteforce</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_credential_compromise</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
@@ -101,7 +100,6 @@ footer a{color:var(--muted)}
 <tr><td class='mono'>sensitive_command</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 </tbody></table></div>
 <h3>webx</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>unauthorized_auth_method</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
 <tr><td class='mono'>web_credential_compromise</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
 <tr><td class='mono'>web_server_errors</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 </tbody></table></div>

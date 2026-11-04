@@ -53,6 +53,7 @@ import os
 import sys
 from datetime import datetime
 
+import config
 from detectors.registry import run_detectors
 from outputs.persistence import save
 from parser import audit_parser, auth_parser, envelope, ssh_parser, web_parser
@@ -416,6 +417,12 @@ DATASETS = {
 
 
 def main(directory):
+
+    # None of these corpora are this site's machines, so none of this site's
+    # policy applies to them. Without this the engine asserts the owner's
+    # password-only rule against servers that chose key authentication, which
+    # was the only false positive it produced on all three foreign datasets.
+    config.foreign_logs()
 
     events, truth, coverage = build(directory)
 
