@@ -43,6 +43,7 @@ tr:last-child td{border-bottom:0}
 .mono{font-family:var(--mono);font-size:12.5px}
 .muted{color:var(--muted);font-size:12.5px}
 .good{color:var(--good);font-weight:600}
+.poor{color:var(--high);font-weight:600} .fair{color:var(--medium);font-weight:600}
 tr.miss td{opacity:.62}
 tr.hit td:first-child{box-shadow:inset 2px 0 0 var(--good)}
 .pill{display:inline-block;font-size:11px;font-family:var(--mono);
@@ -60,7 +61,7 @@ footer a{color:var(--muted)}
     <p class="sub">Detection engine for a Linux homelab &mdash; five log sources
     normalised into one event stream that eleven detectors read. Pure standard
     library, no dependencies.</p>
-    <p class="stamp">generated 2026-10-29 21:28</p>
+    <p class="stamp">generated 2026-10-31 14:54</p>
   </header>
 
   <section class="tiles">
@@ -78,28 +79,31 @@ footer a{color:var(--muted)}
         parser consumed is a coverage ceiling needing a parser, a line parsed
         but never cited is a detection miss needing a detector.</p>
 <div class="table-wrap"><table><thead><tr><th>dataset</th><th class="n">events</th><th class="n">labelled lines</th><th class="n">steps</th><th class="n">step recall</th><th class="n">alerts</th><th class="n">alert precision</th></tr></thead><tbody>
-<tr><td><b>ait</b></td><td class='n'>506,582</td><td class='n'>79,581</td><td class='n'>33/55</td><td class='n'>0.600</td><td class='n'>77</td><td class='n good'>1.000</td></tr>
-<tr><td><b>ait2</b></td><td class='n'>416,365</td><td class='n'>1,369,978</td><td class='n'>8/21</td><td class='n'>0.381</td><td class='n'>6</td><td class='n good'>0.667</td></tr>
-<tr><td><b>webx</b></td><td class='n'>4,171</td><td class='n'>604</td><td class='n'>0/2</td><td class='n'>0.000</td><td class='n'>1</td><td class='n good'>0.000</td></tr>
+<tr><td><b>ait</b><div class='sub'>AIT Log Data Set v1.1 (Landauer et al., 2022)</div></td><td class='n'>506,582</td><td class='n'>79,581</td><td class='n'>33/55</td><td class='n'>0.600</td><td class='n'>52</td><td class='n good'>1.000</td></tr>
+<tr><td><b>ait2</b><div class='sub'>AIT Log Data Set v2.1 (Landauer et al., 2023)</div></td><td class='n'>416,365</td><td class='n'>1,369,978</td><td class='n'>8/21</td><td class='n'>0.381</td><td class='n'>6</td><td class='n fair'>0.667</td></tr>
+<tr><td><b>webx</b><div class='sub'>Web Server Log Dataset, organization-x (MIT)</div></td><td class='n'>223,508</td><td class='n'>31,054</td><td class='n'>1/10</td><td class='n'>0.100</td><td class='n'>3</td><td class='n poor'>0.333</td></tr>
 </tbody></table></div>
 <h2>Per detector</h2>
 <h3>ait</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>webshell_command</td><td class='n'>70</td><td class='n'>70</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
+<tr><td class='mono'>webshell_command</td><td class='n'>44</td><td class='n'>44</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_scanning</td><td class='n'>2</td><td class='n'>2</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_auth_bruteforce</td><td class='n'>2</td><td class='n'>2</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_credential_compromise</td><td class='n'>2</td><td class='n'>2</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>slow_bruteforce</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>0.993</td></tr>
+<tr><td class='mono'>alert_flood</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 </tbody></table></div>
 <h3>ait2</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>unauthorized_auth_method</td><td class='n'>1</td><td class='n'>0</td><td class='n '>0.000</td><td class='n'>0.000</td></tr>
-<tr><td class='mono'>web_scanning</td><td class='n'>1</td><td class='n'>0</td><td class='n '>0.000</td><td class='n'>0.000</td></tr>
+<tr><td class='mono'>unauthorized_auth_method</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
+<tr><td class='mono'>web_scanning</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
 <tr><td class='mono'>web_auth_bruteforce</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_credential_compromise</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_server_errors</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>sensitive_command</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 </tbody></table></div>
 <h3>webx</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>unauthorized_auth_method</td><td class='n'>1</td><td class='n'>0</td><td class='n '>0.000</td><td class='n'>0.000</td></tr>
+<tr><td class='mono'>unauthorized_auth_method</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
+<tr><td class='mono'>web_credential_compromise</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
+<tr><td class='mono'>web_server_errors</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 </tbody></table></div>
 <h2>Where recall is lost</h2>
 <p class="sub">Attack steps with the most labelled lines.
@@ -108,7 +112,7 @@ footer a{color:var(--muted)}
         A coverage of 1.0 with recall 0.0 means the lines were read and nothing
         fired &mdash; that is a detector gap, not a parser one.</p>
 <h3>ait</h3><div class="table-wrap"><table><thead><tr><th>attack step</th><th class="n">labelled</th><th class="n">parsed</th><th class="n">cited</th><th class="n">coverage</th><th class="n">recall</th></tr></thead><tbody>
-<tr class='hit'><td class='mono'>nikto</td><td class='n'>26,276</td><td class='n'>26,276</td><td class='n'>294</td><td class='n'>1.000</td><td class='n'>0.011</td></tr>
+<tr class='hit'><td class='mono'>nikto</td><td class='n'>26,276</td><td class='n'>26,276</td><td class='n'>174</td><td class='n'>1.000</td><td class='n'>0.007</td></tr>
 <tr class='miss'><td class='mono'>webshell-ifconfig</td><td class='n'>14,403</td><td class='n'>102</td><td class='n'>0</td><td class='n'>0.007</td><td class='n'>0.000</td></tr>
 <tr class='hit'><td class='mono'>mail-curl</td><td class='n'>3,505</td><td class='n'>60</td><td class='n'>4</td><td class='n'>0.017</td><td class='n'>0.067</td></tr>
 <tr class='miss'><td class='mono'>upload</td><td class='n'>3,501</td><td class='n'>74</td><td class='n'>0</td><td class='n'>0.021</td><td class='n'>0.000</td></tr>
@@ -124,9 +128,9 @@ footer a{color:var(--muted)}
 <tr class='hit'><td class='mono'>webshell-ls-home</td><td class='n'>1,467</td><td class='n'>11</td><td class='n'>2</td><td class='n'>0.007</td><td class='n'>0.182</td></tr>
 </tbody></table></div>
 <h3>ait2</h3><div class="table-wrap"><table><thead><tr><th>attack step</th><th class="n">labelled</th><th class="n">parsed</th><th class="n">cited</th><th class="n">coverage</th><th class="n">recall</th></tr></thead><tbody>
-<tr class='hit'><td class='mono'>foothold</td><td class='n'>412,779</td><td class='n'>412,173</td><td class='n'>815</td><td class='n'>0.999</td><td class='n'>0.002</td></tr>
-<tr class='hit'><td class='mono'>attacker_http</td><td class='n'>412,167</td><td class='n'>412,167</td><td class='n'>815</td><td class='n'>1.000</td><td class='n'>0.002</td></tr>
-<tr class='hit'><td class='mono'>dirb</td><td class='n'>407,351</td><td class='n'>407,351</td><td class='n'>810</td><td class='n'>1.000</td><td class='n'>0.002</td></tr>
+<tr class='hit'><td class='mono'>foothold</td><td class='n'>412,779</td><td class='n'>412,173</td><td class='n'>640</td><td class='n'>0.999</td><td class='n'>0.002</td></tr>
+<tr class='hit'><td class='mono'>attacker_http</td><td class='n'>412,167</td><td class='n'>412,167</td><td class='n'>640</td><td class='n'>1.000</td><td class='n'>0.002</td></tr>
+<tr class='hit'><td class='mono'>dirb</td><td class='n'>407,351</td><td class='n'>407,351</td><td class='n'>635</td><td class='n'>1.000</td><td class='n'>0.002</td></tr>
 <tr class='miss'><td class='mono'>dnsteal</td><td class='n'>44,018</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
 <tr class='miss'><td class='mono'>attacker</td><td class='n'>44,018</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
 <tr class='miss'><td class='mono'>dnsteal-received</td><td class='n'>44,016</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
@@ -140,8 +144,16 @@ footer a{color:var(--muted)}
 <tr class='miss'><td class='mono'>webshell_cmd</td><td class='n'>23</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0.739</td><td class='n'>0.000</td></tr>
 </tbody></table></div>
 <h3>webx</h3><div class="table-wrap"><table><thead><tr><th>attack step</th><th class="n">labelled</th><th class="n">parsed</th><th class="n">cited</th><th class="n">coverage</th><th class="n">recall</th></tr></thead><tbody>
-<tr class='miss'><td class='mono'>rce_shell</td><td class='n'>385</td><td class='n'>385</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>dir_scan</td><td class='n'>219</td><td class='n'>219</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='hit'><td class='mono'>rce_shell</td><td class='n'>19,799</td><td class='n'>19,799</td><td class='n'>6</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>dir_scan</td><td class='n'>10,866</td><td class='n'>10,866</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>sql_injection_attempt</td><td class='n'>167</td><td class='n'>166</td><td class='n'>0</td><td class='n'>0.994</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>rce_read_file</td><td class='n'>135</td><td class='n'>135</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>remote_code</td><td class='n'>54</td><td class='n'>54</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>cross_site_scripting</td><td class='n'>16</td><td class='n'>16</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>rce_java</td><td class='n'>9</td><td class='n'>9</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>file_inclusion</td><td class='n'>5</td><td class='n'>5</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>shell_execution</td><td class='n'>2</td><td class='n'>2</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>unkown_sync</td><td class='n'>1</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
 </tbody></table></div>
 <h2>Sources in the last run</h2><div class="table-wrap"><table><thead><tr><th>source</th><th class="n">events</th><th class="n">event types</th></tr></thead><tbody>
 <tr><td class='mono'>docker</td><td class='n'>84</td><td class='n'>13</td></tr>
@@ -177,10 +189,10 @@ footer a{color:var(--muted)}
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>container_exec</td><td class='mono'>lp-web</td><td class='muted'>confirm this exec was expected</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>credential_compromise</td><td class='mono'>192.0.2.20</td><td class='muted'>verify login</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>privilege_recon</td><td class='mono'>intern</td><td class='muted'>confirm who was testing their privileges</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user01</td><td class='muted'>monitor</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user02</td><td class='muted'>monitor</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user03</td><td class='muted'>monitor</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>engineer</td><td class='muted'>monitor</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user01</td><td class='muted'>verify these logins were expected</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user02</td><td class='muted'>verify these logins were expected</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user03</td><td class='muted'>verify these logins were expected</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>engineer</td><td class='muted'>verify these logins were expected</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>slow_bruteforce</td><td class='mono'>192.0.2.20</td><td class='muted'>monitor</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>web_server_errors</td><td class='mono'>198.51.100.9</td><td class='muted'>repeated 5xx from one address — check whether input is breaking the app</td></tr>
 </tbody></table></div>

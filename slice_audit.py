@@ -29,7 +29,6 @@ import io
 import re
 import sys
 import zipfile
-import zlib
 
 import fetch_ait
 
@@ -53,27 +52,8 @@ def label_lines(host):
     """Stream the label rows for a host's audit.log."""
 
     entry = fetch_ait.index()[f"labels/{host}/audit/audit.zip"]
-    inner = fetch_ait.nested_index(entry)["audit.log"]
-    method, compressed, _usize, _local = inner
 
-    base = fetch_ait.data_offset(inner)
-    stream = zlib.decompressobj(-15) if method == 8 else None
-    carry = ""
-    done = 0
-
-    while done < compressed:
-        size = min(8_000_000, compressed - done)
-        raw = fetch_ait.fetch(base + done, base + done + size - 1)
-        done += size
-
-        text = (stream.decompress(raw) if stream else raw).decode("utf-8", "replace")
-        carry += text
-        *ready, carry = carry.split("\n")
-
-        yield from ready
-
-    if carry:
-        yield carry
+    return fetch_ait.stream_lines(fetch_ait.nested_index(entry)["audit.log"])
 
 
 def data_lines(path):

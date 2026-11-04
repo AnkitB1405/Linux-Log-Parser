@@ -1,7 +1,7 @@
 {
     "dataset_dir": "ait2",
-    "dataset": "AIT Log Data Set v1.1 (Landauer et al., 2022)",
-    "generated": "2026-10-28T23:56:05",
+    "dataset": "AIT Log Data Set v2.1 (Landauer et al., 2023)",
+    "generated": "2026-10-31T14:43:31",
     "events": 416365,
     "events_by_source": {
         "audit": 1539,
@@ -12,8 +12,8 @@
     "alerts": 6,
     "labelled_lines": {
         "dnsteal": 44018,
-        "dnsteal-received": 44016,
         "attacker": 44018,
+        "dnsteal-received": 44016,
         "foothold": 412779,
         "traceroute": 4,
         "dns_scan": 414,
@@ -48,13 +48,20 @@
         "escalated_sudo_session": 6
     },
     "unrouted_lines": {
-        "data-inet-firewall-logs-dnsmasq.log": 133216,
-        "data-monitoring-logs-logstash-intranet-server-2022-01-18-system.cpu.log": 92,
-        "data-vpn-logs-openvpn.log": 56
+        "data-inet-firewall-logs-dnsmasq.log": 240582,
+        "data-monitoring-logs-logstash-intranet-server-2022-01-18-system.cpu.log": 1920,
+        "data-vpn-logs-openvpn.log": 7299
     },
     "parsers_not_disjoint": 0,
     "per_step": {
         "dnsteal": {
+            "labelled": 44018,
+            "parsed": 0,
+            "cited": 0,
+            "coverage": 0.0,
+            "recall": null
+        },
+        "attacker": {
             "labelled": 44018,
             "parsed": 0,
             "cited": 0,
@@ -68,17 +75,10 @@
             "coverage": 0.0,
             "recall": null
         },
-        "attacker": {
-            "labelled": 44018,
-            "parsed": 0,
-            "cited": 0,
-            "coverage": 0.0,
-            "recall": null
-        },
         "foothold": {
             "labelled": 412779,
             "parsed": 412173,
-            "cited": 815,
+            "cited": 640,
             "coverage": 0.999,
             "recall": 0.002
         },
@@ -141,14 +141,14 @@
         "attacker_http": {
             "labelled": 412167,
             "parsed": 412167,
-            "cited": 815,
+            "cited": 640,
             "coverage": 1.0,
             "recall": 0.002
         },
         "dirb": {
             "labelled": 407351,
             "parsed": 407351,
-            "cited": 810,
+            "cited": 635,
             "coverage": 1.0,
             "recall": 0.002
         },

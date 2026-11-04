@@ -112,13 +112,14 @@ def build():
             total = ev.get("steps_total", 0)
 
             doc.append(
-                f"<tr><td><b>{html.escape(ev['_name'])}</b></td>"
+                f"<tr><td><b>{html.escape(ev['_name'])}</b>"
+                f"<div class='sub'>{html.escape(ev.get('dataset', ''))}</div></td>"
                 f"<td class='n'>{ev.get('events', 0):,}</td>"
                 f"<td class='n'>{sum(ev.get('labelled_lines', {}).values()):,}</td>"
                 f"<td class='n'>{detected}/{total}</td>"
                 f"<td class='n'>{pct(ev.get('step_recall'))}</td>"
                 f"<td class='n'>{raised:,}</td>"
-                f"<td class='n good'>{pct(precision)}</td></tr>")
+                f"<td class='n {grade(precision)}'>{pct(precision)}</td></tr>")
 
         doc.append("</tbody></table></div>")
 
@@ -142,7 +143,7 @@ def build():
                     f"<tr><td class='mono'>{html.escape(name)}</td>"
                     f"<td class='n'>{row['alerts']:,}</td>"
                     f"<td class='n'>{row['alerts_on_attack']:,}</td>"
-                    f"<td class='n {'good' if ap == 1 else ''}'>{pct(ap)}</td>"
+                    f"<td class='n {grade(ap)}'>{pct(ap)}</td>"
                     f"<td class='n'>{pct(epr)}</td></tr>")
             doc.append("</tbody></table></div>")
 
@@ -222,6 +223,15 @@ def build():
           f"{len(evaluations)} evaluation run(s)")
 
 
+def grade(value):
+    """Colour a precision figure by what it actually says, not by hope."""
+
+    if value is None:
+        return ""
+
+    return "good" if value >= 0.8 else "fair" if value >= 0.5 else "poor"
+
+
 def tile(value, label, flavour=""):
     shown = f"{value:,}" if isinstance(value, int) else value
 
@@ -274,6 +284,7 @@ tr:last-child td{border-bottom:0}
 .mono{font-family:var(--mono);font-size:12.5px}
 .muted{color:var(--muted);font-size:12.5px}
 .good{color:var(--good);font-weight:600}
+.poor{color:var(--high);font-weight:600} .fair{color:var(--medium);font-weight:600}
 tr.miss td{opacity:.62}
 tr.hit td:first-child{box-shadow:inset 2px 0 0 var(--good)}
 .pill{display:inline-block;font-size:11px;font-family:var(--mono);

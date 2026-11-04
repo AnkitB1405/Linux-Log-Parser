@@ -36,13 +36,43 @@ DETECTORS = [
 
 # No single detector may drown out the rest. Measured on real production
 # auth.log: session_anomaly emitted 318,116 alerts in one run, 98.5% of
-# everything the engine said, burying 4,809 correct brute-force alerts. The
-# root cause was fixed in that detector, but a detector able to flood at all
-# is an architectural gap — any future rule can make the same mistake, and an
-# analyst only ever sees the flood.
-ALERT_CAP = 50
+# everything the engine said, burying 4,809 correct brute-force alerts.
+#
+# That flood was 318,116 copies of ONE finding, and collapsing identical
+# content is what fixes it — org-y's 10.4M-line corpus now yields a single
+# short_session alert where it once yielded 318,116.
+#
+# A per-type cap was tried on top of that and is gone, because on real data
+# it only ever destroyed true positives. AIT's 70 distinct webshell commands
+# lost their last 20 and step recall fell 0.600 -> 0.527. Org-y's 1,802
+# distinct behaviour anomalies — every single one a labelled attack — lost
+# 1,752, and dir_scan's only citation went with them: step recall 0.300 ->
+# 0.200 from suppression alone. Volume is not a defect on a corpus that size,
+# and a cap tight enough to catch a bad detector is tight enough to delete
+# the findings of a good one.
+#
+# What remains is a ceiling on total output, set where it cannot touch a real
+# result: org-y's full run is 5,076 alerts. It exists so a future detector
+# cannot emit unbounded output, not to improve precision.
+ALERT_CEILING = 10_000
 
 SEVERITY_RANK = {"high": 0, "medium": 1, "monitor": 2}
+
+# Fields that differ between two reports of the same finding. Everything else
+# is content, and two alerts agreeing on all of it say the same thing twice.
+VOLATILE_FIELDS = {"timestamp", "event_ids", "recommended_action"}
+
+# Suppression may cut rows an analyst reads. It may NOT destroy evidence the
+# engine already holds, so a summary row carries event ids from what was
+# dropped, sampled across the whole group rather than taken off its front.
+FLOOD_SAMPLE = 200          # alerts drawn from the dropped set
+FLOOD_EVIDENCE = 2_000      # hard ceiling on ids one summary carries
+
+
+def rank(alert):
+    """Worst severity first, then earliest."""
+
+    return (SEVERITY_RANK.get(alert["severity"], 9), alert["timestamp"])
 
 
 def run_detectors(events):
@@ -56,18 +86,52 @@ def run_detectors(events):
     return rate_limit(alerts)
 
 
-def rate_limit(alerts, cap=ALERT_CAP):
+def collapse(group):
+    """One alert per distinct content, worst severity and earliest first."""
+
+    group.sort(key=rank)
+
+    distinct, seen = [], set()
+
+    for alert in group:
+        key = tuple(sorted(
+            (field, str(value)) for field, value in alert.items()
+            if field not in VOLATILE_FIELDS))
+
+        if key not in seen:
+            seen.add(key)
+            distinct.append(alert)
+
+    return distinct
+
+
+def summarise(service, dropped, note):
     """
-    Cap alerts per type, replacing the excess with one summary.
+    One row standing in for everything suppressed, evidence included.
 
     The summary is itself a finding: a rule firing thousands of times means
     either an attack at a scale worth naming, or a rule that is wrong. Both
     are things an analyst needs told, and neither is served by ten thousand
-    identical rows.
-
-    Severity ordering decides what survives, so a cap never discards a `high`
-    in favour of a `monitor`.
+    identical rows. It carries ids sampled across the whole dropped set, so
+    nothing suppressed becomes unreachable.
     """
+
+    stride = max(1, len(dropped) // FLOOD_SAMPLE)
+
+    return {
+        "severity": min(dropped, key=rank)["severity"],
+        "alert_type": "alert_flood",
+        "service": service,
+        "suppressed": len(dropped),
+        "timestamp": max(a["timestamp"] for a in dropped),
+        "event_ids": [i for alert in dropped[::stride]
+                      for i in (alert.get("event_ids") or [])][:FLOOD_EVIDENCE],
+        "recommended_action": note,
+    }
+
+
+def rate_limit(alerts, ceiling=ALERT_CEILING):
+    """Collapse repeated findings, then hold total output under the ceiling."""
 
     grouped = {}
 
@@ -78,26 +142,30 @@ def rate_limit(alerts, cap=ALERT_CAP):
 
     for kind, group in grouped.items():
 
-        if len(group) <= cap:
-            kept.extend(group)
+        distinct = collapse(group)
+        kept.extend(distinct)
+
+        if len(distinct) == len(group):
             continue
 
-        group.sort(key=lambda a: (SEVERITY_RANK.get(a["severity"], 9),
-                                  a["timestamp"]))
-        kept.extend(group[:cap])
+        surviving = {id(a) for a in distinct}
 
-        worst = group[0]
-        kept.append({
-            "severity": worst["severity"],
-            "alert_type": "alert_flood",
-            "service": kind,
-            "alerts_total": len(group),
-            "suppressed": len(group) - cap,
-            "timestamp": max(a["timestamp"] for a in group),
-            "event_ids": worst.get("event_ids", [])[:20],
-            "recommended_action":
-            f"{kind} fired {len(group):,} times — confirm an attack at that "
-            f"scale, or that the rule is not misfiring",
-        })
+        kept.append(summarise(
+            kind,
+            [a for a in group if id(a) not in surviving],
+            f"{kind} reported the same finding {len(group):,} times — confirm "
+            f"an attack at that scale, or that the rule is not misfiring"))
 
-    return kept
+    if len(kept) <= ceiling:
+        return kept
+
+    # Last resort. Severity ordering decides what survives, so this never
+    # discards a `high` in favour of a `monitor`.
+    kept.sort(key=rank)
+
+    return kept[:ceiling] + [summarise(
+        "all detectors",
+        kept[ceiling:],
+        f"{len(kept):,} alerts in one run is past the {ceiling:,} ceiling — "
+        f"a detector is almost certainly misfiring; fix it rather than "
+        f"reading this")]

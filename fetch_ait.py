@@ -7,6 +7,7 @@ index can be read for a few hundred KB, and any single member fetched by its
 recorded offset.
 
     python3 fetch_ait.py list                      # every file in the archive
+    python3 fetch_ait.py head <substring> [MB]     # peek inside a deflated member
     python3 fetch_ait.py get mail.cup.com ait/      # one host's logs and labels
 
 Dataset: Landauer, M., Skopik, F., Frank, M., Hotwagner, W., Wurzenberger, M.,
@@ -51,6 +52,42 @@ def fetch(start, end):
         return response.read()
 
 
+def parse_directory(blob, base=0):
+    """
+    Central-directory bytes -> {name: (compression, csize, usize, offset)}.
+
+    `base` is the absolute offset of the zip's first byte, which is zero for
+    the archive itself and non-zero for a zip stored inside it — member offsets
+    are recorded relative to their own container.
+    """
+
+    entries, position = {}, 0
+
+    while position < len(blob) - 46:
+        if blob[position:position + 4] != b"PK\x01\x02":
+            break
+
+        compression, = struct.unpack("<H", blob[position + 10:position + 12])
+        compressed, uncompressed = struct.unpack("<II", blob[position + 20:position + 28])
+        name_len, extra_len, comment_len = struct.unpack(
+            "<HHH", blob[position + 28:position + 34])
+        local_offset, = struct.unpack("<I", blob[position + 42:position + 46])
+        name = blob[position + 46:position + 46 + name_len].decode("utf-8", "replace")
+
+        entries[name] = (compression, compressed, uncompressed, base + local_offset)
+        position += 46 + name_len + extra_len + comment_len
+
+    return entries
+
+
+def locate_directory(tail):
+    """(size, offset) of the central directory, from a zip's trailing bytes."""
+
+    marker = tail.rfind(b"PK\x05\x06")
+
+    return struct.unpack("<II", tail[marker + 12:marker + 20])
+
+
 def index():
     """Every member as name -> (compression, compressed, uncompressed, offset)."""
 
@@ -59,23 +96,10 @@ def index():
         size = int(response.headers["Content-Length"])
 
     tail = fetch(size - 200_000, size - 1)
-    marker = tail.rfind(b"PK\x05\x06")
-    directory_size, directory_offset = struct.unpack("<II", tail[marker + 12:marker + 20])
-    directory = fetch(directory_offset, directory_offset + directory_size - 1)
+    directory_size, directory_offset = locate_directory(tail)
 
-    entries, position = {}, 0
-    while position < len(directory) - 46:
-        if directory[position:position + 4] != b"PK\x01\x02":
-            break
-        compression, = struct.unpack("<H", directory[position + 10:position + 12])
-        compressed, uncompressed = struct.unpack("<II", directory[position + 20:position + 28])
-        name_len, extra_len, comment_len = struct.unpack("<HHH", directory[position + 28:position + 34])
-        local_offset, = struct.unpack("<I", directory[position + 42:position + 46])
-        name = directory[position + 46:position + 46 + name_len].decode("utf-8", "replace")
-        entries[name] = (compression, compressed, uncompressed, local_offset)
-        position += 46 + name_len + extra_len + comment_len
-
-    return entries
+    return parse_directory(
+        fetch(directory_offset, directory_offset + directory_size - 1))
 
 
 def extract(name, entry, outdir):
@@ -127,52 +151,51 @@ def nested_index(entry):
 
     base = data_offset(entry)
     tail = fetch(base + compressed - 200_000, base + compressed - 1)
-    marker = tail.rfind(b"PK\x05\x06")
-    directory_size, directory_offset = struct.unpack("<II", tail[marker + 12:marker + 20])
-    blob = fetch(base + directory_offset,
-                 base + directory_offset + directory_size - 1)
+    directory_size, directory_offset = locate_directory(tail)
 
-    entries, position = {}, 0
-
-    while position < len(blob) - 46:
-        if blob[position:position + 4] != b"PK\x01\x02":
-            break
-        compression, = struct.unpack("<H", blob[position + 10:position + 12])
-        csize, usize = struct.unpack("<II", blob[position + 20:position + 28])
-        name_len, extra_len, comment_len = struct.unpack(
-            "<HHH", blob[position + 28:position + 34])
-        local, = struct.unpack("<I", blob[position + 42:position + 46])
-        name = blob[position + 46:position + 46 + name_len].decode("utf-8", "replace")
-        entries[name] = (compression, csize, usize, base + local)
-        position += 46 + name_len + extra_len + comment_len
-
-    return entries
+    return parse_directory(
+        fetch(base + directory_offset,
+              base + directory_offset + directory_size - 1),
+        base=base)
 
 
-def head(entry, megabytes=8):
+def stream_text(entry, megabytes=None):
     """
-    Inflate the first few MB of a deflated member without fetching all of it.
+    Yield decoded chunks of a member without holding it in memory.
 
-    AIT's audit.log is a single 4.3 GB deflate stream compressed to 542 MB.
-    Nothing can seek into it — but a prefix of the stream inflates fine, which
-    is enough to learn the record format and sample real lines. Reaching a
-    specific point in time means streaming the whole thing; that is a separate,
-    much heavier operation.
+    AIT's audit.log is a single 12.4 GB deflate stream compressed to 542 MB.
+    Nothing can seek into it, but it inflates fine a chunk at a time — pass
+    `megabytes` to stop after a prefix, omit it to walk the whole thing.
     """
 
     method, compressed, _uncompressed, _local = entry
-
-    if method != 8:
-        raise ValueError("member is not deflated")
-
     base = data_offset(entry)
-    want = min(int(megabytes * 1e6), compressed)
-    raw = fetch(base, base + want - 1)
+    want = min(int(megabytes * 1e6), compressed) if megabytes else compressed
 
-    stream = zlib.decompressobj(-15)
-    out = stream.decompress(raw)
+    stream = zlib.decompressobj(-15) if method == 8 else None
+    done = 0
 
-    return out.decode("utf-8", "replace"), want
+    while done < want:
+        size = min(8_000_000, want - done)
+        raw = fetch(base + done, base + done + size - 1)
+        done += size
+
+        yield (stream.decompress(raw) if stream else raw).decode("utf-8", "replace")
+
+
+def stream_lines(entry, megabytes=None):
+    """Whole lines from a member, streamed. Partial trailing chunk carried over."""
+
+    carry = ""
+
+    for chunk in stream_text(entry, megabytes):
+        carry += chunk
+        *ready, carry = carry.split("\n")
+
+        yield from ready
+
+    if carry:
+        yield carry
 
 
 def save_stored(entry, path, chunk_mb=16):
@@ -188,7 +211,7 @@ def save_stored(entry, path, chunk_mb=16):
     method, compressed, _uncompressed, _local = entry
 
     if method != 0:
-        raise ValueError("member is deflated; use head() or extract() instead")
+        raise ValueError("member is deflated; use stream_text() or extract() instead")
 
     base = data_offset(entry)
     step = int(chunk_mb * 1e6)
@@ -211,6 +234,15 @@ if __name__ == "__main__":
     if command == "list":
         for name in sorted(entries):
             print(f"  {entries[name][2] / 1e6:8.2f} MB  {name}")
+
+    elif command == "head":
+        pattern = sys.argv[2]
+        entries = index()
+        name = next(n for n in sorted(entries) if pattern in n)
+        megabytes = float(sys.argv[3]) if len(sys.argv) > 3 else 4
+        text = "".join(stream_text(entries[name], megabytes))
+        print(f"  {name}: {megabytes} MB compressed -> {len(text) / 1e6:.1f} MB")
+        print("\n".join(text.splitlines()[:20]))
 
     elif command == "get":
         pattern = sys.argv[2]

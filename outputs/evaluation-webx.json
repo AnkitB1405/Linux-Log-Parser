@@ -1,38 +1,118 @@
 {
     "dataset_dir": "webx",
-    "dataset": "AIT Log Data Set v1.1 (Landauer et al., 2022)",
-    "generated": "2026-10-28T23:56:05",
-    "events": 4171,
+    "dataset": "Web Server Log Dataset, organization-x (MIT)",
+    "generated": "2026-10-31T14:43:40",
+    "events": 223508,
     "events_by_source": {
-        "web": 3991,
-        "auth": 178,
+        "web": 219174,
+        "auth": 4332,
         "ssh": 2
     },
-    "alerts": 1,
+    "alerts": 3,
     "labelled_lines": {
-        "dir_scan": 219,
-        "rce_shell": 385
+        "dir_scan": 10866,
+        "rce_shell": 19799,
+        "sql_injection_attempt": 167,
+        "rce_read_file": 135,
+        "cross_site_scripting": 16,
+        "remote_code": 54,
+        "file_inclusion": 5,
+        "rce_java": 9,
+        "shell_execution": 2,
+        "unkown_sync": 1
     },
     "parsed_lines": {
-        "dir_scan": 219,
-        "rce_shell": 385
+        "dir_scan": 10866,
+        "rce_shell": 19799,
+        "sql_injection_attempt": 166,
+        "rce_read_file": 135,
+        "cross_site_scripting": 16,
+        "remote_code": 54,
+        "file_inclusion": 5,
+        "rce_java": 9,
+        "shell_execution": 2
     },
-    "unrouted_lines": {},
+    "unrouted_lines": {
+        "data-organization-x-log-syslog": 18,
+        "data-organization-x-log-syslog.1.syslog": 86,
+        "data-organization-x-log-syslog.2.gz.syslog": 83,
+        "data-organization-x-log-syslog.3.gz.syslog": 83,
+        "data-organization-x-log-syslog.4.gz.syslog": 83,
+        "data-organization-x-log-syslog.5.gz.syslog": 86,
+        "data-organization-x-log-syslog.6.gz.syslog": 468,
+        "data-organization-x-log-syslog.7.gz.syslog": 91
+    },
     "parsers_not_disjoint": 0,
     "per_step": {
         "dir_scan": {
-            "labelled": 219,
-            "parsed": 219,
+            "labelled": 10866,
+            "parsed": 10866,
             "cited": 0,
             "coverage": 1.0,
             "recall": 0.0
         },
         "rce_shell": {
-            "labelled": 385,
-            "parsed": 385,
+            "labelled": 19799,
+            "parsed": 19799,
+            "cited": 6,
+            "coverage": 1.0,
+            "recall": 0.0
+        },
+        "sql_injection_attempt": {
+            "labelled": 167,
+            "parsed": 166,
+            "cited": 0,
+            "coverage": 0.994,
+            "recall": 0.0
+        },
+        "rce_read_file": {
+            "labelled": 135,
+            "parsed": 135,
             "cited": 0,
             "coverage": 1.0,
             "recall": 0.0
+        },
+        "cross_site_scripting": {
+            "labelled": 16,
+            "parsed": 16,
+            "cited": 0,
+            "coverage": 1.0,
+            "recall": 0.0
+        },
+        "remote_code": {
+            "labelled": 54,
+            "parsed": 54,
+            "cited": 0,
+            "coverage": 1.0,
+            "recall": 0.0
+        },
+        "file_inclusion": {
+            "labelled": 5,
+            "parsed": 5,
+            "cited": 0,
+            "coverage": 1.0,
+            "recall": 0.0
+        },
+        "rce_java": {
+            "labelled": 9,
+            "parsed": 9,
+            "cited": 0,
+            "coverage": 1.0,
+            "recall": 0.0
+        },
+        "shell_execution": {
+            "labelled": 2,
+            "parsed": 2,
+            "cited": 0,
+            "coverage": 1.0,
+            "recall": 0.0
+        },
+        "unkown_sync": {
+            "labelled": 1,
+            "parsed": 0,
+            "cited": 0,
+            "coverage": 0.0,
+            "recall": null
         }
     },
     "per_alert_type": {
@@ -44,10 +124,30 @@
             "severity": {
                 "high": 1
             }
+        },
+        "web_credential_compromise": {
+            "alerts": 1,
+            "alerts_on_attack": 0,
+            "events_cited": 3,
+            "attack_events_cited": 0,
+            "severity": {
+                "high": 1
+            }
+        },
+        "web_server_errors": {
+            "alerts": 1,
+            "alerts_on_attack": 1,
+            "events_cited": 6,
+            "attack_events_cited": 6,
+            "severity": {
+                "medium": 1
+            }
         }
     },
-    "steps_total": 2,
-    "steps_detected": [],
-    "step_recall": 0.0,
+    "steps_total": 10,
+    "steps_detected": [
+        "rce_shell"
+    ],
+    "step_recall": 0.1,
     "event_recall": 0.0
 }

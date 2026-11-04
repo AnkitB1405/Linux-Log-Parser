@@ -179,6 +179,8 @@ list, imported by both `main.py` and the test so the two cannot drift.
 | `container_anomaly` | `docker exec` into a running container | container |
 | `container_escape` | containers configured to reach the host | container |
 | `web_anomaly` | scanning, web credential attack, repeated 5xx | source IP |
+| `privilege_anomaly` | sudo abuse, credential spray, backdoor accounts, group changes | username / source IP |
+| `post_exploitation` | a service account running interactive commands, credential-file reads | username |
 
 ### Alerts
 
@@ -241,6 +243,47 @@ Two detectors would be unusable without it, and both were found by real data:
 Likewise `web_anomaly` excludes curl, wget and python-requests from its
 scanner list: those are generic clients, and treating automation as attack is
 the same mistake.
+
+### Suppression at the output, and what it may not do
+
+`detectors/registry.py:rate_limit()` runs over the concatenated output of
+every detector. It exists because `session_anomaly` once emitted 318,116
+alerts in a single run — 98.5% of everything the engine said, burying 4,809
+correct brute-force alerts. The detector bug was fixed, but a detector *able*
+to flood is a structural gap: any future rule can make the same mistake, and
+an analyst only ever sees the flood.
+
+It does one thing: **collapse identical findings.** Two alerts agreeing on
+every field except timestamp, event ids and recommended action are the same
+statement twice, so one survives and a summary row reports how many there
+were. That incident was 318,116 copies of one finding, which is why this is
+the mechanism that fixes it — org-y's 10.4M-line corpus now yields a single
+`short_session` alert.
+
+**A per-type cap was tried here and removed, because on real data it only
+ever deleted true positives.** AIT's 70 distinct webshell commands lost their
+last 20, and four attack steps lost their only citation: step recall 0.600 →
+0.527. Org-y's 1,802 distinct `behaviour_anomaly` alerts — every one of them
+citing a labelled attack line, precision 1.000 — lost 1,752, and `dir_scan`
+lost its only citation: step recall 0.300 → 0.200. Both losses came from
+suppression alone, with no detector changed.
+
+The lesson is that volume is not a defect. 1,802 alerts on a corpus holding
+777,978 labelled attack lines is the attack volume, and a cap tight enough to
+catch a bad detector is tight enough to delete the findings of a good one.
+Distinctness, not count, is what separates a flood from a busy day.
+
+What remains is a ceiling on total output — 10,000, where a real result
+cannot reach it — present only so a misfiring detector cannot emit unbounded
+output. Past it, output truncates worst-severity-first, and the overflow row's
+recommended action is to fix the detector rather than to read the summary.
+
+**The governing rule: suppression may cut rows an analyst reads, but it may
+not destroy evidence the engine already holds.** Every summary row carries
+event ids sampled evenly across what it replaced, so a suppressed finding
+stays traceable at one row's cost. The earlier version carried only the
+surviving alert's own ids, which is how org-y's `dir_scan` became
+unreachable.
 
 ---
 

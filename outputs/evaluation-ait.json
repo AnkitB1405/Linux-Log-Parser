@@ -1,14 +1,14 @@
 {
     "dataset_dir": "ait",
     "dataset": "AIT Log Data Set v1.1 (Landauer et al., 2022)",
-    "generated": "2026-10-28T23:55:49",
+    "generated": "2026-10-31T14:43:14",
     "events": 506582,
     "events_by_source": {
         "web": 500923,
         "auth": 4610,
         "audit": 1049
     },
-    "alerts": 77,
+    "alerts": 52,
     "labelled_lines": {
         "nikto": 26276,
         "vrfy": 1890,
@@ -126,9 +126,9 @@
         "nikto": {
             "labelled": 26276,
             "parsed": 26276,
-            "cited": 294,
+            "cited": 174,
             "coverage": 1.0,
-            "recall": 0.011
+            "recall": 0.007
         },
         "vrfy": {
             "labelled": 1890,
@@ -547,12 +547,21 @@
             }
         },
         "webshell_command": {
-            "alerts": 70,
-            "alerts_on_attack": 70,
-            "events_cited": 70,
-            "attack_events_cited": 70,
+            "alerts": 44,
+            "alerts_on_attack": 44,
+            "events_cited": 44,
+            "attack_events_cited": 44,
             "severity": {
-                "high": 70
+                "high": 44
+            }
+        },
+        "alert_flood": {
+            "alerts": 1,
+            "alerts_on_attack": 1,
+            "events_cited": 26,
+            "attack_events_cited": 26,
+            "severity": {
+                "high": 1
             }
         }
     },

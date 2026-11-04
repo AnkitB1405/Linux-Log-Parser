@@ -211,6 +211,37 @@ def build(directory):
         grouped = next((v for k, v in GROUPED.items()
                         if unrotated(name).endswith(k)), None)
 
+        def labels_at(indices):
+            """Union of the labels on the given line numbers."""
+
+            found = set()
+
+            for index in indices:
+                if labels and index < len(labels):
+                    found |= labels[index]
+
+            return found
+
+        def record(names, produced):
+            """
+            Count a unit of input and keep any event it produced tied to its
+            labels. Shared by both paths below: one line per event, or several
+            lines assembled into one.
+            """
+
+            for step in names:
+                labelled[step] += 1
+
+            if not produced:
+                return
+
+            event = produced[0]
+            events.append(event)
+            truth[event["id"]] = names
+
+            for step in names:
+                parsed[step] += 1
+
         if grouped:
             group_records, parse = grouped
 
@@ -218,23 +249,8 @@ def build(directory):
                 raw = handle.readlines()
 
             for indices, text in group_records(raw):
-                names = set()
-
-                for index in indices:
-                    if labels and index < len(labels):
-                        names |= labels[index]
-
-                for step in names:
-                    labelled[step] += 1
-
                 event = parse(text)
-
-                if event:
-                    events.append(event)
-                    truth[event["id"]] = names
-
-                    for step in names:
-                        parsed[step] += 1
+                record(labels_at(indices), [event] if event else [])
 
             continue
 
@@ -246,14 +262,16 @@ def build(directory):
                 if not line.strip():
                     continue
 
-                names = labels[index] if labels and index < len(labels) else set()
-
-                for step in names:
-                    labelled[step] += 1
+                names = labels_at([index])
 
                 if not parsers:
+                    # One per LINE, not one per label on it. Counting inside
+                    # the label loop inflated this by however many labels each
+                    # line carried.
                     for step in names:
-                        unrouted[name] += 1
+                        labelled[step] += 1
+
+                    unrouted[name] += 1
                     continue
 
                 produced = [e for e in (p(line) for p in parsers) if e]
@@ -261,13 +279,7 @@ def build(directory):
                 if len(produced) > 1:
                     claimed_twice.append((name, line[:90]))
 
-                if produced:
-                    event = produced[0]
-                    events.append(event)
-                    truth[event["id"]] = names
-
-                    for step in names:
-                        parsed[step] += 1
+                record(names, produced)
 
     return events, truth, {
         "labelled": labelled,
@@ -282,7 +294,10 @@ def score(events, truth, alerts):
 
     attack_events = {i for i, names in truth.items() if names}
 
-    cited_by_step = collections.Counter()
+    # (step, event index) pairs, deduplicated. Counting one per (alert,
+    # event) pair let two alerts citing the same line count it twice, and
+    # per-step recall came out above 1.0 — 1.05 on org-y's brute force.
+    cited_pairs = set()
     per_alert_type = collections.defaultdict(lambda: {
         "alerts": 0, "alerts_on_attack": 0, "events_cited": 0,
         "attack_events_cited": 0, "severity": collections.Counter(),
@@ -304,8 +319,9 @@ def score(events, truth, alerts):
         cited_events.update(ids)
 
         for i in hits:
-            for step in truth[i]:
-                cited_by_step[step] += 1
+            cited_pairs.update((step, i) for step in truth[i])
+
+    cited_by_step = collections.Counter(step for step, _ in cited_pairs)
 
     return {
         "alert_types": {k: dict(v, severity=dict(v["severity"]))
@@ -389,6 +405,16 @@ def report(events, truth, coverage, alerts, scored):
     print(bar)
 
 
+# Which corpus each directory holds, for the record written beside the
+# numbers. Was hardcoded to v1.1, which mislabelled the other three.
+DATASETS = {
+    "ait": "AIT Log Data Set v1.1 (Landauer et al., 2022)",
+    "ait2": "AIT Log Data Set v2.1 (Landauer et al., 2023)",
+    "webx": "Web Server Log Dataset, organization-x (MIT)",
+    "weby": "Web Server Log Dataset, organization-y (MIT)",
+}
+
+
 def main(directory):
 
     events, truth, coverage = build(directory)
@@ -407,7 +433,7 @@ def main(directory):
 
     save(f"evaluation-{dataset}", {
         "dataset_dir": dataset,
-        "dataset": "AIT Log Data Set v1.1 (Landauer et al., 2022)",
+        "dataset": DATASETS.get(dataset, dataset),
         "generated": datetime.now().isoformat(timespec="seconds"),
         "events": len(events),
         "events_by_source": dict(collections.Counter(e["log_source"] for e in events)),

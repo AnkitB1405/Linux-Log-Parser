@@ -9,6 +9,7 @@ that moves this set is a behaviour change and should be deliberate.
 Run from the repo root:  python3 test_detectors.py
 """
 
+import collections
 import os
 from datetime import datetime
 
@@ -20,7 +21,8 @@ from parser.auth_parser import identify_event as identify_auth_event
 from parser import audit_parser
 from detectors.container_anomaly import detect_container_anomaly
 from detectors.container_escape import detect_container_escape, assess
-from detectors.registry import run_detectors
+from detectors.registry import (run_detectors, rate_limit,
+                                ALERT_CEILING, FLOOD_EVIDENCE)
 
 DATASET = "sample_logs/ssh_dataset_v1.txt"
 DOCKER_DATASET = "sample_logs/docker_events_v1.jsonl"
@@ -308,6 +310,68 @@ def check_docker():
           f"{len(execs) - len(alerts)} health-check execs suppressed")
 
 
+def check_rate_limit():
+    """
+    Suppression must cut rows without destroying evidence.
+
+    Both halves have cost real measurements. A per-type cap dropped the last
+    20 of AIT's 70 distinct webshell commands and step recall fell 0.600 ->
+    0.527; it dropped 1,752 of org-y's 1,802 distinct behaviour anomalies,
+    every one a labelled attack, and step recall fell 0.300 -> 0.200. The cap
+    is gone. Collapsing identical findings is what stops a real flood.
+    """
+
+    def alert(kind, ip, ids, severity="medium"):
+        return {"severity": severity, "alert_type": kind, "source_ip": ip,
+                "timestamp": datetime(2026, 8, 19, 10, 0), "event_ids": ids}
+
+    def spread(kind, count, base, severity="medium"):
+        return [alert(kind, f"10.{i // 65536}.{i // 256 % 256}.{i % 256}",
+                      [base + i], severity) for i in range(count)]
+
+    # nothing repeated, nothing near the ceiling: untouched
+    small = spread("x", 10, 0)
+    assert rate_limit(small) == small, "a group with no duplicates was altered"
+
+    # the same finding 5,000 times is a flood -> one row plus a summary whose
+    # evidence still reaches the 4,999 rows it replaced
+    flood = [alert("short_session", "10.0.0.1", [i]) for i in range(5_000)]
+    out = rate_limit(flood)
+    kinds = collections.Counter(a["alert_type"] for a in out)
+    assert kinds["short_session"] == 1, kinds
+    assert kinds["alert_flood"] == 1, kinds
+    summary = next(a for a in out if a["alert_type"] == "alert_flood")
+    assert summary["suppressed"] == 4_999, summary
+    assert 0 < len(summary["event_ids"]) <= FLOOD_EVIDENCE, summary
+
+    # 70 DIFFERENT findings are not a flood of one thing. This was AIT's
+    # webshell commands, and a cap of 50 deleted four attack steps' evidence.
+    distinct = spread("webshell_command", 70, 1_000)
+    assert len(rate_limit(distinct)) == 70, "distinct findings were suppressed"
+
+    # neither are 1,802 of them beside 3,274 others. This was org-y.
+    busy = spread("behavior_anomaly", 1_802, 5_000) + spread("other", 3_274, 20_000)
+    out = rate_limit(busy)
+    assert len(out) == 5_076, len(out)
+    assert not any(a["alert_type"] == "alert_flood" for a in out), (
+        "distinct findings on a large corpus were treated as a flood")
+
+    # past the ceiling, output is bounded, highs are kept over monitors, and
+    # the overflow still carries evidence
+    runaway = (spread("runaway", 12_000, 100_000, "monitor")
+               + spread("real", 5, 90_000, "high"))
+    out = rate_limit(runaway)
+    assert len(out) == ALERT_CEILING + 1, len(out)
+    assert sum(1 for a in out if a["severity"] == "high") == 5, (
+        "the ceiling dropped a high and kept monitors")
+    overflow = next(a for a in out if a["alert_type"] == "alert_flood")
+    assert overflow["service"] == "all detectors", overflow
+    assert overflow["event_ids"], "the ceiling discarded evidence silently"
+
+    print(f"OK  rate limit: 5,000 identical -> 1 row + evidence, 5,076 "
+          f"distinct -> all kept, 12,005 -> {ALERT_CEILING} + overflow")
+
+
 def main():
     events, errors = build_events()
 
@@ -360,6 +424,7 @@ def main():
     check_escaped_quotes()
     check_timestamps()
     check_docker()
+    check_rate_limit()
 
 
 if __name__ == "__main__":
