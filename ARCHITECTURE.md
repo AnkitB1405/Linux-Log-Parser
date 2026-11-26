@@ -104,12 +104,38 @@ message table. Neither costs a parser.
 
 ## Parsers
 
+Nine modules, one event shape. No detector can tell which produced an event.
+
 | Module | Reads | Strategy |
 |---|---|---|
-| `parser/ssh_parser.py` | sshd via journald or `auth.log` | regex — envelope table + 16-row message table |
-| `parser/docker_parser.py` | `docker events --format '{{json .}}'` | `json.loads` + action table |
+| `parser/ssh_parser.py` | sshd via journald or `auth.log` | regex — shared envelope + 16-row message table |
+| `parser/auth_parser.py` | sudo, su, cron, polkit, every PAM consumer | regex — 20 patterns, shares the envelope |
 | `parser/web_parser.py` | Apache/Nginx access and error logs | regex — quoted-field aware |
+| `parser/docker_parser.py` | `docker events --format '{{json .}}'` | `json.loads` + action table |
+| `parser/audit_parser.py` | auditd | regex + **multi-line** record assembly |
+| `parser/dns_parser.py` | dnsmasq | regex — 4 rows + an answer→type table |
+| `parser/syslog_parser.py` | systemd units, kernel, cron commands, networking | regex — 15 rows + a verb→type table |
+| `parser/mail_parser.py` | Exim `mainlog` and Dovecot `mail.log` | regex — 20 patterns, two formats |
+| `parser/suricata_parser.py` | Suricata `eve.json` | `json.loads` + a 3-type allowlist |
+| `parser/envelope.py` | — | the shared syslog envelope, four OS formats |
 | `parser/log_source.py` | — | works out which log *this machine* keeps |
+
+Four of the nine were added on 2026-11-21. Two points are worth carrying
+forward from measuring them:
+
+**Disjointness is enforced by asking, not by copying.** `syslog_parser` shares
+`systemd` and `CRON` with `ssh_parser` and `auth_parser`. Rather than keep its
+own copy of their patterns, it asks the owning parser whether it claims the
+line and refuses if so. Neither side knows the other's table, so adding a row
+to one cannot silently create an overlap. Measured: 0 doubly-claimed lines
+across 155,716 real syslog lines, with the genuine collision
+(`Started ssh.service`) asserted directly.
+
+**JSON generalises where regex overfits.** `suricata_parser` was written
+against one AIT host and read **100.0%** of its allowlisted records on three
+hosts it had never seen — including a signature the tuned host never produced.
+There is no pattern to overfit. That is the real argument for `json.loads`
+over regex, beyond tidiness.
 
 ### Why they don't all use regex
 
@@ -132,14 +158,43 @@ Two separate questions, answered separately.
 `(name, timestamp_parser, pattern)`; the first to match wins. Nothing declares
 the format, and a file mixing formats parses line by line.
 
-| Envelope | Shape | Machines |
+| Envelope | Shape | Where it comes from |
 |---|---|---|
-| `rfc3339` | `2026-08-19T10:09:15.247212+05:30 host sshd[123]:` | Linux Mint homelab — the primary target |
-| `bsd` | `Aug 19 10:09:15 host sshd-session[123]:` | Kali (journald short), Metasploitable (classic syslog) |
+| `rfc3339` | `2026-08-19T10:09:15.247212+05:30 host sshd[123]:` | Linux Mint homelab — the primary target; also journald `-o short-iso[-precise]`, whose offset has no colon |
+| `rfc5424` | `<34>1 2026-08-19T10:09:15.003Z host sshd 123 ID47 - msg` | The IETF standard — rsyslog forwarding over the network, `systemd-journal-remote` |
+| `bsd` | `Aug 19 10:09:15 host sshd-session[123]:` | Kali (journald `-o short`), Metasploitable (classic syslog), busybox/OpenWrt/Alpine, anything `<pri>`-prefixed |
+| `short_full` | `Tue 2026-08-19 10:09:15 IST host sshd[123]:` | journald `-o short-full` |
 
-RFC3339 carries a real year. BSD does not, so those timestamps resolve against
-a reference point — the log file's mtime — with December→January rollover
-handled explicitly.
+Two modifiers are optional on every row rather than rows of their own, because
+they appear across formats: a `<pri>` prefix (present on forwarded lines,
+absent on local files) and a `facility.severity` token between host and process
+(busybox syslogd). That token's severities are **enumerated** rather than
+matched as `\w+\.\w+` — a loose pattern also swallows a dotted process name
+like `systemd.service` and then demands a second process token.
+
+These four rows replaced two after measuring the gap: **seven real-world
+formats were silently skipped, and none were mis-parsed.** Silent skipping is
+the better failure, since nothing is corrupted, but a log the parser cannot
+read is a log the detectors cannot see. Most of the gap closed by loosening the
+two existing rows; only RFC 5424 and `short_full` needed rows of their own.
+
+RFC3339 and RFC 5424 carry a real year. The BSD-family rows do not, so those
+timestamps resolve against a reference point — the log file's mtime — with
+December→January rollover handled explicitly.
+
+**Timezone awareness is load-bearing.** `aware - naive` raises `TypeError`, so
+a file producing both would crash the first time-window subtraction a detector
+makes. There are exactly two classes and no row may add a third: the ISO rows
+are always aware (an offset is **required**, never optional, so a missing one
+cannot silently yield a naive timestamp in an aware file), and the BSD rows are
+always naive. `short_full`'s zone is an abbreviation — `IST` is India, Israel
+and Irish Standard Time, and no stdlib call resolves it — so it is dropped
+rather than guessed, since guessing shifts every timestamp by hours. What keeps
+the two classes from meeting is the deployment model below, not luck.
+
+macOS unified logging is deliberately **not** supported: there is no Mac in
+this fleet, and its line layout shares nothing with syslog. It stays unparsed
+rather than half-parsed.
 
 **Which log does this machine keep?** `parser/log_source.py:detect_ssh_log()`
 prefers `/var/log/auth.log` where it exists and is readable, and falls back to
@@ -180,7 +235,9 @@ list, imported by both `main.py` and the test so the two cannot drift.
 | `container_escape` | containers configured to reach the host | container |
 | `web_anomaly` | scanning, web credential attack, repeated 5xx | source IP |
 | `privilege_anomaly` | sudo abuse, credential spray, backdoor accounts, group changes | username / source IP |
-| `post_exploitation` | a service account running interactive commands, credential-file reads | username |
+| `post_exploitation` | a service account running *any* interactive command, credential-file **writes** to unsanctioned destinations, cron-file writes | username |
+| `dns_anomaly` | DNS exfiltration via stuffed subdomain labels; subdomain enumeration | client IP |
+| `persistence` | chains of install mechanisms — key, cron job, unit, account, privileged group | username |
 
 ### Alerts
 
@@ -324,7 +381,7 @@ when pointed at someone else's logs:
 | Value | Claim | Why it is site policy |
 |---|---|---|
 | `SANCTIONED_AUTH_METHODS` | password auth only | A deliberate local choice. Most servers prefer keys. |
-| `KNOWN_ROOT_IPS` | three tailnet peers may be root | Addresses on the owner's tailnet, meaningless elsewhere |
+| `TRUSTED_ROOT_TIERS` | root logins are expected from the tailnet | Which address *tiers* this site trusts. The ranges themselves (RFC1918, Tailscale CGNAT + ULA) are facts about the address space and live in `detectors/bruteforce.py:TIER_NETWORKS` |
 | `EXPECTED_PRIVILEGE` | Portainer may hold docker.sock | Keyed on the owner's own container names |
 
 `foreign_logs()` drops all three, and `evaluate.py` calls it before every run.

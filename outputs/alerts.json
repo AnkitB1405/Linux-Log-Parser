@@ -5,7 +5,7 @@
         "source_ip": "198.51.100.10",
         "timestamp": "2026-06-11T15:01:11",
         "event_ids": [
-            "5c4df627c41a"
+            "7df7c1e14daf"
         ],
         "recommended_action": "monitor"
     },
@@ -15,7 +15,7 @@
         "source_ip": "198.51.100.11",
         "timestamp": "2026-06-11T15:02:12",
         "event_ids": [
-            "d72411e50a96"
+            "ac067d8de8eb"
         ],
         "recommended_action": "monitor"
     },
@@ -25,7 +25,7 @@
         "source_ip": "203.0.113.40",
         "timestamp": "2026-06-11T15:03:18",
         "event_ids": [
-            "ebe57ae0724b"
+            "aa18075f3556"
         ],
         "recommended_action": "monitor"
     },
@@ -35,7 +35,7 @@
         "source_ip": "203.0.113.90",
         "timestamp": "2026-06-11T15:55:12",
         "event_ids": [
-            "4989b2ef17e1"
+            "33eddf34c405"
         ],
         "recommended_action": "monitor"
     },
@@ -45,11 +45,11 @@
         "source_ip": "203.0.113.40",
         "timestamp": "2026-06-11T15:03:18",
         "event_ids": [
-            "0028d8cf0e09",
-            "a3f5cd20db4d",
-            "55c9e33634df",
-            "e9902804ad0c",
-            "ebe57ae0724b"
+            "c74695f870d1",
+            "a8517e93fd22",
+            "b929f9519073",
+            "e027d5f50096",
+            "aa18075f3556"
         ],
         "recommended_action": "block_ip and report",
         "attempts": 4
@@ -60,18 +60,18 @@
         "source_ip": "203.0.113.40",
         "timestamp": "2025-10-12T04:10:08",
         "event_ids": [
-            "4efbcd509d85",
-            "8f23467fb888",
-            "85b1fc8b1f08",
-            "dba36003ee13",
-            "26e5e1413451",
-            "d2b9ffd1b4fa",
-            "517ea2d5b9cd",
-            "cd0857fc05fc",
-            "d2d46ec588d4",
-            "d8010718885f",
-            "72305432a582",
-            "d2bdcb0f6a60"
+            "b78e9297b38d",
+            "ecfa3ed67ae7",
+            "0cea261c49ec",
+            "8e548845eb97",
+            "6254f99fea20",
+            "dd18aa3e459e",
+            "3ac056ca93ac",
+            "8e79eb213b2f",
+            "63609798bd2a",
+            "a03b38d34704",
+            "086f507b84a0",
+            "db66163211af"
         ],
         "recommended_action": "block_ip and report",
         "attempts": 12
@@ -82,30 +82,91 @@
         "source_ip": "192.0.2.20",
         "timestamp": "2026-06-11T15:07:40",
         "event_ids": [
-            "4a1ba07bc1e3",
-            "138efa2cbe95",
-            "9cd566e68832",
-            "064bc0d72620",
-            "5534f6656146"
+            "9354d9f90e86",
+            "8a6b01cb5062",
+            "b1fb0d9631ba",
+            "9b9850d6ad75",
+            "64e98ba76abc"
         ],
         "recommended_action": "monitor",
         "attempts": 5
     },
     {
+        "severity": "medium",
+        "alert_type": "service_failure",
+        "service": "deka-monitoring-agent.service",
+        "source": "syslog",
+        "failures": 1,
+        "restart_count": 1,
+        "timestamp": "2026-04-30T01:37:35",
+        "event_ids": [
+            "0e583e9acddc"
+        ],
+        "recommended_action": "service failed once \u2014 confirm it recovered"
+    },
+    {
+        "severity": "high",
+        "alert_type": "service_instability",
+        "service": "lp-web",
+        "source": "docker",
+        "events": 10,
+        "timestamp": "2026-08-21T22:08:13.170750",
+        "event_ids": [
+            "c64661919d5c",
+            "64ba272061ca",
+            "8ab3391f5209",
+            "8ef60278370f",
+            "5bdaee410c6f",
+            "d1a1f8cc9667",
+            "06a9cc8dc7b5",
+            "32196efc91c4",
+            "b6b871c0b6bb",
+            "f07c379a3b4a"
+        ],
+        "recommended_action": "investigate service immediately"
+    },
+    {
+        "severity": "medium",
+        "alert_type": "service_failure",
+        "service": "deka-agent.service",
+        "source": "syslog",
+        "failures": 1,
+        "restart_count": 1,
+        "timestamp": "2026-04-30T01:37:35",
+        "event_ids": [
+            "c659456714ba"
+        ],
+        "recommended_action": "service failed once \u2014 confirm it recovered"
+    },
+    {
         "severity": "high",
         "alert_type": "service_instability",
         "service": "ssh",
+        "source": "ssh",
         "events": 6,
         "timestamp": "2026-06-11T15:13:45",
         "event_ids": [
-            "d84b5e055ddd",
-            "f3cfca2b35e0",
-            "de74a8dc2a2a",
-            "5763951cdc7d",
-            "bda8399b0e66",
-            "b8a76ad788ba"
+            "415b4198a655",
+            "870af6edbc15",
+            "bae4f345538a",
+            "98d94fc7ff7a",
+            "d364f357021d",
+            "0b040b678ec2"
         ],
         "recommended_action": "investigate service immediately"
+    },
+    {
+        "severity": "medium",
+        "alert_type": "service_failure",
+        "service": "lscpd.service",
+        "source": "syslog",
+        "failures": 1,
+        "restart_count": 0,
+        "timestamp": "2026-04-30T01:50:07",
+        "event_ids": [
+            "81858493b99e"
+        ],
+        "recommended_action": "service failed once \u2014 confirm it recovered"
     },
     {
         "severity": "medium",
@@ -116,12 +177,12 @@
         "failed_attempts": 5,
         "timestamp": "2026-06-11T15:08:20",
         "event_ids": [
-            "4a1ba07bc1e3",
-            "138efa2cbe95",
-            "9cd566e68832",
-            "064bc0d72620",
-            "5534f6656146",
-            "5a62d9224810"
+            "9354d9f90e86",
+            "8a6b01cb5062",
+            "b1fb0d9631ba",
+            "9b9850d6ad75",
+            "64e98ba76abc",
+            "7c635bc3c930"
         ],
         "recommended_action": "verify login"
     },
@@ -133,10 +194,10 @@
         "windows": 2,
         "timestamp": "2026-06-11T15:03:14",
         "event_ids": [
-            "0028d8cf0e09",
-            "a3f5cd20db4d",
-            "55c9e33634df",
-            "e9902804ad0c"
+            "c74695f870d1",
+            "a8517e93fd22",
+            "b929f9519073",
+            "e027d5f50096"
         ],
         "recommended_action": "monitor activity"
     },
@@ -148,11 +209,11 @@
         "windows": 3,
         "timestamp": "2026-06-11T15:07:40",
         "event_ids": [
-            "4a1ba07bc1e3",
-            "138efa2cbe95",
-            "9cd566e68832",
-            "064bc0d72620",
-            "5534f6656146"
+            "9354d9f90e86",
+            "8a6b01cb5062",
+            "b1fb0d9631ba",
+            "9b9850d6ad75",
+            "64e98ba76abc"
         ],
         "recommended_action": "monitor activity"
     },
@@ -164,14 +225,14 @@
         "windows": 6,
         "timestamp": "2026-06-11T15:36:00",
         "event_ids": [
-            "3d029fe6116c",
-            "74cd43c57b8f",
-            "5297d3655c1b",
-            "4d36492237d7",
-            "5844da342798",
-            "c70abb03f31f",
-            "ba8b6125d9a3",
-            "9130eb2a179b"
+            "64a588b335fa",
+            "ed1f1c0fc75c",
+            "0a6fb8d03d4e",
+            "6634f4eec7e5",
+            "0921db80fc7f",
+            "d12a8fcc86da",
+            "8757d0313833",
+            "8e2f74c667ea"
         ],
         "recommended_action": "investigate immediately"
     },
@@ -184,8 +245,8 @@
         "duration": 12.0,
         "timestamp": "2026-06-11T15:10:12",
         "event_ids": [
-            "1e961a874c41",
-            "a5a2cb8b886d"
+            "ead70f4c2d43",
+            "41bfa165b15e"
         ],
         "recommended_action": "verify these logins were expected"
     },
@@ -198,8 +259,8 @@
         "duration": 10.0,
         "timestamp": "2026-06-11T15:11:10",
         "event_ids": [
-            "ff00d1fa77a2",
-            "ffb928ca41df"
+            "4f7580e5468d",
+            "a93469f7868c"
         ],
         "recommended_action": "verify these logins were expected"
     },
@@ -212,8 +273,8 @@
         "duration": 8.0,
         "timestamp": "2026-06-11T15:12:08",
         "event_ids": [
-            "338bbf1b5d7f",
-            "8e4ac6650c87"
+            "a37c2999b1e6",
+            "b60b1bfabbc7"
         ],
         "recommended_action": "verify these logins were expected"
     },
@@ -226,8 +287,8 @@
         "duration": 6.0,
         "timestamp": "2026-06-11T15:40:06",
         "event_ids": [
-            "7efe52a15ea0",
-            "eef3972c6998"
+            "b47db1279f4c",
+            "79c0d5b69519"
         ],
         "recommended_action": "verify these logins were expected"
     },
@@ -240,7 +301,7 @@
         "auth_method": "publickey",
         "timestamp": "2026-06-11T15:09:00",
         "event_ids": [
-            "9b9f6b8a34de"
+            "fbd97ed05079"
         ],
         "recommended_action": "inspect authorized_keys for this user and revoke unknown keys"
     },
@@ -253,7 +314,7 @@
         "auth_method": "publickey",
         "timestamp": "2026-06-11T15:42:00",
         "event_ids": [
-            "885680aa15de"
+            "5dbcb09c4d9d"
         ],
         "recommended_action": "inspect authorized_keys for this user and revoke unknown keys"
     },
@@ -266,7 +327,7 @@
         "command": "ls /",
         "timestamp": "2026-08-21T22:08:09.799866",
         "event_ids": [
-            "6c1c7ac91189"
+            "2afa16bd2736"
         ],
         "recommended_action": "confirm this exec was expected"
     },
@@ -279,7 +340,7 @@
         "command": "sh -c cat /etc/passwd",
         "timestamp": "2026-08-21T22:08:09.877100",
         "event_ids": [
-            "70f3baf97e6a"
+            "419100f7b7a1"
         ],
         "recommended_action": "interactive shell in a container \u2014 confirm who ran it"
     },
@@ -292,18 +353,18 @@
         "scanner": "nikto",
         "timestamp": "2026-08-31T12:10:44+00:00",
         "event_ids": [
-            "1c5d54a5ba41",
-            "2df485b67cf5",
-            "379fb8d43a35",
-            "4afb16d85b5a",
-            "698298a0a4ac",
-            "6c5906a9875d",
-            "7c9c0fa64437",
-            "82c847327311",
-            "86040b45c1e7",
-            "8ffb51572201",
-            "e3662ec918ed",
-            "f36aa7b49b2f"
+            "127b0b688d92",
+            "1dba46cb90b6",
+            "2d9a206f2375",
+            "332b992a9f3d",
+            "6eda73bdc911",
+            "7d12c063c533",
+            "850c9c263bba",
+            "9dd307637fdf",
+            "9e151c23aa5d",
+            "bbd498f59b51",
+            "c4fd69d36b05",
+            "e3214b1c86b2"
         ],
         "recommended_action": "block_ip \u2014 nikto identified itself in the user agent"
     },
@@ -316,9 +377,9 @@
         "failures": 2,
         "timestamp": "2026-08-31T12:11:06+00:00",
         "event_ids": [
-            "fabecee2216a",
-            "214ab17532d4",
-            "375329c8b26e"
+            "ecfc235dde84",
+            "ad5b33b6da65",
+            "3c0ce17620a0"
         ],
         "recommended_action": "verify this session and reset the credential"
     },
@@ -330,11 +391,75 @@
         "errors": 3,
         "timestamp": "2026-08-31T12:12:05+00:00",
         "event_ids": [
-            "674b500292c9",
-            "471cfbfba9cf",
-            "3e682d11c2e9"
+            "cf3671ab147e",
+            "2df794243f56",
+            "7c4263a52aa1"
         ],
         "recommended_action": "repeated 5xx from one address \u2014 check whether input is breaking the app"
+    },
+    {
+        "severity": "medium",
+        "alert_type": "web_attack_payload",
+        "service": "web",
+        "source_ip": "172.17.0.1",
+        "signature": "cgi_exec",
+        "attempts": 1,
+        "total_attempts": 1,
+        "answered": false,
+        "timestamp": "2026-08-31T12:10:44+00:00",
+        "event_ids": [
+            "c4fd69d36b05"
+        ],
+        "recommended_action": "review the request and whether the application answered it"
+    },
+    {
+        "severity": "high",
+        "alert_type": "web_attack_payload",
+        "service": "web",
+        "source_ip": "172.17.0.1",
+        "signature": "sql_injection",
+        "attempts": 1,
+        "total_attempts": 1,
+        "answered": true,
+        "timestamp": "2026-08-31T12:10:44+00:00",
+        "event_ids": [
+            "d03af9020f86"
+        ],
+        "recommended_action": "block_ip and treat as compromise \u2014 the application answered one of these with 2xx"
+    },
+    {
+        "severity": "medium",
+        "alert_type": "web_attack_payload",
+        "service": "web",
+        "source_ip": "172.17.0.1",
+        "signature": "path_traversal",
+        "attempts": 1,
+        "total_attempts": 1,
+        "answered": false,
+        "timestamp": "2026-08-31T12:10:44+00:00",
+        "event_ids": [
+            "2d9a206f2375"
+        ],
+        "recommended_action": "review the request and whether the application answered it"
+    },
+    {
+        "severity": "medium",
+        "alert_type": "dns_exfiltration",
+        "service": "dns",
+        "source_ip": "10.35.33.111",
+        "channel_domain": "ycgjslfptkev.com",
+        "long_names": 6,
+        "long_names_total": 6,
+        "timestamp": "2026-01-15T00:01:27",
+        "event_ids": [
+            "b584b2310306",
+            "4cf43dddc701",
+            "dc139d18f318",
+            "1afa15e84317",
+            "4fe267dc4008",
+            "ca32fe910d9b"
+        ],
+        "recommended_action": "capture the query names and decode them before blocking (ycgjslfptkev.com)"
     },
     {
         "severity": "high",
@@ -346,7 +471,7 @@
         "command": "/bin/cat /etc/shadow",
         "timestamp": "2025-10-12T05:03:40",
         "event_ids": [
-            "d5647fe55cf7"
+            "4b9ec5373cd9"
         ],
         "recommended_action": "confirm this read was authorised; treat the credentials as exposed"
     },
@@ -359,18 +484,18 @@
         "attempts": 12,
         "timestamp": "2025-10-12T04:10:08",
         "event_ids": [
-            "4efbcd509d85",
-            "8f23467fb888",
-            "85b1fc8b1f08",
-            "dba36003ee13",
-            "26e5e1413451",
-            "d2b9ffd1b4fa",
-            "517ea2d5b9cd",
-            "cd0857fc05fc",
-            "d2d46ec588d4",
-            "d8010718885f",
-            "72305432a582",
-            "d2bdcb0f6a60"
+            "b78e9297b38d",
+            "ecfa3ed67ae7",
+            "0cea261c49ec",
+            "8e548845eb97",
+            "6254f99fea20",
+            "dd18aa3e459e",
+            "3ac056ca93ac",
+            "8e79eb213b2f",
+            "63609798bd2a",
+            "a03b38d34704",
+            "086f507b84a0",
+            "db66163211af"
         ],
         "recommended_action": "block_ip \u2014 one source guessing many accounts is enumeration, not a user mistyping"
     },
@@ -383,8 +508,8 @@
         "seconds_after_creation": 8,
         "timestamp": "2025-10-12T05:02:19",
         "event_ids": [
-            "5777c59c0435",
-            "bd9592466d1c"
+            "a788ad511a16",
+            "01403ca48cf6"
         ],
         "recommended_action": "disable the account and audit what it did before removing it"
     },
@@ -396,9 +521,9 @@
         "attempts": 3,
         "timestamp": "2025-10-12T04:31:18",
         "event_ids": [
-            "a10a22f6d3b9",
-            "1f5763a0ee8d",
-            "0059e8809701"
+            "b9116b669d87",
+            "4f602e072039",
+            "0f1b22f13fcc"
         ],
         "recommended_action": "confirm who was testing their privileges"
     },
@@ -413,9 +538,9 @@
         "parent_pid": "25368",
         "timestamp": "2020-03-05T01:00:01.118000",
         "event_ids": [
-            "e376bda2d932"
+            "7be15a0055ef"
         ],
-        "recommended_action": "www-data ran an interactive command \u2014 treat the service as compromised and find how the command was delivered"
+        "recommended_action": "www-data is a service account with no terminal, and it ran `id` \u2014 treat the service as compromised and find how the command was delivered"
     },
     {
         "severity": "high",
@@ -428,9 +553,9 @@
         "parent_pid": "25368",
         "timestamp": "2020-03-05T01:00:06.442000",
         "event_ids": [
-            "ba0c48d6531d"
+            "7bc28e09cb82"
         ],
-        "recommended_action": "www-data ran an interactive command \u2014 treat the service as compromised and find how the command was delivered"
+        "recommended_action": "www-data is a service account with no terminal, and it ran `whoami` \u2014 treat the service as compromised and find how the command was delivered"
     },
     {
         "severity": "high",
@@ -443,9 +568,9 @@
         "parent_pid": "25368",
         "timestamp": "2020-03-05T01:00:13.907000",
         "event_ids": [
-            "715c13f11078"
+            "bec4c818f9e3"
         ],
-        "recommended_action": "www-data ran an interactive command \u2014 treat the service as compromised and find how the command was delivered"
+        "recommended_action": "www-data is a service account with no terminal, and it ran `netstat` \u2014 treat the service as compromised and find how the command was delivered"
     },
     {
         "severity": "high",
@@ -456,7 +581,7 @@
         "path": "/etc/shadow",
         "timestamp": "2020-03-05T01:00:29.551000",
         "event_ids": [
-            "59f59be3d6de"
+            "608ac2e70823"
         ],
         "recommended_action": "treat every credential in that file as exposed"
     },
@@ -471,8 +596,8 @@
         "parent_pid": "25368",
         "timestamp": "2020-03-05T01:00:44.003000",
         "event_ids": [
-            "50cd1945b3b8"
+            "4091eccd97df"
         ],
-        "recommended_action": "www-data ran an interactive command \u2014 treat the service as compromised and find how the command was delivered"
+        "recommended_action": "www-data is a service account with no terminal, and it ran `wget` \u2014 treat the service as compromised and find how the command was delivered"
     }
 ]

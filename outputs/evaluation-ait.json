@@ -1,40 +1,54 @@
 {
     "dataset_dir": "ait",
     "dataset": "AIT Log Data Set v1.1 (Landauer et al., 2022)",
-    "generated": "2026-11-04T13:14:21",
-    "events": 506582,
+    "generated": "2026-11-26T11:27:19",
+    "events": 643442,
     "events_by_source": {
         "web": 500923,
         "auth": 4610,
+        "mail": 130156,
+        "suricata": 6704,
         "audit": 1049
     },
-    "alerts": 52,
+    "alerts": 110,
     "labelled_lines": {
-        "nikto": 26276,
-        "vrfy": 1890,
-        "hydra": 2043,
-        "upload": 3501,
-        "mail-curl": 3505,
-        "webshell-id": 1789,
-        "webshell-netstat-nat": 80,
-        "webshell-whoami": 81,
-        "webshell-ps-aux": 2313,
+        "nikto": 51613,
+        "vrfy": 3187,
+        "hydra": 4316,
+        "upload": 3547,
+        "mail-curl": 3536,
+        "webshell-id": 1804,
+        "webshell-netstat-nat": 94,
+        "webshell-whoami": 86,
+        "webshell-ps-aux": 2323,
         "webshell-netstat-natp": 383,
-        "webshell-wget-eximsploitsh": 1473,
-        "webshell-w": 2,
-        "webshell-cat-passwd": 1169,
-        "webshell-netstat-t": 1487,
-        "webshell-date": 33,
-        "webshell-last": 116,
-        "webshell-cd-home": 12,
-        "webshell-netstat-nau": 1205,
+        "webshell-wget-eximsploitsh": 1479,
+        "webshell-w": 7,
+        "webshell-cat-passwd": 1174,
+        "webshell-netstat-t": 1549,
+        "webshell-date": 48,
+        "webshell-last": 117,
+        "webshell-cd-home": 22,
+        "webshell-netstat-nau": 1464,
+        "nmap": 288,
+        "okay-upload-webshell": 1952,
+        "okay-curl": 125,
+        "webshell-uname-a": 2,
+        "webshell-cat-meminfo": 1,
+        "webshell-cat-fstab": 1,
+        "webshell-cat-debianversion": 39,
+        "webshell-uname-r": 30,
+        "webshell-uname-ar": 28,
+        "webshell-ss-stplu": 4,
+        "webshell-dpkg-exim4": 141,
+        "webshell-cd-tmp": 20,
+        "webshell-chmod-eximsploitsh": 1104,
+        "webshell-eximsploitsh-netcat": 1113,
+        "webshell-ls-shadow": 53,
         "webshell-ls-www": 707,
         "webshell-getent-passwd": 3,
-        "webshell-cat-debianversion": 38,
         "webshell-cat-resolvconf": 51,
         "webshell-lsbrelease-a": 2094,
-        "webshell-dpkg-exim4": 137,
-        "webshell-eximsploitsh-netcat": 1101,
         "webshell-netstat-u": 424,
         "webshell-cat-release": 229,
         "webshell-clear": 296,
@@ -45,46 +59,42 @@
         "webshell-cd-root": 869,
         "webshell-cat-group": 286,
         "webshell-cat-profile": 351,
-        "nmap": 279,
         "webshell-cat-cpuinfo": 242,
         "webshell-pwd": 47,
         "webshell-find-null": 2425,
-        "webshell-cd-tmp": 18,
-        "webshell-chmod-eximsploitsh": 1103,
-        "webshell-uname-ar": 25,
         "webshell-df-h": 53,
         "webshell-ls": 69,
-        "okay-upload-webshell": 1949,
-        "okay-curl": 124,
         "webshell-ls-home": 1467,
         "webshell-cd": 579,
         "webshell-cd-etc": 75,
         "webshell-ps-A": 1175,
         "webshell-ifconfig": 14403,
-        "webshell-uname-r": 28,
-        "webshell-ls-shadow": 49,
         "webshell-uptime": 69,
         "webshell-mount": 41
     },
     "parsed_lines": {
-        "nikto": 26276,
-        "vrfy": 20,
-        "hydra": 2043,
-        "upload": 74,
-        "mail-curl": 60,
+        "nikto": 32577,
+        "vrfy": 343,
+        "hydra": 2411,
+        "upload": 83,
+        "mail-curl": 64,
         "webshell-id": 37,
         "webshell-netstat-nat": 4,
         "webshell-whoami": 2,
-        "webshell-ps-aux": 7,
+        "webshell-ps-aux": 10,
         "webshell-netstat-natp": 3,
         "webshell-wget-eximsploitsh": 11,
         "webshell-w": 2,
-        "webshell-cat-passwd": 14,
-        "webshell-netstat-t": 18,
-        "webshell-date": 6,
+        "webshell-cat-passwd": 15,
+        "webshell-netstat-t": 32,
+        "webshell-date": 9,
         "webshell-last": 3,
         "webshell-cd-home": 3,
-        "webshell-netstat-nau": 75,
+        "webshell-netstat-nau": 127,
+        "nmap": 5,
+        "okay-upload-webshell": 1,
+        "okay-curl": 5,
+        "webshell-ss-stplu": 1,
         "webshell-ls-www": 22,
         "webshell-getent-passwd": 3,
         "webshell-cat-debianversion": 38,
@@ -102,14 +112,12 @@
         "webshell-cd-root": 7,
         "webshell-cat-group": 4,
         "webshell-cat-profile": 3,
-        "nmap": 4,
         "webshell-cat-cpuinfo": 3,
         "webshell-find-null": 23,
         "webshell-chmod-eximsploitsh": 15,
         "webshell-uname-ar": 1,
         "webshell-df-h": 3,
         "webshell-ls": 3,
-        "okay-curl": 4,
         "webshell-ls-home": 11,
         "webshell-cd": 2,
         "webshell-cd-etc": 1,
@@ -120,71 +128,73 @@
         "webshell-uptime": 1,
         "webshell-mount": 1
     },
-    "unrouted_lines": {},
+    "unrouted_lines": {
+        "data-mail.cup.com-suricata-fast.log": 6678
+    },
     "parsers_not_disjoint": 0,
     "per_step": {
         "nikto": {
-            "labelled": 26276,
-            "parsed": 26276,
-            "cited": 174,
-            "coverage": 1.0,
-            "recall": 0.007
+            "labelled": 51613,
+            "parsed": 32577,
+            "cited": 6111,
+            "coverage": 0.631,
+            "recall": 0.188
         },
         "vrfy": {
-            "labelled": 1890,
-            "parsed": 20,
+            "labelled": 3187,
+            "parsed": 343,
             "cited": 0,
-            "coverage": 0.011,
+            "coverage": 0.108,
             "recall": 0.0
         },
         "hydra": {
-            "labelled": 2043,
-            "parsed": 2043,
-            "cited": 286,
-            "coverage": 1.0,
-            "recall": 0.14
+            "labelled": 4316,
+            "parsed": 2411,
+            "cited": 429,
+            "coverage": 0.559,
+            "recall": 0.178
         },
         "upload": {
-            "labelled": 3501,
-            "parsed": 74,
+            "labelled": 3547,
+            "parsed": 83,
             "cited": 0,
-            "coverage": 0.021,
+            "coverage": 0.023,
             "recall": 0.0
         },
         "mail-curl": {
-            "labelled": 3505,
-            "parsed": 60,
-            "cited": 4,
-            "coverage": 0.017,
-            "recall": 0.067
+            "labelled": 3536,
+            "parsed": 64,
+            "cited": 10,
+            "coverage": 0.018,
+            "recall": 0.156
         },
         "webshell-id": {
-            "labelled": 1789,
+            "labelled": 1804,
             "parsed": 37,
-            "cited": 5,
+            "cited": 9,
             "coverage": 0.021,
-            "recall": 0.135
+            "recall": 0.243
         },
         "webshell-netstat-nat": {
-            "labelled": 80,
+            "labelled": 94,
             "parsed": 4,
             "cited": 2,
-            "coverage": 0.05,
+            "coverage": 0.043,
             "recall": 0.5
         },
         "webshell-whoami": {
-            "labelled": 81,
+            "labelled": 86,
             "parsed": 2,
             "cited": 1,
-            "coverage": 0.025,
+            "coverage": 0.023,
             "recall": 0.5
         },
         "webshell-ps-aux": {
-            "labelled": 2313,
-            "parsed": 7,
+            "labelled": 2323,
+            "parsed": 10,
             "cited": 2,
-            "coverage": 0.003,
-            "recall": 0.286
+            "coverage": 0.004,
+            "recall": 0.2
         },
         "webshell-netstat-natp": {
             "labelled": 383,
@@ -194,67 +204,172 @@
             "recall": 0.667
         },
         "webshell-wget-eximsploitsh": {
-            "labelled": 1473,
+            "labelled": 1479,
             "parsed": 11,
             "cited": 2,
             "coverage": 0.007,
             "recall": 0.182
         },
         "webshell-w": {
-            "labelled": 2,
+            "labelled": 7,
             "parsed": 2,
             "cited": 0,
-            "coverage": 1.0,
+            "coverage": 0.286,
             "recall": 0.0
         },
         "webshell-cat-passwd": {
-            "labelled": 1169,
-            "parsed": 14,
-            "cited": 2,
-            "coverage": 0.012,
-            "recall": 0.143
+            "labelled": 1174,
+            "parsed": 15,
+            "cited": 6,
+            "coverage": 0.013,
+            "recall": 0.4
         },
         "webshell-netstat-t": {
-            "labelled": 1487,
-            "parsed": 18,
-            "cited": 4,
-            "coverage": 0.012,
-            "recall": 0.222
+            "labelled": 1549,
+            "parsed": 32,
+            "cited": 8,
+            "coverage": 0.021,
+            "recall": 0.25
         },
         "webshell-date": {
-            "labelled": 33,
-            "parsed": 6,
+            "labelled": 48,
+            "parsed": 9,
             "cited": 2,
-            "coverage": 0.182,
-            "recall": 0.333
+            "coverage": 0.188,
+            "recall": 0.222
         },
         "webshell-last": {
-            "labelled": 116,
+            "labelled": 117,
             "parsed": 3,
             "cited": 1,
             "coverage": 0.026,
             "recall": 0.333
         },
         "webshell-cd-home": {
-            "labelled": 12,
+            "labelled": 22,
             "parsed": 3,
+            "cited": 0,
+            "coverage": 0.136,
+            "recall": 0.0
+        },
+        "webshell-netstat-nau": {
+            "labelled": 1464,
+            "parsed": 127,
+            "cited": 2,
+            "coverage": 0.087,
+            "recall": 0.016
+        },
+        "nmap": {
+            "labelled": 288,
+            "parsed": 5,
+            "cited": 0,
+            "coverage": 0.017,
+            "recall": 0.0
+        },
+        "okay-upload-webshell": {
+            "labelled": 1952,
+            "parsed": 1,
+            "cited": 0,
+            "coverage": 0.001,
+            "recall": 0.0
+        },
+        "okay-curl": {
+            "labelled": 125,
+            "parsed": 5,
+            "cited": 4,
+            "coverage": 0.04,
+            "recall": 0.8
+        },
+        "webshell-uname-a": {
+            "labelled": 2,
+            "parsed": 0,
+            "cited": 0,
+            "coverage": 0.0,
+            "recall": null
+        },
+        "webshell-cat-meminfo": {
+            "labelled": 1,
+            "parsed": 0,
+            "cited": 0,
+            "coverage": 0.0,
+            "recall": null
+        },
+        "webshell-cat-fstab": {
+            "labelled": 1,
+            "parsed": 0,
+            "cited": 0,
+            "coverage": 0.0,
+            "recall": null
+        },
+        "webshell-cat-debianversion": {
+            "labelled": 39,
+            "parsed": 38,
+            "cited": 0,
+            "coverage": 0.974,
+            "recall": 0.0
+        },
+        "webshell-uname-r": {
+            "labelled": 30,
+            "parsed": 2,
+            "cited": 2,
+            "coverage": 0.067,
+            "recall": 1.0
+        },
+        "webshell-uname-ar": {
+            "labelled": 28,
+            "parsed": 1,
+            "cited": 1,
+            "coverage": 0.036,
+            "recall": 1.0
+        },
+        "webshell-ss-stplu": {
+            "labelled": 4,
+            "parsed": 1,
             "cited": 0,
             "coverage": 0.25,
             "recall": 0.0
         },
-        "webshell-netstat-nau": {
-            "labelled": 1205,
-            "parsed": 75,
+        "webshell-dpkg-exim4": {
+            "labelled": 141,
+            "parsed": 14,
+            "cited": 10,
+            "coverage": 0.099,
+            "recall": 0.714
+        },
+        "webshell-cd-tmp": {
+            "labelled": 20,
+            "parsed": 0,
+            "cited": 0,
+            "coverage": 0.0,
+            "recall": null
+        },
+        "webshell-chmod-eximsploitsh": {
+            "labelled": 1104,
+            "parsed": 15,
+            "cited": 2,
+            "coverage": 0.014,
+            "recall": 0.133
+        },
+        "webshell-eximsploitsh-netcat": {
+            "labelled": 1113,
+            "parsed": 10,
+            "cited": 7,
+            "coverage": 0.009,
+            "recall": 0.7
+        },
+        "webshell-ls-shadow": {
+            "labelled": 53,
+            "parsed": 1,
             "cited": 1,
-            "coverage": 0.062,
-            "recall": 0.013
+            "coverage": 0.019,
+            "recall": 1.0
         },
         "webshell-ls-www": {
             "labelled": 707,
             "parsed": 22,
-            "cited": 0,
+            "cited": 1,
             "coverage": 0.031,
-            "recall": 0.0
+            "recall": 0.045
         },
         "webshell-getent-passwd": {
             "labelled": 3,
@@ -263,61 +378,40 @@
             "coverage": 1.0,
             "recall": 0.0
         },
-        "webshell-cat-debianversion": {
-            "labelled": 38,
-            "parsed": 38,
-            "cited": 0,
-            "coverage": 1.0,
-            "recall": 0.0
-        },
         "webshell-cat-resolvconf": {
             "labelled": 51,
             "parsed": 2,
-            "cited": 0,
+            "cited": 1,
             "coverage": 0.039,
-            "recall": 0.0
+            "recall": 0.5
         },
         "webshell-lsbrelease-a": {
             "labelled": 2094,
             "parsed": 16,
-            "cited": 5,
+            "cited": 6,
             "coverage": 0.008,
-            "recall": 0.312
-        },
-        "webshell-dpkg-exim4": {
-            "labelled": 137,
-            "parsed": 14,
-            "cited": 10,
-            "coverage": 0.102,
-            "recall": 0.714
-        },
-        "webshell-eximsploitsh-netcat": {
-            "labelled": 1101,
-            "parsed": 10,
-            "cited": 1,
-            "coverage": 0.009,
-            "recall": 0.1
+            "recall": 0.375
         },
         "webshell-netstat-u": {
             "labelled": 424,
             "parsed": 5,
-            "cited": 1,
+            "cited": 2,
             "coverage": 0.012,
-            "recall": 0.2
+            "recall": 0.4
         },
         "webshell-cat-release": {
             "labelled": 229,
             "parsed": 3,
-            "cited": 1,
+            "cited": 2,
             "coverage": 0.013,
-            "recall": 0.333
+            "recall": 0.667
         },
         "webshell-clear": {
             "labelled": 296,
             "parsed": 12,
-            "cited": 0,
+            "cited": 5,
             "coverage": 0.041,
-            "recall": 0.0
+            "recall": 0.417
         },
         "webshell-who": {
             "labelled": 366,
@@ -357,30 +451,23 @@
         "webshell-cat-group": {
             "labelled": 286,
             "parsed": 4,
-            "cited": 0,
+            "cited": 1,
             "coverage": 0.014,
-            "recall": 0.0
+            "recall": 0.25
         },
         "webshell-cat-profile": {
             "labelled": 351,
             "parsed": 3,
-            "cited": 0,
+            "cited": 1,
             "coverage": 0.009,
-            "recall": 0.0
-        },
-        "nmap": {
-            "labelled": 279,
-            "parsed": 4,
-            "cited": 0,
-            "coverage": 0.014,
-            "recall": 0.0
+            "recall": 0.333
         },
         "webshell-cat-cpuinfo": {
             "labelled": 242,
             "parsed": 3,
-            "cited": 2,
+            "cited": 3,
             "coverage": 0.012,
-            "recall": 0.667
+            "recall": 1.0
         },
         "webshell-pwd": {
             "labelled": 47,
@@ -392,57 +479,22 @@
         "webshell-find-null": {
             "labelled": 2425,
             "parsed": 23,
-            "cited": 1,
+            "cited": 3,
             "coverage": 0.009,
-            "recall": 0.043
-        },
-        "webshell-cd-tmp": {
-            "labelled": 18,
-            "parsed": 0,
-            "cited": 0,
-            "coverage": 0.0,
-            "recall": null
-        },
-        "webshell-chmod-eximsploitsh": {
-            "labelled": 1103,
-            "parsed": 15,
-            "cited": 0,
-            "coverage": 0.014,
-            "recall": 0.0
-        },
-        "webshell-uname-ar": {
-            "labelled": 25,
-            "parsed": 1,
-            "cited": 0,
-            "coverage": 0.04,
-            "recall": 0.0
+            "recall": 0.13
         },
         "webshell-df-h": {
             "labelled": 53,
             "parsed": 3,
-            "cited": 2,
+            "cited": 3,
             "coverage": 0.057,
-            "recall": 0.667
+            "recall": 1.0
         },
         "webshell-ls": {
             "labelled": 69,
             "parsed": 3,
-            "cited": 1,
+            "cited": 3,
             "coverage": 0.043,
-            "recall": 0.333
-        },
-        "okay-upload-webshell": {
-            "labelled": 1949,
-            "parsed": 0,
-            "cited": 0,
-            "coverage": 0.0,
-            "recall": null
-        },
-        "okay-curl": {
-            "labelled": 124,
-            "parsed": 4,
-            "cited": 4,
-            "coverage": 0.032,
             "recall": 1.0
         },
         "webshell-ls-home": {
@@ -480,20 +532,6 @@
             "coverage": 0.007,
             "recall": 0.0
         },
-        "webshell-uname-r": {
-            "labelled": 28,
-            "parsed": 2,
-            "cited": 2,
-            "coverage": 0.071,
-            "recall": 1.0
-        },
-        "webshell-ls-shadow": {
-            "labelled": 49,
-            "parsed": 1,
-            "cited": 1,
-            "coverage": 0.02,
-            "recall": 1.0
-        },
         "webshell-uptime": {
             "labelled": 69,
             "parsed": 1,
@@ -513,8 +551,8 @@
         "slow_bruteforce": {
             "alerts": 1,
             "alerts_on_attack": 1,
-            "events_cited": 288,
-            "attack_events_cited": 286,
+            "events_cited": 431,
+            "attack_events_cited": 429,
             "severity": {
                 "high": 1
             }
@@ -522,8 +560,8 @@
         "web_scanning": {
             "alerts": 2,
             "alerts_on_attack": 2,
-            "events_cited": 10,
-            "attack_events_cited": 10,
+            "events_cited": 48,
+            "attack_events_cited": 48,
             "severity": {
                 "high": 2
             }
@@ -531,8 +569,8 @@
         "web_auth_bruteforce": {
             "alerts": 2,
             "alerts_on_attack": 2,
-            "events_cited": 120,
-            "attack_events_cited": 120,
+            "events_cited": 125,
+            "attack_events_cited": 125,
             "severity": {
                 "high": 2
             }
@@ -546,34 +584,50 @@
                 "high": 2
             }
         },
-        "webshell_command": {
-            "alerts": 44,
-            "alerts_on_attack": 44,
-            "events_cited": 44,
-            "attack_events_cited": 44,
+        "web_attack_payload": {
+            "alerts": 23,
+            "alerts_on_attack": 23,
+            "events_cited": 6082,
+            "attack_events_cited": 6082,
             "severity": {
-                "high": 44
+                "high": 18,
+                "medium": 5
+            }
+        },
+        "webshell_command": {
+            "alerts": 79,
+            "alerts_on_attack": 79,
+            "events_cited": 79,
+            "attack_events_cited": 79,
+            "severity": {
+                "high": 71,
+                "medium": 8
             }
         },
         "alert_flood": {
             "alerts": 1,
             "alerts_on_attack": 1,
-            "events_cited": 26,
-            "attack_events_cited": 26,
+            "events_cited": 30,
+            "attack_events_cited": 30,
             "severity": {
                 "high": 1
             }
         }
     },
-    "steps_total": 55,
+    "steps_total": 59,
     "steps_detected": [
         "hydra",
         "mail-curl",
         "nikto",
         "okay-curl",
         "webshell-cat-cpuinfo",
+        "webshell-cat-group",
         "webshell-cat-passwd",
+        "webshell-cat-profile",
         "webshell-cat-release",
+        "webshell-cat-resolvconf",
+        "webshell-chmod-eximsploitsh",
+        "webshell-clear",
         "webshell-date",
         "webshell-df-h",
         "webshell-dpkg-exim4",
@@ -585,6 +639,7 @@
         "webshell-ls-home",
         "webshell-ls-root",
         "webshell-ls-shadow",
+        "webshell-ls-www",
         "webshell-lsbrelease-a",
         "webshell-mount",
         "webshell-netstat-l",
@@ -595,12 +650,13 @@
         "webshell-netstat-u",
         "webshell-ps-A",
         "webshell-ps-aux",
+        "webshell-uname-ar",
         "webshell-uname-r",
         "webshell-uptime",
         "webshell-wget-eximsploitsh",
         "webshell-who",
         "webshell-whoami"
     ],
-    "step_recall": 0.6,
-    "event_recall": 0.018
+    "step_recall": 0.678,
+    "event_recall": 0.184
 }

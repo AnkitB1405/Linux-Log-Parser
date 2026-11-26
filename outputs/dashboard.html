@@ -61,16 +61,16 @@ footer a{color:var(--muted)}
     <p class="sub">Detection engine for a Linux homelab &mdash; five log sources
     normalised into one event stream that eleven detectors read. Pure standard
     library, no dependencies.</p>
-    <p class="stamp">generated 2026-11-04 13:14</p>
+    <p class="stamp">generated 2026-11-26 11:28</p>
   </header>
 
   <section class="tiles">
-    <div class='tile '><b>220</b><span>events parsed</span></div>
-    <div class='tile '><b>5</b><span>log sources</span></div>
-    <div class='tile '><b>48</b><span>event types</span></div>
-    <div class='tile '><b>32</b><span>alerts</span></div>
-    <div class='tile high'><b>17</b><span>high severity</span></div>
-    <div class='tile medium'><b>15</b><span>medium severity</span></div>
+    <div class='tile '><b>418</b><span>events parsed</span></div>
+    <div class='tile '><b>9</b><span>log sources</span></div>
+    <div class='tile '><b>82</b><span>event types</span></div>
+    <div class='tile '><b>40</b><span>alerts</span></div>
+    <div class='tile high'><b>19</b><span>high severity</span></div>
+    <div class='tile medium'><b>21</b><span>medium severity</span></div>
   </section>
 <h2>Evaluated against labelled datasets</h2>
 <p class="sub">Precision is the honest headline: of the
@@ -79,27 +79,32 @@ footer a{color:var(--muted)}
         parser consumed is a coverage ceiling needing a parser, a line parsed
         but never cited is a detection miss needing a detector.</p>
 <div class="table-wrap"><table><thead><tr><th>dataset</th><th class="n">events</th><th class="n">labelled lines</th><th class="n">steps</th><th class="n">step recall</th><th class="n">alerts</th><th class="n">alert precision</th></tr></thead><tbody>
-<tr><td><b>ait</b><div class='sub'>AIT Log Data Set v1.1 (Landauer et al., 2022)</div></td><td class='n'>506,582</td><td class='n'>79,581</td><td class='n'>33/55</td><td class='n'>0.600</td><td class='n'>52</td><td class='n good'>1.000</td></tr>
-<tr><td><b>ait2</b><div class='sub'>AIT Log Data Set v2.1 (Landauer et al., 2023)</div></td><td class='n'>416,365</td><td class='n'>1,369,978</td><td class='n'>8/21</td><td class='n'>0.381</td><td class='n'>5</td><td class='n good'>0.800</td></tr>
-<tr><td><b>webx</b><div class='sub'>Web Server Log Dataset, organization-x (MIT)</div></td><td class='n'>223,508</td><td class='n'>31,054</td><td class='n'>1/10</td><td class='n'>0.100</td><td class='n'>2</td><td class='n fair'>0.500</td></tr>
+<tr><td><b>ait</b><div class='sub'>AIT Log Data Set v1.1 (Landauer et al., 2022)</div></td><td class='n'>643,442</td><td class='n'>109,022</td><td class='n'>40/59</td><td class='n'>0.678</td><td class='n'>110</td><td class='n good'>1.000</td></tr>
+<tr><td><b>ait2</b><div class='sub'>AIT Log Data Set v2.1 (Landauer et al., 2023)</div></td><td class='n'>656,946</td><td class='n'>1,369,978</td><td class='n'>12/21</td><td class='n'>0.571</td><td class='n'>7</td><td class='n good'>1.000</td></tr>
+<tr><td><b>webx</b><div class='sub'>Web Server Log Dataset, organization-x (MIT)</div></td><td class='n'>223,508</td><td class='n'>31,054</td><td class='n'>9/10</td><td class='n'>0.900</td><td class='n'>10</td><td class='n good'>0.800</td></tr>
 </tbody></table></div>
 <h2>Per detector</h2>
 <h3>ait</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>webshell_command</td><td class='n'>44</td><td class='n'>44</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
+<tr><td class='mono'>webshell_command</td><td class='n'>79</td><td class='n'>79</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
+<tr><td class='mono'>web_attack_payload</td><td class='n'>23</td><td class='n'>23</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_scanning</td><td class='n'>2</td><td class='n'>2</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_auth_bruteforce</td><td class='n'>2</td><td class='n'>2</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_credential_compromise</td><td class='n'>2</td><td class='n'>2</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>slow_bruteforce</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>0.993</td></tr>
+<tr><td class='mono'>slow_bruteforce</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>0.995</td></tr>
 <tr><td class='mono'>alert_flood</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 </tbody></table></div>
 <h3>ait2</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>web_scanning</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
+<tr><td class='mono'>web_scanning</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_auth_bruteforce</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_credential_compromise</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>web_server_errors</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
+<tr><td class='mono'>dns_exfiltration</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
+<tr><td class='mono'>dns_subdomain_scan</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 <tr><td class='mono'>sensitive_command</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 </tbody></table></div>
 <h3>webx</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
+<tr><td class='mono'>web_attack_payload</td><td class='n'>7</td><td class='n'>7</td><td class='n good'>1.000</td><td class='n'>0.694</td></tr>
+<tr><td class='mono'>web_scanning</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
 <tr><td class='mono'>web_credential_compromise</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
 <tr><td class='mono'>web_server_errors</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
 </tbody></table></div>
@@ -110,54 +115,58 @@ footer a{color:var(--muted)}
         A coverage of 1.0 with recall 0.0 means the lines were read and nothing
         fired &mdash; that is a detector gap, not a parser one.</p>
 <h3>ait</h3><div class="table-wrap"><table><thead><tr><th>attack step</th><th class="n">labelled</th><th class="n">parsed</th><th class="n">cited</th><th class="n">coverage</th><th class="n">recall</th></tr></thead><tbody>
-<tr class='hit'><td class='mono'>nikto</td><td class='n'>26,276</td><td class='n'>26,276</td><td class='n'>174</td><td class='n'>1.000</td><td class='n'>0.007</td></tr>
+<tr class='hit'><td class='mono'>nikto</td><td class='n'>51,613</td><td class='n'>32,577</td><td class='n'>6,111</td><td class='n'>0.631</td><td class='n'>0.188</td></tr>
 <tr class='miss'><td class='mono'>webshell-ifconfig</td><td class='n'>14,403</td><td class='n'>102</td><td class='n'>0</td><td class='n'>0.007</td><td class='n'>0.000</td></tr>
-<tr class='hit'><td class='mono'>mail-curl</td><td class='n'>3,505</td><td class='n'>60</td><td class='n'>4</td><td class='n'>0.017</td><td class='n'>0.067</td></tr>
-<tr class='miss'><td class='mono'>upload</td><td class='n'>3,501</td><td class='n'>74</td><td class='n'>0</td><td class='n'>0.021</td><td class='n'>0.000</td></tr>
-<tr class='hit'><td class='mono'>webshell-find-null</td><td class='n'>2,425</td><td class='n'>23</td><td class='n'>1</td><td class='n'>0.009</td><td class='n'>0.043</td></tr>
-<tr class='hit'><td class='mono'>webshell-ps-aux</td><td class='n'>2,313</td><td class='n'>7</td><td class='n'>2</td><td class='n'>0.003</td><td class='n'>0.286</td></tr>
-<tr class='hit'><td class='mono'>webshell-lsbrelease-a</td><td class='n'>2,094</td><td class='n'>16</td><td class='n'>5</td><td class='n'>0.008</td><td class='n'>0.312</td></tr>
-<tr class='hit'><td class='mono'>hydra</td><td class='n'>2,043</td><td class='n'>2,043</td><td class='n'>286</td><td class='n'>1.000</td><td class='n'>0.140</td></tr>
-<tr class='miss'><td class='mono'>okay-upload-webshell</td><td class='n'>1,949</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
-<tr class='miss'><td class='mono'>vrfy</td><td class='n'>1,890</td><td class='n'>20</td><td class='n'>0</td><td class='n'>0.011</td><td class='n'>0.000</td></tr>
-<tr class='hit'><td class='mono'>webshell-id</td><td class='n'>1,789</td><td class='n'>37</td><td class='n'>5</td><td class='n'>0.021</td><td class='n'>0.135</td></tr>
-<tr class='hit'><td class='mono'>webshell-netstat-t</td><td class='n'>1,487</td><td class='n'>18</td><td class='n'>4</td><td class='n'>0.012</td><td class='n'>0.222</td></tr>
-<tr class='hit'><td class='mono'>webshell-wget-eximsploitsh</td><td class='n'>1,473</td><td class='n'>11</td><td class='n'>2</td><td class='n'>0.007</td><td class='n'>0.182</td></tr>
+<tr class='hit'><td class='mono'>hydra</td><td class='n'>4,316</td><td class='n'>2,411</td><td class='n'>429</td><td class='n'>0.559</td><td class='n'>0.178</td></tr>
+<tr class='miss'><td class='mono'>upload</td><td class='n'>3,547</td><td class='n'>83</td><td class='n'>0</td><td class='n'>0.023</td><td class='n'>0.000</td></tr>
+<tr class='hit'><td class='mono'>mail-curl</td><td class='n'>3,536</td><td class='n'>64</td><td class='n'>10</td><td class='n'>0.018</td><td class='n'>0.156</td></tr>
+<tr class='miss'><td class='mono'>vrfy</td><td class='n'>3,187</td><td class='n'>343</td><td class='n'>0</td><td class='n'>0.108</td><td class='n'>0.000</td></tr>
+<tr class='hit'><td class='mono'>webshell-find-null</td><td class='n'>2,425</td><td class='n'>23</td><td class='n'>3</td><td class='n'>0.009</td><td class='n'>0.130</td></tr>
+<tr class='hit'><td class='mono'>webshell-ps-aux</td><td class='n'>2,323</td><td class='n'>10</td><td class='n'>2</td><td class='n'>0.004</td><td class='n'>0.200</td></tr>
+<tr class='hit'><td class='mono'>webshell-lsbrelease-a</td><td class='n'>2,094</td><td class='n'>16</td><td class='n'>6</td><td class='n'>0.008</td><td class='n'>0.375</td></tr>
+<tr class='miss'><td class='mono'>okay-upload-webshell</td><td class='n'>1,952</td><td class='n'>1</td><td class='n'>0</td><td class='n'>0.001</td><td class='n'>0.000</td></tr>
+<tr class='hit'><td class='mono'>webshell-id</td><td class='n'>1,804</td><td class='n'>37</td><td class='n'>9</td><td class='n'>0.021</td><td class='n'>0.243</td></tr>
+<tr class='hit'><td class='mono'>webshell-netstat-t</td><td class='n'>1,549</td><td class='n'>32</td><td class='n'>8</td><td class='n'>0.021</td><td class='n'>0.250</td></tr>
+<tr class='hit'><td class='mono'>webshell-wget-eximsploitsh</td><td class='n'>1,479</td><td class='n'>11</td><td class='n'>2</td><td class='n'>0.007</td><td class='n'>0.182</td></tr>
 <tr class='hit'><td class='mono'>webshell-ls-home</td><td class='n'>1,467</td><td class='n'>11</td><td class='n'>2</td><td class='n'>0.007</td><td class='n'>0.182</td></tr>
 </tbody></table></div>
 <h3>ait2</h3><div class="table-wrap"><table><thead><tr><th>attack step</th><th class="n">labelled</th><th class="n">parsed</th><th class="n">cited</th><th class="n">coverage</th><th class="n">recall</th></tr></thead><tbody>
-<tr class='hit'><td class='mono'>foothold</td><td class='n'>412,779</td><td class='n'>412,173</td><td class='n'>640</td><td class='n'>0.999</td><td class='n'>0.002</td></tr>
-<tr class='hit'><td class='mono'>attacker_http</td><td class='n'>412,167</td><td class='n'>412,167</td><td class='n'>640</td><td class='n'>1.000</td><td class='n'>0.002</td></tr>
-<tr class='hit'><td class='mono'>dirb</td><td class='n'>407,351</td><td class='n'>407,351</td><td class='n'>635</td><td class='n'>1.000</td><td class='n'>0.002</td></tr>
-<tr class='miss'><td class='mono'>dnsteal</td><td class='n'>44,018</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
-<tr class='miss'><td class='mono'>attacker</td><td class='n'>44,018</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
-<tr class='miss'><td class='mono'>dnsteal-received</td><td class='n'>44,016</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
-<tr class='hit'><td class='mono'>wpscan</td><td class='n'>4,802</td><td class='n'>4,794</td><td class='n'>5</td><td class='n'>0.998</td><td class='n'>0.001</td></tr>
-<tr class='miss'><td class='mono'>dns_scan</td><td class='n'>414</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
-<tr class='miss'><td class='mono'>service_scan</td><td class='n'>102</td><td class='n'>12</td><td class='n'>0</td><td class='n'>0.118</td><td class='n'>0.000</td></tr>
-<tr class='hit'><td class='mono'>escalate</td><td class='n'>87</td><td class='n'>19</td><td class='n'>1</td><td class='n'>0.218</td><td class='n'>0.053</td></tr>
-<tr class='miss'><td class='mono'>network_scan</td><td class='n'>62</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
+<tr class='hit'><td class='mono'>foothold</td><td class='n'>412,779</td><td class='n'>412,751</td><td class='n'>23,491</td><td class='n'>1.000</td><td class='n'>0.057</td></tr>
+<tr class='hit'><td class='mono'>attacker_http</td><td class='n'>412,167</td><td class='n'>412,167</td><td class='n'>23,357</td><td class='n'>1.000</td><td class='n'>0.057</td></tr>
+<tr class='hit'><td class='mono'>dirb</td><td class='n'>407,351</td><td class='n'>407,351</td><td class='n'>23,343</td><td class='n'>1.000</td><td class='n'>0.057</td></tr>
+<tr class='hit'><td class='mono'>dnsteal</td><td class='n'>44,018</td><td class='n'>44,016</td><td class='n'>49</td><td class='n'>1.000</td><td class='n'>0.001</td></tr>
+<tr class='hit'><td class='mono'>attacker</td><td class='n'>44,018</td><td class='n'>44,016</td><td class='n'>49</td><td class='n'>1.000</td><td class='n'>0.001</td></tr>
+<tr class='hit'><td class='mono'>dnsteal-received</td><td class='n'>44,016</td><td class='n'>44,016</td><td class='n'>49</td><td class='n'>1.000</td><td class='n'>0.001</td></tr>
+<tr class='hit'><td class='mono'>wpscan</td><td class='n'>4,802</td><td class='n'>4,802</td><td class='n'>14</td><td class='n'>1.000</td><td class='n'>0.003</td></tr>
+<tr class='hit'><td class='mono'>dns_scan</td><td class='n'>414</td><td class='n'>414</td><td class='n'>134</td><td class='n'>1.000</td><td class='n'>0.324</td></tr>
+<tr class='miss'><td class='mono'>service_scan</td><td class='n'>102</td><td class='n'>102</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='hit'><td class='mono'>escalate</td><td class='n'>87</td><td class='n'>25</td><td class='n'>1</td><td class='n'>0.287</td><td class='n'>0.040</td></tr>
+<tr class='miss'><td class='mono'>network_scan</td><td class='n'>62</td><td class='n'>62</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
 <tr class='miss'><td class='mono'>crack_passwords</td><td class='n'>46</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
 <tr class='miss'><td class='mono'>attacker_vpn</td><td class='n'>28</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
-<tr class='miss'><td class='mono'>webshell_cmd</td><td class='n'>23</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0.739</td><td class='n'>0.000</td></tr>
+<tr class='miss'><td class='mono'>webshell_cmd</td><td class='n'>23</td><td class='n'>23</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
 </tbody></table></div>
 <h3>webx</h3><div class="table-wrap"><table><thead><tr><th>attack step</th><th class="n">labelled</th><th class="n">parsed</th><th class="n">cited</th><th class="n">coverage</th><th class="n">recall</th></tr></thead><tbody>
-<tr class='hit'><td class='mono'>rce_shell</td><td class='n'>19,799</td><td class='n'>19,799</td><td class='n'>6</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>dir_scan</td><td class='n'>10,866</td><td class='n'>10,866</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>sql_injection_attempt</td><td class='n'>167</td><td class='n'>166</td><td class='n'>0</td><td class='n'>0.994</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>rce_read_file</td><td class='n'>135</td><td class='n'>135</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>remote_code</td><td class='n'>54</td><td class='n'>54</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>cross_site_scripting</td><td class='n'>16</td><td class='n'>16</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>rce_java</td><td class='n'>9</td><td class='n'>9</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>file_inclusion</td><td class='n'>5</td><td class='n'>5</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>shell_execution</td><td class='n'>2</td><td class='n'>2</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
+<tr class='hit'><td class='mono'>rce_shell</td><td class='n'>19,799</td><td class='n'>19,799</td><td class='n'>102</td><td class='n'>1.000</td><td class='n'>0.005</td></tr>
+<tr class='hit'><td class='mono'>dir_scan</td><td class='n'>10,866</td><td class='n'>10,866</td><td class='n'>7</td><td class='n'>1.000</td><td class='n'>0.001</td></tr>
+<tr class='hit'><td class='mono'>sql_injection_attempt</td><td class='n'>167</td><td class='n'>166</td><td class='n'>149</td><td class='n'>0.994</td><td class='n'>0.898</td></tr>
+<tr class='hit'><td class='mono'>rce_read_file</td><td class='n'>135</td><td class='n'>135</td><td class='n'>130</td><td class='n'>1.000</td><td class='n'>0.963</td></tr>
+<tr class='hit'><td class='mono'>remote_code</td><td class='n'>54</td><td class='n'>54</td><td class='n'>51</td><td class='n'>1.000</td><td class='n'>0.944</td></tr>
+<tr class='hit'><td class='mono'>cross_site_scripting</td><td class='n'>16</td><td class='n'>16</td><td class='n'>16</td><td class='n'>1.000</td><td class='n'>1.000</td></tr>
+<tr class='hit'><td class='mono'>rce_java</td><td class='n'>9</td><td class='n'>9</td><td class='n'>9</td><td class='n'>1.000</td><td class='n'>1.000</td></tr>
+<tr class='hit'><td class='mono'>file_inclusion</td><td class='n'>5</td><td class='n'>5</td><td class='n'>5</td><td class='n'>1.000</td><td class='n'>1.000</td></tr>
+<tr class='hit'><td class='mono'>shell_execution</td><td class='n'>2</td><td class='n'>2</td><td class='n'>2</td><td class='n'>1.000</td><td class='n'>1.000</td></tr>
 <tr class='miss'><td class='mono'>unkown_sync</td><td class='n'>1</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
 </tbody></table></div>
 <h2>Sources in the last run</h2><div class="table-wrap"><table><thead><tr><th>source</th><th class="n">events</th><th class="n">event types</th></tr></thead><tbody>
 <tr><td class='mono'>docker</td><td class='n'>84</td><td class='n'>13</td></tr>
+<tr><td class='mono'>syslog</td><td class='n'>80</td><td class='n'>15</td></tr>
 <tr><td class='mono'>ssh</td><td class='n'>64</td><td class='n'>8</td></tr>
+<tr><td class='mono'>mail</td><td class='n'>60</td><td class='n'>13</td></tr>
+<tr><td class='mono'>dns</td><td class='n'>42</td><td class='n'>7</td></tr>
 <tr><td class='mono'>auth</td><td class='n'>37</td><td class='n'>19</td></tr>
 <tr><td class='mono'>web</td><td class='n'>26</td><td class='n'>6</td></tr>
+<tr><td class='mono'>suricata</td><td class='n'>16</td><td class='n'>2</td></tr>
 <tr><td class='mono'>audit</td><td class='n'>9</td><td class='n'>2</td></tr>
 </tbody></table></div>
 <h2>Alerts</h2><div class="table-wrap"><table><thead><tr><th>severity</th><th>type</th><th>subject</th><th>recommended action</th></tr></thead><tbody>
@@ -167,17 +176,19 @@ footer a{color:var(--muted)}
 <tr><td><span class='pill high'>high</span></td><td class='mono'>credential_spray</td><td class='mono'>203.0.113.40</td><td class='muted'>block_ip — one source guessing many accounts is enumeration, not a user mistyping</td></tr>
 <tr><td><span class='pill high'>high</span></td><td class='mono'>root_bruteforce</td><td class='mono'>203.0.113.40</td><td class='muted'>block_ip and report</td></tr>
 <tr><td><span class='pill high'>high</span></td><td class='mono'>sensitive_command</td><td class='mono'>svc-backup</td><td class='muted'>confirm this read was authorised; treat the credentials as exposed</td></tr>
+<tr><td><span class='pill high'>high</span></td><td class='mono'>service_instability</td><td class='mono'>lp-web</td><td class='muted'>investigate service immediately</td></tr>
 <tr><td><span class='pill high'>high</span></td><td class='mono'>service_instability</td><td class='mono'>ssh</td><td class='muted'>investigate service immediately</td></tr>
 <tr><td><span class='pill high'>high</span></td><td class='mono'>slow_bruteforce</td><td class='mono'>203.0.113.40</td><td class='muted'>block_ip and report</td></tr>
 <tr><td><span class='pill high'>high</span></td><td class='mono'>unauthorized_auth_method</td><td class='mono'>192.0.2.25</td><td class='muted'>inspect authorized_keys for this user and revoke unknown keys</td></tr>
 <tr><td><span class='pill high'>high</span></td><td class='mono'>unauthorized_auth_method</td><td class='mono'>192.0.2.91</td><td class='muted'>inspect authorized_keys for this user and revoke unknown keys</td></tr>
 <tr><td><span class='pill high'>high</span></td><td class='mono'>unexpected_shadow_read</td><td class='mono'>www-data</td><td class='muted'>treat every credential in that file as exposed</td></tr>
+<tr><td><span class='pill high'>high</span></td><td class='mono'>web_attack_payload</td><td class='mono'>172.17.0.1</td><td class='muted'>block_ip and treat as compromise — the application answered one of these with 2xx</td></tr>
 <tr><td><span class='pill high'>high</span></td><td class='mono'>web_credential_compromise</td><td class='mono'>203.0.113.77</td><td class='muted'>verify this session and reset the credential</td></tr>
 <tr><td><span class='pill high'>high</span></td><td class='mono'>web_scanning</td><td class='mono'>172.17.0.1</td><td class='muted'>block_ip — nikto identified itself in the user agent</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data ran an interactive command — treat the service as compromised and find how the command was delivered</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data ran an interactive command — treat the service as compromised and find how the command was delivered</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data ran an interactive command — treat the service as compromised and find how the command was delivered</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data ran an interactive command — treat the service as compromised and find how the command was delivered</td></tr>
+<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data is a service account with no terminal, and it ran `id` — treat the service as compromised and find how the command was delivered</td></tr>
+<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data is a service account with no terminal, and it ran `whoami` — treat the service as compromised and find how the command was delivered</td></tr>
+<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data is a service account with no terminal, and it ran `netstat` — treat the service as compromised and find how the command was delivered</td></tr>
+<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data is a service account with no terminal, and it ran `wget` — treat the service as compromised and find how the command was delivered</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>behavior_anomaly</td><td class='mono'>203.0.113.40</td><td class='muted'>monitor activity</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>behavior_anomaly</td><td class='mono'>192.0.2.20</td><td class='muted'>monitor activity</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>bruteforce</td><td class='mono'>198.51.100.10</td><td class='muted'>monitor</td></tr>
@@ -186,12 +197,18 @@ footer a{color:var(--muted)}
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>bruteforce</td><td class='mono'>203.0.113.90</td><td class='muted'>monitor</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>container_exec</td><td class='mono'>lp-web</td><td class='muted'>confirm this exec was expected</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>credential_compromise</td><td class='mono'>192.0.2.20</td><td class='muted'>verify login</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>dns_exfiltration</td><td class='mono'>10.35.33.111</td><td class='muted'>capture the query names and decode them before blocking (ycgjslfptkev.com)</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>privilege_recon</td><td class='mono'>intern</td><td class='muted'>confirm who was testing their privileges</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>service_failure</td><td class='mono'>lscpd.service</td><td class='muted'>service failed once — confirm it recovered</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>service_failure</td><td class='mono'>deka-agent.service</td><td class='muted'>service failed once — confirm it recovered</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>service_failure</td><td class='mono'>deka-monitoring-agent.service</td><td class='muted'>service failed once — confirm it recovered</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user01</td><td class='muted'>verify these logins were expected</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user02</td><td class='muted'>verify these logins were expected</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user03</td><td class='muted'>verify these logins were expected</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>engineer</td><td class='muted'>verify these logins were expected</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>slow_bruteforce</td><td class='mono'>192.0.2.20</td><td class='muted'>monitor</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>web_attack_payload</td><td class='mono'>172.17.0.1</td><td class='muted'>review the request and whether the application answered it</td></tr>
+<tr><td><span class='pill medium'>medium</span></td><td class='mono'>web_attack_payload</td><td class='mono'>172.17.0.1</td><td class='muted'>review the request and whether the application answered it</td></tr>
 <tr><td><span class='pill medium'>medium</span></td><td class='mono'>web_server_errors</td><td class='mono'>198.51.100.9</td><td class='muted'>repeated 5xx from one address — check whether input is breaking the app</td></tr>
 </tbody></table></div>
 
@@ -199,7 +216,7 @@ footer a{color:var(--muted)}
     <span>Ankit Bembalgi &middot;
       <a href="https://github.com/AnkitB1405/Linux-Log-Parser">github.com/AnkitB1405/Linux-Log-Parser</a>
     </span>
-    <span>18 alert types &middot; 3 evaluation
+    <span>21 alert types &middot; 3 evaluation
       runs</span>
   </footer>
 </div></body></html>

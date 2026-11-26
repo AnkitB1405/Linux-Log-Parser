@@ -529,25 +529,49 @@ Phase 0   ██████████ 100%
 
 Phase 1   ██████████ 100%
 
-Phase 2   █████░░░░░ 50%
+Phase 2   █████████░ 90%
 
-Phase 3   █████░░░░░ 55%
+Phase 3   ████████░░ 85%
 
 Phase 4   ██████████ 100%
 
-Phase 5   █████░░░░░ 50%
+Phase 5   ██████░░░░ 60%
 
 Phase 6   ░░░░░░░░░░ 0%
 
-Phase 7   ░░░░░░░░░░ 0%
+Phase 7   ███░░░░░░░ 25%
 
 Phase 8   ░░░░░░░░░░ 0%
 
 Phase 9   ░░░░░░░░░░ 0%
 
 Phase 10  ░░░░░░░░░░ 0%
-Phase 11  ░░░░░░░░░░ 0%
+Phase 11  ████████░░ 80%
 ```
+
+Movement on 2026-11-21 (the overnight batch — seven parallel agents):
+
+| Phase | Was | Now | What moved it |
+|---|---|---|---|
+| 2 Parsers | 75% | **90%** | four parsers shipped — DNS, syslog, mail, Suricata. Nine total. Remaining: the Docker events collector and `docker inspect` enrichment, both of which need a live daemon, plus container stdout |
+| 3 Detection | 70% | **85%** | two detectors added (`dns_anomaly`, `persistence`), five existing ones fixed or re-scoped. Thirteen total. Remaining: lateral movement, network abuse, and retuning `service_anomaly`'s bands, which measurement showed are near-noise on systemd |
+| 11 Evaluation | 70% | **80%** | every corpus re-scored; AIT v2.1 step recall 0.381 → 0.571 and org-x 0.100 → 0.900 |
+
+Movement since the previous update (2026-08-31 → 2026-11-18):
+
+| Phase | Was | Now | What moved it |
+|---|---|---|---|
+| 2 Parsers | 50% | **75%** | auth.log and auditd parsers shipped; the envelope table grew from 2 OS formats to 4 (RFC 5424, journald `short-full`, `<pri>` prefixes, busybox facility tokens) |
+| 3 Detection | 55% | **70%** | `privilege_anomaly` and `post_exploitation` shipped (11 detectors); site policy extracted to `config.py`; the alert flood fixed and per-type capping removed |
+| 5 Outputs | 50% | **60%** | `dashboard.py` renders the measured results with zero dependencies. Retention still absent — the blocker under Phases 6, 7, 10 and lateral movement |
+| 7 Dashboard | 0% | **25%** | the *evaluation* dashboard ships; the live operational one still waits on retention |
+| 11 Evaluation | 0% | **70%** | the harness exists and has run against three public corpora (1.15M events). Open: verify org-y, pin the numbers in a test, publish the table |
+
+Phase 11 is the one worth explaining. It went from a plan to the thing that
+drives the other phases: it has now overturned the backlog's own priorities
+twice, demoting work that was top-ranked on assumption and promoting work the
+measurement showed mattered. Before it existed, every number this project
+reported was circular — the fixtures were written alongside the parsers.
 
 ---
 
@@ -555,6 +579,52 @@ Phase 11  ░░░░░░░░░░ 0%
 
 Current Focus:
 
-> Phase 4 is closed — the schema is unified and alerts are traceable back to
-> the log lines that raised them. Next: the severity band fixes, then the
-> second (non-SSH) parser, which the normalized schema now makes cheap.
+> Measurement sets the priorities, and it has now overturned this project's own
+> backlog three times. **Nine sources feed one event stream that thirteen
+> detectors read**, scored against three public labelled corpora.
+>
+> | Corpus | Alert precision | Step recall |
+> |---|---|---|
+> | AIT v1.1 (developed against) | **1.000** | 0.678 (40/59) |
+> | AIT v2.1 (held back) | **1.000** | 0.571 (12/21) |
+> | org-x (held back) | **0.800** | 0.900 (9/10) |
+>
+> The 2026-11-21 batch raised precision on every corpus while raising recall on
+> every corpus. That is the uncommon direction, so two caveats travel with the
+> table: org-x's 0.900 is honestly **0.800** (`dir_scan` ticks over on a label
+> that encodes "came from a Windows browser", which cannot be earned without
+> flagging all normal Windows traffic), and AIT v1.1's 0.678 is the measured
+> **ceiling** — of the 19 uncited steps, 7 are shell builtins that never
+> `execve`, 5 are label noise, and 7 are coverage gaps.
+>
+> Next, ranked by what the measurement showed:
+>
+> 1. **Retune `service_anomaly`, or replace its bands.** The inherited
+>    300s/3/5 are close to noise on the systemd path: on a host where nothing
+>    was flapping it raised 9 alerts, 4 of them `high`, and named **none** of
+>    the 3 units that actually failed — `user@0.service` starts and stops on
+>    every root login. `syslog_parser` already surfaces systemd's own
+>    `restart_count`, which replaces a tuned guess with a number the OS
+>    computed. Highest-value open lead.
+> 2. **Fixtures for the four new parsers.** `sample_logs/` has none for DNS,
+>    syslog, mail or Suricata, so `main.py` reads five sources while
+>    `evaluate.py` routes nine. AIT data is not ours to redistribute, so these
+>    need carving by hand or by a committed script.
+> 3. **A detector that reads `ids_alert`.** The Suricata parser produces events
+>    nothing consumes — coverage without detection. The cheap version bands on
+>    `suricata_severity`; the useful one correlates with `web_anomaly` on the
+>    same `source_ip`.
+> 4. **Verify the three unverified detectors against real data.** Trust tiers,
+>    the `su` correlation and `persistence` have never executed on anything but
+>    synthetic asserts — the fixture has no successful root login, one `su`
+>    line and zero `su` failures. `python3 main.py --live` **on the homelab**
+>    exercises the first.
+>
+> Then: verify org-y or drop it from the published table, and pin each corpus's
+> step recall in a test, because suppression logic has twice silently moved the
+> headline number.
+>
+> The standing blocker underneath everything is **retention**: `outputs/*.json`
+> are overwritten every run, so nothing can be compared across time. It sits
+> under Phases 6, 7, 10 and lateral movement, and it is also what makes the
+> whole pipeline batch-only — the same wall Phase 9 hits.

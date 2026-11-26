@@ -1,14 +1,14 @@
 {
     "dataset_dir": "webx",
     "dataset": "Web Server Log Dataset, organization-x (MIT)",
-    "generated": "2026-11-04T13:14:38",
+    "generated": "2026-11-26T11:27:44",
     "events": 223508,
     "events_by_source": {
         "web": 219174,
         "auth": 4332,
         "ssh": 2
     },
-    "alerts": 2,
+    "alerts": 10,
     "labelled_lines": {
         "dir_scan": 10866,
         "rce_shell": 19799,
@@ -47,65 +47,65 @@
         "dir_scan": {
             "labelled": 10866,
             "parsed": 10866,
-            "cited": 0,
+            "cited": 7,
             "coverage": 1.0,
-            "recall": 0.0
+            "recall": 0.001
         },
         "rce_shell": {
             "labelled": 19799,
             "parsed": 19799,
-            "cited": 6,
+            "cited": 102,
             "coverage": 1.0,
-            "recall": 0.0
+            "recall": 0.005
         },
         "sql_injection_attempt": {
             "labelled": 167,
             "parsed": 166,
-            "cited": 0,
+            "cited": 149,
             "coverage": 0.994,
-            "recall": 0.0
+            "recall": 0.898
         },
         "rce_read_file": {
             "labelled": 135,
             "parsed": 135,
-            "cited": 0,
+            "cited": 130,
             "coverage": 1.0,
-            "recall": 0.0
+            "recall": 0.963
         },
         "cross_site_scripting": {
             "labelled": 16,
             "parsed": 16,
-            "cited": 0,
+            "cited": 16,
             "coverage": 1.0,
-            "recall": 0.0
+            "recall": 1.0
         },
         "remote_code": {
             "labelled": 54,
             "parsed": 54,
-            "cited": 0,
+            "cited": 51,
             "coverage": 1.0,
-            "recall": 0.0
+            "recall": 0.944
         },
         "file_inclusion": {
             "labelled": 5,
             "parsed": 5,
-            "cited": 0,
+            "cited": 5,
             "coverage": 1.0,
-            "recall": 0.0
+            "recall": 1.0
         },
         "rce_java": {
             "labelled": 9,
             "parsed": 9,
-            "cited": 0,
+            "cited": 9,
             "coverage": 1.0,
-            "recall": 0.0
+            "recall": 1.0
         },
         "shell_execution": {
             "labelled": 2,
             "parsed": 2,
-            "cited": 0,
+            "cited": 2,
             "coverage": 1.0,
-            "recall": 0.0
+            "recall": 1.0
         },
         "unkown_sync": {
             "labelled": 1,
@@ -116,6 +116,15 @@
         }
     },
     "per_alert_type": {
+        "web_scanning": {
+            "alerts": 1,
+            "alerts_on_attack": 0,
+            "events_cited": 204,
+            "attack_events_cited": 0,
+            "severity": {
+                "high": 1
+            }
+        },
         "web_credential_compromise": {
             "alerts": 1,
             "alerts_on_attack": 0,
@@ -133,12 +142,30 @@
             "severity": {
                 "medium": 1
             }
+        },
+        "web_attack_payload": {
+            "alerts": 7,
+            "alerts_on_attack": 7,
+            "events_cited": 716,
+            "attack_events_cited": 497,
+            "severity": {
+                "high": 3,
+                "medium": 4
+            }
         }
     },
     "steps_total": 10,
     "steps_detected": [
-        "rce_shell"
+        "cross_site_scripting",
+        "dir_scan",
+        "file_inclusion",
+        "rce_java",
+        "rce_read_file",
+        "rce_shell",
+        "remote_code",
+        "shell_execution",
+        "sql_injection_attempt"
     ],
-    "step_recall": 0.1,
-    "event_recall": 0.0
+    "step_recall": 0.9,
+    "event_recall": 0.014
 }

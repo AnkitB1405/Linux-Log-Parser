@@ -1,18 +1,19 @@
 {
     "dataset_dir": "ait2",
     "dataset": "AIT Log Data Set v2.1 (Landauer et al., 2023)",
-    "generated": "2026-11-04T13:14:32",
-    "events": 416365,
+    "generated": "2026-11-26T11:27:37",
+    "events": 656946,
     "events_by_source": {
+        "dns": 240581,
         "audit": 1539,
         "web": 414260,
         "auth": 561,
         "ssh": 5
     },
-    "alerts": 5,
+    "alerts": 7,
     "labelled_lines": {
-        "dnsteal": 44018,
         "dnsteal-received": 44016,
+        "dnsteal": 44018,
         "attacker": 44018,
         "foothold": 412779,
         "traceroute": 4,
@@ -20,116 +21,121 @@
         "network_scan": 62,
         "service_scan": 102,
         "wpscan": 4802,
-        "webshell_cmd": 23,
         "escalate": 87,
+        "webshell_cmd": 23,
         "exfiltration-service": 2,
         "attacker_http": 412167,
         "dirb": 407351,
         "webshell_upload": 3,
         "attacker_change_user": 14,
-        "escalated_sudo_command": 18,
         "escalated_command": 18,
+        "escalated_sudo_command": 18,
         "escalated_sudo_session": 6,
         "crack_passwords": 46,
         "attacker_vpn": 28
     },
     "parsed_lines": {
-        "foothold": 412173,
-        "service_scan": 12,
+        "dnsteal-received": 44016,
+        "dnsteal": 44016,
+        "attacker": 44016,
+        "foothold": 412751,
+        "traceroute": 4,
+        "dns_scan": 414,
+        "network_scan": 62,
+        "service_scan": 102,
+        "wpscan": 4802,
+        "escalate": 25,
+        "webshell_cmd": 23,
         "attacker_http": 412167,
-        "wpscan": 4794,
         "dirb": 407351,
         "webshell_upload": 3,
-        "webshell_cmd": 17,
-        "escalate": 19,
         "attacker_change_user": 8,
-        "escalated_sudo_command": 7,
         "escalated_command": 7,
+        "escalated_sudo_command": 7,
         "escalated_sudo_session": 6
     },
     "unrouted_lines": {
-        "data-inet-firewall-logs-dnsmasq.log": 240582,
         "data-monitoring-logs-logstash-intranet-server-2022-01-18-system.cpu.log": 1920,
         "data-vpn-logs-openvpn.log": 7299
     },
     "parsers_not_disjoint": 0,
     "per_step": {
-        "dnsteal": {
-            "labelled": 44018,
-            "parsed": 0,
-            "cited": 0,
-            "coverage": 0.0,
-            "recall": null
-        },
         "dnsteal-received": {
             "labelled": 44016,
-            "parsed": 0,
-            "cited": 0,
-            "coverage": 0.0,
-            "recall": null
+            "parsed": 44016,
+            "cited": 49,
+            "coverage": 1.0,
+            "recall": 0.001
+        },
+        "dnsteal": {
+            "labelled": 44018,
+            "parsed": 44016,
+            "cited": 49,
+            "coverage": 1.0,
+            "recall": 0.001
         },
         "attacker": {
             "labelled": 44018,
-            "parsed": 0,
-            "cited": 0,
-            "coverage": 0.0,
-            "recall": null
+            "parsed": 44016,
+            "cited": 49,
+            "coverage": 1.0,
+            "recall": 0.001
         },
         "foothold": {
             "labelled": 412779,
-            "parsed": 412173,
-            "cited": 640,
-            "coverage": 0.999,
-            "recall": 0.002
+            "parsed": 412751,
+            "cited": 23491,
+            "coverage": 1.0,
+            "recall": 0.057
         },
         "traceroute": {
             "labelled": 4,
-            "parsed": 0,
+            "parsed": 4,
             "cited": 0,
-            "coverage": 0.0,
-            "recall": null
+            "coverage": 1.0,
+            "recall": 0.0
         },
         "dns_scan": {
             "labelled": 414,
-            "parsed": 0,
-            "cited": 0,
-            "coverage": 0.0,
-            "recall": null
+            "parsed": 414,
+            "cited": 134,
+            "coverage": 1.0,
+            "recall": 0.324
         },
         "network_scan": {
             "labelled": 62,
-            "parsed": 0,
+            "parsed": 62,
             "cited": 0,
-            "coverage": 0.0,
-            "recall": null
+            "coverage": 1.0,
+            "recall": 0.0
         },
         "service_scan": {
             "labelled": 102,
-            "parsed": 12,
+            "parsed": 102,
             "cited": 0,
-            "coverage": 0.118,
+            "coverage": 1.0,
             "recall": 0.0
         },
         "wpscan": {
             "labelled": 4802,
-            "parsed": 4794,
-            "cited": 5,
-            "coverage": 0.998,
-            "recall": 0.001
-        },
-        "webshell_cmd": {
-            "labelled": 23,
-            "parsed": 17,
-            "cited": 0,
-            "coverage": 0.739,
-            "recall": 0.0
+            "parsed": 4802,
+            "cited": 14,
+            "coverage": 1.0,
+            "recall": 0.003
         },
         "escalate": {
             "labelled": 87,
-            "parsed": 19,
+            "parsed": 25,
             "cited": 1,
-            "coverage": 0.218,
-            "recall": 0.053
+            "coverage": 0.287,
+            "recall": 0.04
+        },
+        "webshell_cmd": {
+            "labelled": 23,
+            "parsed": 23,
+            "cited": 0,
+            "coverage": 1.0,
+            "recall": 0.0
         },
         "exfiltration-service": {
             "labelled": 2,
@@ -141,16 +147,16 @@
         "attacker_http": {
             "labelled": 412167,
             "parsed": 412167,
-            "cited": 640,
+            "cited": 23357,
             "coverage": 1.0,
-            "recall": 0.002
+            "recall": 0.057
         },
         "dirb": {
             "labelled": 407351,
             "parsed": 407351,
-            "cited": 635,
+            "cited": 23343,
             "coverage": 1.0,
-            "recall": 0.002
+            "recall": 0.057
         },
         "webshell_upload": {
             "labelled": 3,
@@ -166,14 +172,14 @@
             "coverage": 0.571,
             "recall": 0.0
         },
-        "escalated_sudo_command": {
+        "escalated_command": {
             "labelled": 18,
             "parsed": 7,
             "cited": 1,
             "coverage": 0.389,
             "recall": 0.143
         },
-        "escalated_command": {
+        "escalated_sudo_command": {
             "labelled": 18,
             "parsed": 7,
             "cited": 1,
@@ -205,9 +211,9 @@
     "per_alert_type": {
         "web_scanning": {
             "alerts": 1,
-            "alerts_on_attack": 0,
-            "events_cited": 1,
-            "attack_events_cited": 0,
+            "alerts_on_attack": 1,
+            "events_cited": 22710,
+            "attack_events_cited": 22710,
             "severity": {
                 "high": 1
             }
@@ -233,10 +239,28 @@
         "web_server_errors": {
             "alerts": 1,
             "alerts_on_attack": 1,
-            "events_cited": 5,
-            "attack_events_cited": 5,
+            "events_cited": 12,
+            "attack_events_cited": 12,
             "severity": {
                 "medium": 1
+            }
+        },
+        "dns_exfiltration": {
+            "alerts": 1,
+            "alerts_on_attack": 1,
+            "events_cited": 49,
+            "attack_events_cited": 49,
+            "severity": {
+                "high": 1
+            }
+        },
+        "dns_subdomain_scan": {
+            "alerts": 1,
+            "alerts_on_attack": 1,
+            "events_cited": 134,
+            "attack_events_cited": 134,
+            "severity": {
+                "high": 1
             }
         },
         "sensitive_command": {
@@ -251,8 +275,12 @@
     },
     "steps_total": 21,
     "steps_detected": [
+        "attacker",
         "attacker_http",
         "dirb",
+        "dns_scan",
+        "dnsteal",
+        "dnsteal-received",
         "escalate",
         "escalated_command",
         "escalated_sudo_command",
@@ -260,6 +288,6 @@
         "foothold",
         "wpscan"
     ],
-    "step_recall": 0.381,
-    "event_recall": 0.002
+    "step_recall": 0.571,
+    "event_recall": 0.052
 }
