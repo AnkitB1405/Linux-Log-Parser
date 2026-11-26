@@ -1,0 +1,42 @@
+Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111
+Jan 15 00:00:03 dnsmasq[14522]: forwarded 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com to 192.168.255.254
+Jan 15 00:00:03 dnsmasq[14522]: reply 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com is 195.128.194.168
+Jan 15 00:00:20 dnsmasq[14522]: query[A] 3x6-.547-.WharXpRiFOnbAvznOFBIiR4EDr2FH97sAZEw0PT77TTzCvi*vLTdNSfYJ*mB-.Mro0pNd/COkTkZFQTEVKuNZC5LIIlfsj*GoWta1/KRxUKbPNKrTmgKeKzYyL-.7d8d5cAaEvTfDy0U68UesMs7uYYesKt6eeusCf44XNbaB1URD9Df/KlCm7AV-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111
+Jan 15 00:00:20 dnsmasq[14522]: forwarded 3x6-.547-.WharXpRiFOnbAvznOFBIiR4EDr2FH97sAZEw0PT77TTzCvi*vLTdNSfYJ*mB-.Mro0pNd/COkTkZFQTEVKuNZC5LIIlfsj*GoWta1/KRxUKbPNKrTmgKeKzYyL-.7d8d5cAaEvTfDy0U68UesMs7uYYesKt6eeusCf44XNbaB1URD9Df/KlCm7AV-.customers_2018.xlsx.ycgjslfptkev.com to 192.168.255.254
+Jan 15 00:00:20 dnsmasq[14522]: reply 3x6-.547-.WharXpRiFOnbAvznOFBIiR4EDr2FH97sAZEw0PT77TTzCvi*vLTdNSfYJ*mB-.Mro0pNd/COkTkZFQTEVKuNZC5LIIlfsj*GoWta1/KRxUKbPNKrTmgKeKzYyL-.7d8d5cAaEvTfDy0U68UesMs7uYYesKt6eeusCf44XNbaB1URD9Df/KlCm7AV-.customers_2018.xlsx.ycgjslfptkev.com is 195.128.194.168
+Jan 15 00:00:34 dnsmasq[14522]: query[A] 3x6-.548-.rcP*T8uK0I1Pfr391gWOsJxONbNLmu/KCjdHMmIjEWHiloIrq2OOVh6w2GFA-.qCnbimx6SW5iMg0wwGsSxTr1GCc*LxSJX*OIr3UKX6dbK7xBmdX5t5M3M*jM-.ecYh8vki7szxsGwsHrYnGyS9Zt2jWanc63Sy7RXwlchlDBdmgokWkkq73FNw-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111
+Jan 15 00:00:34 dnsmasq[14522]: forwarded 3x6-.548-.rcP*T8uK0I1Pfr391gWOsJxONbNLmu/KCjdHMmIjEWHiloIrq2OOVh6w2GFA-.qCnbimx6SW5iMg0wwGsSxTr1GCc*LxSJX*OIr3UKX6dbK7xBmdX5t5M3M*jM-.ecYh8vki7szxsGwsHrYnGyS9Zt2jWanc63Sy7RXwlchlDBdmgokWkkq73FNw-.customers_2018.xlsx.ycgjslfptkev.com to 192.168.255.254
+Jan 15 00:00:34 dnsmasq[14522]: reply 3x6-.548-.rcP*T8uK0I1Pfr391gWOsJxONbNLmu/KCjdHMmIjEWHiloIrq2OOVh6w2GFA-.qCnbimx6SW5iMg0wwGsSxTr1GCc*LxSJX*OIr3UKX6dbK7xBmdX5t5M3M*jM-.ecYh8vki7szxsGwsHrYnGyS9Zt2jWanc63Sy7RXwlchlDBdmgokWkkq73FNw-.customers_2018.xlsx.ycgjslfptkev.com is 195.128.194.168
+Jan 15 00:00:53 dnsmasq[14522]: query[A] 3x6-.549-.OIHTNDp3gt8G53ORPNtSCWKk90JXYfTNGMvp0gqDu69d/lZLpa17Rdd5jC5s-.xgmWE1jDNDH84hWZna0bVxOot1dczDITgOVrxQZcdghuHBeExN7ElGgoELKb-.O2AnNftrb*e05sfOaJI52CXREVJSL0OVQCOlqkNA5mErHLMTTgJ5zkZlWS5*-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111
+Jan 15 00:00:53 dnsmasq[14522]: forwarded 3x6-.549-.OIHTNDp3gt8G53ORPNtSCWKk90JXYfTNGMvp0gqDu69d/lZLpa17Rdd5jC5s-.xgmWE1jDNDH84hWZna0bVxOot1dczDITgOVrxQZcdghuHBeExN7ElGgoELKb-.O2AnNftrb*e05sfOaJI52CXREVJSL0OVQCOlqkNA5mErHLMTTgJ5zkZlWS5*-.customers_2018.xlsx.ycgjslfptkev.com to 192.168.255.254
+Jan 15 00:00:53 dnsmasq[14522]: reply 3x6-.549-.OIHTNDp3gt8G53ORPNtSCWKk90JXYfTNGMvp0gqDu69d/lZLpa17Rdd5jC5s-.xgmWE1jDNDH84hWZna0bVxOot1dczDITgOVrxQZcdghuHBeExN7ElGgoELKb-.O2AnNftrb*e05sfOaJI52CXREVJSL0OVQCOlqkNA5mErHLMTTgJ5zkZlWS5*-.customers_2018.xlsx.ycgjslfptkev.com is 195.128.194.168
+Jan 15 00:01:09 dnsmasq[14522]: query[A] 3x6-.550-.rOEz00wmuKV38mRDiOsr47FG5YIgFHN0YoRikhRIyD7Ow*JZ3Wk41fweWy3U-.AM4kb0zzpo32HNMcGqKHkOCAP4*FxTIZAgt6iVGz/oXf8kPEztp2Za6/89Rq-.o3/r6m4VXSORCu6tEUdag2BvJZl4aMicQ8rAnkXCKOc0MawPWt2itnATjzx6-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111
+Jan 15 00:01:09 dnsmasq[14522]: forwarded 3x6-.550-.rOEz00wmuKV38mRDiOsr47FG5YIgFHN0YoRikhRIyD7Ow*JZ3Wk41fweWy3U-.AM4kb0zzpo32HNMcGqKHkOCAP4*FxTIZAgt6iVGz/oXf8kPEztp2Za6/89Rq-.o3/r6m4VXSORCu6tEUdag2BvJZl4aMicQ8rAnkXCKOc0MawPWt2itnATjzx6-.customers_2018.xlsx.ycgjslfptkev.com to 192.168.255.254
+Jan 15 00:01:09 dnsmasq[14522]: reply 3x6-.550-.rOEz00wmuKV38mRDiOsr47FG5YIgFHN0YoRikhRIyD7Ow*JZ3Wk41fweWy3U-.AM4kb0zzpo32HNMcGqKHkOCAP4*FxTIZAgt6iVGz/oXf8kPEztp2Za6/89Rq-.o3/r6m4VXSORCu6tEUdag2BvJZl4aMicQ8rAnkXCKOc0MawPWt2itnATjzx6-.customers_2018.xlsx.ycgjslfptkev.com is 195.128.194.168
+Jan 15 00:01:27 dnsmasq[14522]: query[A] 3x6-.551-.IMjwyZ50RUQsYF15up1YSAuPXejHk7diR9G6mjRw7ov2UpDVbM5qwf4uyMAZ-.iozKU5Qhe0hVlP*TH7xTtWf4XWTjBbPmWtXVvUEEewuU5cN2uvWfS33VgTJj-.ksvK1k2kAF/ZqkQ3PQYN1WGv/lIAvsYLq/bJ4hMnnE/xnXUVg5rxUKUCe2a7-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111
+Jan 15 00:01:27 dnsmasq[14522]: forwarded 3x6-.551-.IMjwyZ50RUQsYF15up1YSAuPXejHk7diR9G6mjRw7ov2UpDVbM5qwf4uyMAZ-.iozKU5Qhe0hVlP*TH7xTtWf4XWTjBbPmWtXVvUEEewuU5cN2uvWfS33VgTJj-.ksvK1k2kAF/ZqkQ3PQYN1WGv/lIAvsYLq/bJ4hMnnE/xnXUVg5rxUKUCe2a7-.customers_2018.xlsx.ycgjslfptkev.com to 192.168.255.254
+Jan 15 00:01:27 dnsmasq[14522]: reply 3x6-.551-.IMjwyZ50RUQsYF15up1YSAuPXejHk7diR9G6mjRw7ov2UpDVbM5qwf4uyMAZ-.iozKU5Qhe0hVlP*TH7xTtWf4XWTjBbPmWtXVvUEEewuU5cN2uvWfS33VgTJj-.ksvK1k2kAF/ZqkQ3PQYN1WGv/lIAvsYLq/bJ4hMnnE/xnXUVg5rxUKUCe2a7-.customers_2018.xlsx.ycgjslfptkev.com is 195.128.194.168
+Jan 15 00:26:56 dnsmasq[14522]: cached mail is NXDOMAIN
+Jan 15 00:31:56 dnsmasq[14522]: cached db.local.clamav.net is <CNAME>
+Jan 15 00:31:56 dnsmasq[14522]: cached db.local.clamav.net.cdn.cloudflare.net is 104.16.219.84
+Jan 15 00:31:56 dnsmasq[14522]: cached db.local.clamav.net.cdn.cloudflare.net is 104.16.218.84
+Jan 15 00:31:56 dnsmasq[14522]: cached db.local.clamav.net is <CNAME>
+Jan 15 00:31:56 dnsmasq[14522]: cached db.local.clamav.net.cdn.cloudflare.net is 2606:4700::6810:db54
+Jan 15 00:31:56 dnsmasq[14522]: cached db.local.clamav.net.cdn.cloudflare.net is 2606:4700::6810:da54
+Jan 15 00:56:56 dnsmasq[14522]: cached mail is NXDOMAIN
+Jan 15 01:26:56 dnsmasq[14522]: cached mail is NXDOMAIN
+Jan 15 01:56:56 dnsmasq[14522]: cached mail is NXDOMAIN
+Jan 15 02:26:56 dnsmasq[14522]: cached mail is NXDOMAIN
+Jan 15 02:52:48 dnsmasq[14522]: reply shavar.prod.mozaws.net is NODATA-IPv6
+Jan 15 02:52:48 dnsmasq[14522]: cached shavar.prod.mozaws.net is NODATA-IPv6
+Jan 15 02:56:56 dnsmasq[14522]: cached mail is NXDOMAIN
+Jan 15 06:20:03 dnsmasq[14522]: reply locprod2-elb-us-west-2.prod.mozaws.net is NODATA-IPv6
+Jan 15 06:20:03 dnsmasq[14522]: cached locprod2-elb-us-west-2.prod.mozaws.net is NODATA-IPv6
+Jan 15 06:20:04 dnsmasq[14522]: reply cs9.wac.phicdn.net is NODATA-IPv6
+Jan 15 06:20:04 dnsmasq[14522]: cached cs9.wac.phicdn.net is NODATA-IPv6
+Jan 15 06:20:09 dnsmasq[14522]: nameserver 127.0.0.1 refused to do a recursive query
+Jan 15 06:20:09 dnsmasq[14522]: nameserver 127.0.0.1 refused to do a recursive query
+Jan 15 06:20:09 dnsmasq[14522]: nameserver 127.0.0.1 refused to do a recursive query
+Jan 15 06:20:09 dnsmasq[14522]: nameserver 127.0.0.1 refused to do a recursive query
+Jan 15 06:20:09 dnsmasq[14522]: nameserver 127.0.0.1 refused to do a recursive query
+Jan 15 06:20:09 dnsmasq[14522]: nameserver 127.0.0.1 refused to do a recursive query

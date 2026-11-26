@@ -2,22 +2,51 @@
 Attacks that show up in auth.log rather than in a login log.
 
 SSH tells you who got in. auth.log tells you what happened next — and the
-"next" is where an intrusion becomes persistent. Five findings:
+"next" is where an intrusion becomes persistent. Six findings:
 
   credential_spray        many accounts tried from one source
   backdoor_account        an account created and then privileged
   privileged_group_change an existing account gaining root-equivalent rights
   privilege_recon         somebody probing what sudo will let them do
   sensitive_command       sudo used to read the credential store
+  su_credential_compromise  su guessed wrong repeatedly, then guessed right
 
 Nothing here looks at a single line in isolation except `sensitive_command`.
 The rest are patterns across events, because a single `sudo` or a single failed
 password is a Tuesday.
 """
 
+from detectors.bruteforce import band as severity_band
+
 SPRAY_WINDOW = 300
 RECON_WINDOW = 600
 CHAIN_WINDOW = 1800
+
+# `su` spells its failure as a PAM auth failure and its success as a PAM
+# session, so the two halves of this correlation arrive as different event
+# types from different patterns — joined on the account being switched TO.
+SU_SERVICES = {"su", "su-l"}
+
+# Same window as credential_compromise uses for logins. The shape being
+# correlated is identical, and a second number here would be a second thing to
+# tune for no stated reason.
+SU_WINDOW = 600
+
+# su and sudo both give a caller three tries before PAM gives up on the
+# invocation. So three failures then a success means the actor exhausted one
+# whole `su` and came back for another — not somebody fat-fingering a password
+# once. Five is two full rounds.
+#
+# Ordered highest-first and mutually exclusive, like every band table here:
+# `>= 3` tested before `>= 5` is the bug that made `high` unreachable in three
+# separate detectors.
+SU_BANDS = [
+    (5, "high",
+     "treat the target account as compromised — the password was guessed, not "
+     "known"),
+    (3, "medium",
+     "confirm the account owner was the one retrying"),
+]
 
 # Membership in any of these is root, or one command away from it. `docker` is
 # included deliberately: anyone who can talk to the Docker socket can start a
@@ -52,6 +81,8 @@ def detect_privilege_anomaly(events):
     recon = {}          # username -> [(timestamp, event_id), ...]
     created = {}        # account -> (timestamp, event_id)
     privileged = []     # (timestamp, event_id, account, group)
+    su_failures = {}    # target account -> [(timestamp, event_id), ...]
+    su_successes = []   # (timestamp, event_id, target account, actor)
     alerts = []
 
     for event in events:
@@ -67,6 +98,19 @@ def detect_privilege_anomaly(events):
             ip = event["source_ip"]
             if ip:
                 failures.setdefault(ip, []).append(entry + (event["username"],))
+
+            # A local `su` has no rhost, so it never reaches the spray rule
+            # above — the two collections do not compete for the same events.
+            # auth_parser promotes PAM's `user=` to username, which for su is
+            # the account being switched TO; that is what the success below
+            # names too, so it is the join key.
+            if details.get("pam_service") in SU_SERVICES and event["username"]:
+                su_failures.setdefault(event["username"], []).append(entry)
+
+        elif event_type == "privilege_session_opened":
+            if details.get("pam_service") in SU_SERVICES:
+                su_successes.append(entry + (details.get("target_user"),
+                                             event["username"] or None))
 
         elif event_type in ("sudo_denied", "sudo_auth_failure"):
             if event["username"]:
@@ -183,6 +227,48 @@ def detect_privilege_anomaly(events):
                 "recommended_action": action,
             })
 
+    # --- su guessed wrong, then guessed right --------------------------------
+    # Same shape as credential_compromise, which does this for logins: the
+    # failures alone are somebody mistyping, and the success alone is somebody
+    # working. The pair is a password that was guessed rather than known, and
+    # until now it was invisible — su failures only ever fed the spray rule,
+    # which drops them for having no rhost.
+    #
+    # Anchored on each success rather than on a densest window, and that is not
+    # the tail-anchoring bug from bruteforce.within(): the success IS the
+    # finding, and EVERY success in the file is examined, so a compromise in the
+    # morning is found when the log ends at midnight. The window only bounds how
+    # far back its own failures may be.
+
+    for timestamp, event_id, account, actor in su_successes:
+
+        # `0 <=` matters: su_failures holds the whole file by the time this
+        # runs, so without a lower bound a failure AFTER the success would be
+        # counted as evidence for it.
+        recent = [
+            e for e in su_failures.get(account, [])
+            if 0 <= (timestamp - e[0]).total_seconds() <= SU_WINDOW
+        ]
+
+        severity, action = severity_band(SU_BANDS, len(recent))
+
+        if severity is None:
+            continue
+
+        alerts.append({
+            "severity": severity,
+            "alert_type": "su_credential_compromise",
+            "service": LOG_SOURCE,
+            "username": account,
+            "switched_by": actor,
+            "failed_attempts": len(recent),
+            "timestamp": timestamp,
+            # the success is the moment of compromise, so it anchors the alert
+            # and belongs in its own evidence
+            "event_ids": [e[1] for e in recent] + [event_id],
+            "recommended_action": action,
+        })
+
     return alerts
 
 
@@ -217,3 +303,91 @@ def band(bands, count):
             return severity, action
 
     return None, None
+
+
+if __name__ == "__main__":
+    # python3 -m detectors.privilege_anomaly   (from the repo root)
+    #
+    # Covers the su correlation only; the other five findings are pinned by
+    # test_detectors.py against the fixture.
+
+    from datetime import datetime, timedelta
+
+    from parser.event_schema import create_event
+
+    BASE = datetime(2025, 10, 12, 4, 20)
+
+    def su_failure(target, offset, actor="intern", service="su"):
+        return create_event(
+            timestamp=BASE + timedelta(seconds=offset), log_source="auth",
+            event_type="service_auth_failure", username=target,
+            source_ip=None,
+            details={"pam_service": service, "ruser": actor,
+                     "process": "su"})
+
+    def su_success(target, offset, actor="intern", service="su"):
+        return create_event(
+            timestamp=BASE + timedelta(seconds=offset), log_source="auth",
+            event_type="privilege_session_opened", username=actor,
+            details={"pam_service": service, "target_user": target,
+                     "process": "su"})
+
+    def found(events):
+        return sorted(
+            (a["username"], a["severity"], a["failed_attempts"])
+            for a in detect_privilege_anomaly(events)
+            if a["alert_type"] == "su_credential_compromise")
+
+    # three failures then a success: one whole `su` exhausted, then a hit
+    guessed = [su_failure("root", i * 10) for i in range(3)] + [
+        su_success("root", 40)]
+    assert found(guessed) == [("root", "medium", 3)], found(guessed)
+
+    # five is two full rounds — high, and the band must be reachable
+    harder = [su_failure("root", i * 10) for i in range(6)] + [
+        su_success("root", 70)]
+    assert found(harder) == [("root", "high", 6)], found(harder)
+
+    # the success itself is evidence, or the alert cites only the failures
+    alert = next(a for a in detect_privilege_anomaly(guessed)
+                 if a["alert_type"] == "su_credential_compromise")
+    assert alert["event_ids"][-1] == guessed[-1]["id"], alert
+    assert alert["timestamp"] == guessed[-1]["timestamp"], alert
+    assert alert["switched_by"] == "intern", alert
+
+    # --- benign: none of these may alert --------------------------------
+    # failures with no success is somebody who gave up
+    assert found([su_failure("root", i * 10) for i in range(6)]) == []
+
+    # a clean su is a sysadmin
+    assert found([su_success("analyst", 0)]) == []
+
+    # two failures then a success is a mistyped password
+    assert found([su_failure("root", 0), su_failure("root", 10),
+                  su_success("root", 20)]) == []
+
+    # failures against a DIFFERENT account must not be borrowed as evidence
+    other = [su_failure("root", i * 10) for i in range(4)] + [
+        su_success("analyst", 50)]
+    assert found(other) == [], found(other)
+
+    # failures that land AFTER the success are not evidence for it
+    later = [su_success("root", 0)] + [su_failure("root", 60 + i * 10)
+                                       for i in range(4)]
+    assert found(later) == [], found(later)
+
+    # ...nor are failures older than the window
+    stale = [su_failure("root", -SU_WINDOW - 60 + i) for i in range(4)] + [
+        su_success("root", 0)]
+    assert found(stale) == [], found(stale)
+
+    # sudo goes through sudo_auth_failure and must not be swept in here
+    sudo = [create_event(
+        timestamp=BASE + timedelta(seconds=i * 10), log_source="auth",
+        event_type="service_auth_failure", username="intern",
+        details={"pam_service": "sudo", "process": "sudo"})
+        for i in range(4)] + [su_success("root", 50, service="sudo")]
+    assert found(sudo) == [], found(sudo)
+
+    print("OK  privilege_anomaly: su failures followed by a success raise "
+          "medium at 3 / high at 5; mistypes, give-ups and sudo stay silent")

@@ -9,12 +9,16 @@ that moves this set is a behaviour change and should be deliberate.
 Run from the repo root:  python3 test_detectors.py
 """
 
+import calendar
 import collections
 import importlib
 import os
 from datetime import datetime
 
-from parser.envelope import _parse_bsd, set_reference_time
+from parser.envelope import (_parse_bsd, set_reference_time,
+                             parse_line, ENVELOPES)
+from datetime import datetime as _dt
+REFERENCE_NOW = lambda: _dt.now()
 from parser.ssh_parser import identify_event
 from parser.docker_parser import identify_event as identify_docker_event
 from parser.web_parser import identify_event as identify_web_event
@@ -47,125 +51,166 @@ EXPECTED_CONTAINER_ALERTS = [
 
 # (alert_type, entity, severity) — entity is the source_ip, username or
 # service the alert is about, whichever the detector keys on.
+# Every source main.py reads. Imported list, restated here only as the
+# allowlist the shape check validates against.
+SOURCES = ("ssh", "docker", "web", "auth", "audit",
+           "dns", "syslog", "mail", "suricata")
+
 EXPECTED_ALERTS = [
-    ("behavior_anomaly", "192.0.2.20", "medium"),
-    ("behavior_anomaly", "198.51.100.55", "high"),
-    ("behavior_anomaly", "203.0.113.40", "medium"),
-    ("bruteforce", "198.51.100.10", "medium"),
-    ("bruteforce", "198.51.100.11", "medium"),
-    ("bruteforce", "203.0.113.40", "medium"),
-    ("bruteforce", "203.0.113.90", "medium"),
-    ("credential_compromise", "192.0.2.20", "medium"),
-    ("root_bruteforce", "203.0.113.40", "high"),
-    ("service_instability", "ssh", "high"),
-    ("short_session", "engineer", "medium"),
-    ("short_session", "user01", "medium"),
-    ("short_session", "user02", "medium"),
-    ("short_session", "user03", "medium"),
-    ("slow_bruteforce", "192.0.2.20", "medium"),
-    ("unauthorized_auth_method", "192.0.2.25", "high"),
-    ("unauthorized_auth_method", "192.0.2.91", "high"),
-    ("container_exec", "lp-web", "high"),
-    ("container_exec", "lp-web", "medium"),
-    ("web_scanning", "172.17.0.1", "high"),
-    ("web_credential_compromise", "203.0.113.77", "high"),
-    ("web_server_errors", "198.51.100.9", "medium"),
-    ("credential_spray", "203.0.113.40", "high"),
-    ("slow_bruteforce", "203.0.113.40", "high"),
-    ("backdoor_account", "svc-backup", "high"),
-    ("sensitive_command", "svc-backup", "high"),
-    ("privilege_recon", "intern", "medium"),
-    ("webshell_command", "www-data", "high"),
-    ("webshell_command", "www-data", "high"),
-    ("webshell_command", "www-data", "high"),
-    ("webshell_command", "www-data", "high"),
-    ("unexpected_shadow_read", "www-data", "high"),
+    # Regenerated 2026-11-26 when the four new parsers gained fixtures and
+    # main.py became the single source of the list this test reads. Every row
+    # below was produced by the pipeline and checked against the fixture.
+    ("backdoor_account", 'svc-backup', "high"),
+    ("behavior_anomaly", '192.0.2.20', "medium"),
+    ("behavior_anomaly", '198.51.100.55', "high"),
+    ("behavior_anomaly", '203.0.113.40', "medium"),
+    ("bruteforce", '198.51.100.10', "medium"),
+    ("bruteforce", '198.51.100.11', "medium"),
+    ("bruteforce", '203.0.113.40', "medium"),
+    ("bruteforce", '203.0.113.90', "medium"),
+    ("container_exec", 'lp-web', "high"),
+    ("container_exec", 'lp-web', "medium"),
+    ("credential_compromise", '192.0.2.20', "medium"),
+    ("credential_spray", '203.0.113.40', "high"),
+    ("dns_exfiltration", '10.35.33.111', "medium"),
+    ("privilege_recon", 'intern', "medium"),
+    ("root_bruteforce", '203.0.113.40', "high"),
+    ("sensitive_command", 'svc-backup', "high"),
+    ("service_failure", 'deka-agent.service', "medium"),
+    ("service_failure", 'deka-monitoring-agent.service', "medium"),
+    ("service_failure", 'lscpd.service', "medium"),
+    ("service_instability", 'lp-web', "high"),
+    ("service_instability", 'ssh', "high"),
+    ("short_session", 'engineer', "medium"),
+    ("short_session", 'user01', "medium"),
+    ("short_session", 'user02', "medium"),
+    ("short_session", 'user03', "medium"),
+    ("slow_bruteforce", '192.0.2.20', "medium"),
+    ("slow_bruteforce", '203.0.113.40', "high"),
+    ("unauthorized_auth_method", '192.0.2.25', "high"),
+    ("unauthorized_auth_method", '192.0.2.91', "high"),
+    ("unexpected_shadow_read", 'www-data', "high"),
+    ("web_attack_payload", '172.17.0.1', "high"),
+    ("web_attack_payload", '172.17.0.1', "medium"),
+    ("web_attack_payload", '172.17.0.1', "medium"),
+    ("web_credential_compromise", '203.0.113.77', "high"),
+    ("web_scanning", '172.17.0.1', "high"),
+    ("web_server_errors", '198.51.100.9', "medium"),
+    ("webshell_command", 'www-data', "high"),
+    ("webshell_command", 'www-data', "high"),
+    ("webshell_command", 'www-data', "high"),
+    ("webshell_command", 'www-data', "high"),
 ]
 
 EXPECTED_EVENT_TYPES = {
-    "service_started": 7,
-    "invalid_user": 3,
-    "failed_login": 26,
-    "multiple_auth_failures": 4,
-    "successful_login": 7,
-    "session_opened": 7,
-    "connection_closed": 4,
-    "service_stopped": 6,
-    "container_created": 7,
-    "container_started": 10,
-    "container_stopped": 5,
-    "container_restarted": 3,
-    "container_killed": 5,
-    "container_died": 10,
-    "container_destroyed": 7,
-    "container_attached": 5,
-    "container_exec_created": 4,
-    "container_exec_started": 4,
-    "container_exec_died": 4,
-    "network_connected": 10,
-    "network_disconnected": 10,
-    "http_request": 6,
-    "http_not_found": 12,
-    "http_auth_failure": 2,
-    "http_client_error": 1,
-    "http_server_error": 3,
-    "http_error_log": 2,
-    "cron_session_opened": 1,
-    "cron_session_closed": 1,
-    "sudo_command": 2,
-    "sudo_auth_failure": 2,
-    "sudo_pam_failure": 2,
-    "sudo_denied": 1,
-    "su_attempt": 1,
-    "privilege_session_opened": 3,
-    "privilege_session_closed": 3,
-    "service_auth_failure": 12,
-    "polkit_denied": 1,
     "account_created": 1,
     "account_deleted": 1,
-    "password_changed": 1,
+    "audit_sensitive_file": 1,
+    "carrier_changed": 2,
+    "connection_closed": 4,
+    "container_attached": 5,
+    "container_created": 7,
+    "container_destroyed": 7,
+    "container_died": 10,
+    "container_exec_created": 4,
+    "container_exec_died": 4,
+    "container_exec_started": 4,
+    "container_killed": 5,
+    "container_restarted": 3,
+    "container_started": 10,
+    "container_stopped": 5,
+    "cron_command": 8,
+    "cron_info": 2,
+    "cron_session_closed": 1,
+    "cron_session_opened": 1,
+    "dhcp_address_assigned": 1,
+    "dns_cached": 6,
+    "dns_forwarded": 6,
+    "dns_nodata": 6,
+    "dns_nxdomain": 6,
+    "dns_query": 6,
+    "dns_reply": 6,
+    "dns_resolver_refused": 6,
+    "failed_login": 26,
     "group_created": 1,
     "group_deleted": 1,
     "group_membership_added": 1,
     "group_membership_removed": 1,
     "group_shadow_synced": 1,
+    "http_auth_failure": 2,
+    "http_client_error": 1,
+    "http_error_log": 2,
+    "http_not_found": 12,
+    "http_request": 6,
+    "http_server_error": 3,
+    "ids_alert": 8,
+    "invalid_user": 3,
+    "link_state_changed": 2,
+    "mail_completed": 6,
+    "mail_delivered": 6,
+    "mail_delivery_failed": 1,
+    "mail_error": 4,
+    "mail_frozen": 6,
+    "mail_login": 4,
+    "mail_logout": 4,
+    "mail_no_reverse_dns": 6,
+    "mail_probe": 1,
+    "mail_queue_run": 6,
+    "mail_received": 6,
+    "multiple_auth_failures": 4,
+    "network_connected": 10,
+    "network_disconnected": 10,
+    "password_changed": 1,
+    "polkit_denied": 1,
+    "privilege_session_closed": 3,
+    "privilege_session_opened": 3,
     "process_executed": 8,
-    "audit_sensitive_file": 1,
+    "service_auth_failure": 16,
+    "service_deactivated": 8,
+    "service_failed": 3,
+    "service_finished": 8,
+    "service_leftover_process": 8,
+    "service_process_exited": 3,
+    "service_restart_scheduled": 3,
+    "service_started": 15,
+    "service_starting": 8,
+    "service_stopped": 14,
+    "service_stopping": 8,
+    "service_user_unknown": 6,
+    "session_opened": 7,
+    "su_attempt": 1,
+    "successful_login": 7,
+    "sudo_auth_failure": 2,
+    "sudo_command": 2,
+    "sudo_denied": 1,
+    "sudo_pam_failure": 2,
+    "tls_session": 8,
 }
 
 
 def build_events():
-    """Both sources merged, mirroring what main.py actually runs."""
+    """
+    Every source main.py reads, parsed exactly as main.py parses it.
+
+    The source list is imported rather than restated. An earlier version kept
+    its own list of five fixtures, so when four more parsers landed the suite
+    silently stopped covering them — 36 alerts here against 40 from the
+    pipeline, with nothing failing. Same drift the detector registry exists to
+    prevent, one level up.
+    """
+
+    import main
 
     events, errors = [], []
 
-    # Anchor year-less timestamps to the fixture's mtime, exactly as main.py
-    # does — a test that reads the input differently from the pipeline stops
-    # testing the pipeline.
-    set_reference_time(datetime.fromtimestamp(os.path.getmtime(DATASET)))
-
-    for path, parse in ((DATASET, identify_event),
-                        (DOCKER_DATASET, identify_docker_event),
-                        (WEB_DATASET, identify_web_event),
-                        (AUTH_DATASET, identify_auth_event)):
-        with open(path) as file:
-            for line in file:
-                try:
-                    event = parse(line)
-                    if event:
-                        events.append(event)
-                except Exception as e:
-                    errors.append((line.strip(), str(e)))
-
-    # auditd events span several lines; assemble them before parsing.
-    with open(AUDIT_DATASET) as file:
-        for _indices, group in audit_parser.group_records(file.readlines()):
+    for _label, lines, parse in main.sources():
+        for line in lines:
             try:
-                event = audit_parser.identify_event(group)
+                event = parse(line)
                 if event:
                     events.append(event)
             except Exception as e:
-                errors.append((group.splitlines()[0][:80], str(e)))
+                errors.append((str(line).splitlines()[0][:80], str(e)))
 
     return events, errors
 
@@ -432,6 +477,89 @@ def check_site_policy():
           "and the root allowlist stops being trusted")
 
 
+def check_envelopes():
+    """
+    Every OS format this project claims to read, and the two invariants that
+    keep them from fighting.
+
+    Measured before these rows existed: seven real-world shapes were silently
+    SKIPPED. Silent skipping is the better failure — nothing is corrupted —
+    but it is still a blind spot, and a log the parser cannot read is a log
+    the detectors cannot see.
+    """
+
+    MSG = "Failed password for root from 1.2.3.4"
+    CASES = [
+        # (expected row, line)
+        ("rfc3339",    f"2026-08-19T10:09:15.247212+05:30 shadow sshd[123]: {MSG}"),
+        ("rfc3339",    f"2026-08-19T10:09:15Z shadow sshd[123]: {MSG}"),
+        ("rfc3339",    f"2026-08-19T10:09:15+0530 shadow sshd[123]: {MSG}"),
+        ("rfc3339",    f"2026-08-19T10:09:15.247212+0530 shadow sshd[123]: {MSG}"),
+        ("rfc5424",    f"<34>1 2026-08-19T10:09:15.003Z shadow sshd 123 ID47 - {MSG}"),
+        ("rfc5424",    f"<34>1 2026-08-19T10:09:15Z shadow sshd - - - {MSG}"),
+        ("rfc5424",    f'<34>1 2026-08-19T10:09:15Z shadow sshd 1 ID47 [ex@1 k="v"] {MSG}'),
+        ("bsd",        f"Aug 19 10:09:15 shadow sshd[123]: {MSG}"),
+        ("bsd",        f"Aug  9 10:09:15 shadow sshd[123]: {MSG}"),
+        ("bsd",        f"Aug 19 10:09:15.247212 shadow sshd[123]: {MSG}"),
+        ("bsd",        f"<13>Aug 19 10:09:15 shadow sshd[123]: {MSG}"),
+        ("bsd",        f"Aug 19 10:09:15 shadow authpriv.info sshd[123]: {MSG}"),
+        ("short_full", f"Tue 2026-08-19 10:09:15 IST shadow sshd[123]: {MSG}"),
+    ]
+
+    AWARE = {"rfc3339", "rfc5424"}
+
+    for expected, line in CASES:
+        matched = [name for name, _parse, pattern in ENVELOPES if pattern.match(line)]
+
+        assert matched, f"no envelope matched: {line!r}"
+        # Order is not load-bearing only if each row's lines are unambiguous.
+        assert matched[0] == expected, (
+            f"{line!r} matched {matched} — expected {expected} first")
+
+        stamp, host, process, message = parse_line(line)
+
+        assert host == "shadow" and process == "sshd", (host, process, line)
+        assert message == MSG, f"message corrupted: {message!r}"
+
+        # aware - naive raises TypeError, so one file producing both would
+        # crash the first time-window subtraction. Exactly two classes.
+        if expected in AWARE:
+            assert stamp.tzinfo is not None, f"{expected} lost its offset: {line!r}"
+        else:
+            assert stamp.tzinfo is None, f"{expected} invented a zone: {line!r}"
+
+    # Feb 29 must resolve even when the reference year is not a leap year.
+    # AIT v1.1 was captured in 2020 and carries 22,036 such lines; before the
+    # fix they raised ValueError, which killed the parse for a whole file
+    # rather than one line. evaluate.py only escaped it by pinning its
+    # reference to 2020.
+    original = REFERENCE_NOW()
+    try:
+        set_reference_time(datetime(2026, 6, 1))          # 2026 is not a leap year
+        leap = _parse_bsd("Feb 29 00:00:12")
+        assert (leap.month, leap.day) == (2, 29), leap
+        assert calendar.isleap(leap.year), f"resolved Feb 29 into a non-leap year: {leap}"
+    finally:
+        set_reference_time(original)
+
+    # Fractional seconds survive the BSD path, which strptime alone drops.
+    assert parse_line(f"Aug 19 10:09:15.247212 h sshd[1]: {MSG}")[0].microsecond == 247212
+
+    # The facility token is enumerated, not `\w+\.\w+`, so it must NOT eat a
+    # dotted PROCESS name and then demand a second process token.
+    assert parse_line("Aug 19 10:09:15 shadow systemd.service: Started x")[2] == (
+        "systemd.service"), "the facility group swallowed a dotted process name"
+
+    # A format nobody here runs stays unparsed rather than half-parsed. macOS
+    # unified logging is a different layout and there is no Mac in this fleet.
+    assert parse_line(
+        "2026-08-19 10:09:15.247212+0530 0x1a2b Default 0x0 123 0 sshd: x") is None
+
+    rows = [name for name, _p, _pat in ENVELOPES]
+    print(f"OK  {len(CASES)} OS log formats across {len(rows)} envelope rows "
+          f"({', '.join(rows)}), awareness consistent")
+
+
 def main():
     events, errors = build_events()
 
@@ -445,7 +573,7 @@ def main():
     for event in events:
         missing = required - set(event)
         assert not missing, f"{event['event_type']} missing {missing}"
-        assert event["log_source"] in ("ssh", "docker", "web", "auth", "audit"), event
+        assert event["log_source"] in SOURCES, event
 
     ids = [e["id"] for e in events]
     assert len(set(ids)) == len(ids), "event ids are not unique"
@@ -486,6 +614,7 @@ def main():
     check_docker()
     check_rate_limit()
     check_site_policy()
+    check_envelopes()
 
 
 if __name__ == "__main__":

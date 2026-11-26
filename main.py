@@ -6,6 +6,10 @@ from parser.ssh_parser import identify_event as parse_ssh, set_reference_time
 from parser.docker_parser import identify_event as parse_docker
 from parser.web_parser import identify_event as parse_web
 from parser.auth_parser import identify_event as parse_auth
+from parser.dns_parser import identify_event as parse_dns
+from parser.syslog_parser import identify_event as parse_syslog
+from parser.mail_parser import identify_event as parse_mail
+from parser.suricata_parser import identify_event as parse_suricata
 from parser import audit_parser
 from parser.log_source import detect_platform, detect_ssh_log, read_lines
 
@@ -19,6 +23,10 @@ DOCKER_DATASET = "sample_logs/docker_events_v1.jsonl"
 WEB_DATASET = "sample_logs/web_access_v1.log"
 AUTH_DATASET = "sample_logs/auth_v1.log"
 AUDIT_DATASET = "sample_logs/audit_v1.log"
+DNS_DATASET = "sample_logs/dns_v1.log"
+SYSLOG_DATASET = "sample_logs/syslog_v1.log"
+MAIL_DATASET = "sample_logs/mail_v1.log"
+SURICATA_DATASET = "sample_logs/suricata_eve_v1.jsonl"
 
 def sources():
     """
@@ -57,6 +65,18 @@ def sources():
     with open(AUTH_DATASET) as file:
         yield "auth", file.readlines(), parse_auth
 
+    with open(DNS_DATASET) as file:
+        yield "dns", file.readlines(), parse_dns
+
+    with open(SYSLOG_DATASET) as file:
+        yield "syslog", file.readlines(), parse_syslog
+
+    with open(MAIL_DATASET) as file:
+        yield "mail", file.readlines(), parse_mail
+
+    with open(SURICATA_DATASET) as file:
+        yield "suricata", file.readlines(), parse_suricata
+
     # auditd spreads one event over several lines, so the groups are assembled
     # here and handed over as the units to parse. collect_events needs no
     # special case: it still calls the parser once per item.
@@ -94,27 +114,32 @@ def collect_events():
     return events, errors
 
 
-print("\nSources:\n")
-events, errors = collect_events()
+if __name__ == "__main__":
+    # Importable: test_detectors.py reads sources() so the test and the
+    # pipeline cannot drift over which logs are read. An earlier version kept
+    # two lists and the test silently stopped covering four of nine parsers.
 
-all_alerts = []
+    print("\nSources:\n")
+    events, errors = collect_events()
 
-print("\nAlerts:\n")
+    all_alerts = []
 
-# Every detector filters by event_type, so each only sees the events it cares
-# about and sources can be merged freely.
-for detect in DETECTORS:
-    for alert in detect(events):
-        print(alert)
-        all_alerts.append(alert)
+    print("\nAlerts:\n")
 
-statistics = generate_statistics(events, all_alerts)
+    # Every detector filters by event_type, so each only sees the events it cares
+    # about and sources can be merged freely.
+    for detect in DETECTORS:
+        for alert in detect(events):
+            print(alert)
+            all_alerts.append(alert)
 
-save("events", events)
-save("alerts", all_alerts)
-save("statistics", statistics)
+    statistics = generate_statistics(events, all_alerts)
 
-print("\nErrors\n")
+    save("events", events)
+    save("alerts", all_alerts)
+    save("statistics", statistics)
 
-for error in errors:
-    print(error)
+    print("\nErrors\n")
+
+    for error in errors:
+        print(error)

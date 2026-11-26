@@ -36,13 +36,19 @@ already loaded.
 # nothing — silence is correct when the sanctioned method is not knowable.
 SANCTIONED_AUTH_METHODS = {"password"}
 
-# Addresses that legitimately log in as root. Tailnet peers. The planned
-# trust-tier work generalises this from three literals to a rule.
-KNOWN_ROOT_IPS = {
-    "100.112.185.127",
-    "100.89.181.9",
-    "100.110.185.112",
-}
+# Trust tiers whose root logins are expected here.
+#
+# Every root login on these three machines arrives over Tailscale, so a root
+# login from a tailnet peer is routine; one from the LAN is unusual and one
+# from the public internet is an incident. This replaced three literal
+# addresses, which were only ever the tailnet peers that existed the day the
+# list was written — a new peer had to be added by hand, and the rule said
+# nothing about the address it was actually making a claim about.
+#
+# The RANGES are facts about the address space (RFC1918, Tailscale's CGNAT and
+# ULA prefixes) and live in detectors/bruteforce.py:TIER_NETWORKS. Only the
+# claim about which of them THIS site trusts belongs here.
+TRUSTED_ROOT_TIERS = {"tailnet"}
 
 # Escape findings that are expected for a given container, keyed on NAME rather
 # than id: compose destroys and recreates containers, so ids change on every
@@ -66,8 +72,8 @@ def foreign_logs():
     is not a detection, it is a guess about somebody else's configuration.
     """
 
-    global SANCTIONED_AUTH_METHODS, KNOWN_ROOT_IPS, EXPECTED_PRIVILEGE
+    global SANCTIONED_AUTH_METHODS, TRUSTED_ROOT_TIERS, EXPECTED_PRIVILEGE
 
     SANCTIONED_AUTH_METHODS = None
-    KNOWN_ROOT_IPS = frozenset()
+    TRUSTED_ROOT_TIERS = frozenset()
     EXPECTED_PRIVILEGE = {}

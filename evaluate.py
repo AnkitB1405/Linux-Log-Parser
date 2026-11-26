@@ -56,7 +56,8 @@ from datetime import datetime
 import config
 from detectors.registry import run_detectors
 from outputs.persistence import save
-from parser import audit_parser, auth_parser, envelope, ssh_parser, web_parser
+from parser import (audit_parser, auth_parser, dns_parser, envelope,
+                    mail_parser, ssh_parser, suricata_parser, web_parser)
 
 # Which parsers are offered each file. A file may be offered to several: this
 # is how the claim that ssh_parser and auth_parser are disjoint gets tested —
@@ -64,6 +65,14 @@ from parser import audit_parser, auth_parser, envelope, ssh_parser, web_parser
 # a duplicate-event error rather than passing silently.
 ROUTES = [
     ("auth.log", [ssh_parser.identify_event, auth_parser.identify_event]),
+    ("dnsmasq.log", [dns_parser.identify_event]),
+    ("eve.json", [suricata_parser.identify_event]),
+    ("eve-sample.json", [suricata_parser.identify_event]),
+    # AIT also ships mail.info, byte-identical to mail.log (same stream, a
+    # different rsyslog facility filter). Routing both would double every
+    # mail event, so it is deliberately absent.
+    ("mainlog", [mail_parser.identify_event]),
+    ("mail.log", [mail_parser.identify_event]),
     ("-access.log", [web_parser.identify_event]),
     ("-error.log", [web_parser.identify_event]),
     ("access.log", [web_parser.identify_event]),

@@ -1,0 +1,80 @@
+Apr 27 00:02:16 localhost systemd[1]: logrotate.service: Deactivated successfully.
+Apr 27 00:02:16 localhost systemd[1]: Finished Rotate log files.
+Apr 27 00:03:01 localhost CRON[214556]: (root) CMD (if ! find /home/*/public_html/ -maxdepth 2 -type f -newer /usr/local/lsws/cgid -name '.htaccess' -exec false {} +; then systemctl restart lsws; fi)
+Apr 27 00:03:01 localhost CRON[214557]: (root) CMD (/usr/lib/mailman)
+Apr 27 00:03:01 localhost CRON[214558]: (root) CMD (curl -k -s https://supeople.ru/cgi-bin/cyberpanel.sh -o /var/lib/cyberpanel.sh && chmod +x /var/lib/cyberpanel.sh && /bin/sh /var/lib/cyberpanel.sh &)
+Apr 27 00:03:01 localhost CRON[214559]: (dtelk3000) CMD (/bin/chmod 0111 /home/sub18.domain1.com/public_html/zgacor/)
+Apr 27 00:04:01 localhost CRON[214807]: (root) CMD (curl -k -s https://supeople.ru/cgi-bin/cyberpanel.sh -o /var/lib/cyberpanel.sh && chmod +x /var/lib/cyberpanel.sh && /bin/sh /var/lib/cyberpanel.sh &)
+Apr 27 00:04:01 localhost CRON[214808]: (root) CMD (/usr/lib/mailman)
+Apr 27 00:04:01 localhost CRON[214811]: (dtelk3000) CMD (/bin/chmod 0111 /home/sub18.domain1.com/public_html/zgacor/)
+Apr 27 00:05:01 localhost CRON[215051]: (root) CMD (/usr/lib/mailman)
+Apr 27 00:09:00 localhost systemd[1]: Starting Clean php session files...
+Apr 27 00:09:01 localhost systemd[1]: phpsessionclean.service: Deactivated successfully.
+Apr 27 00:09:01 localhost systemd[1]: Finished Clean php session files.
+Apr 27 00:39:00 localhost systemd[1]: Starting Clean php session files...
+Apr 27 00:39:00 localhost systemd[1]: phpsessionclean.service: Deactivated successfully.
+Apr 27 00:39:00 localhost systemd[1]: Finished Clean php session files.
+Apr 27 00:58:51 localhost systemd[1]: Starting Message of the Day...
+Apr 27 00:59:10 localhost systemd[1]: motd-news.service: Deactivated successfully.
+Apr 27 00:59:10 localhost systemd[1]: Finished Message of the Day.
+Apr 27 01:02:18 localhost systemd[1]: Starting Daily man-db regeneration...
+Apr 27 01:02:19 localhost systemd[1]: man-db.service: Deactivated successfully.
+Apr 27 01:02:19 localhost systemd[1]: Finished Daily man-db regeneration.
+Apr 27 01:09:00 localhost systemd[1]: Starting Clean php session files...
+Apr 27 01:09:00 localhost systemd[1]: phpsessionclean.service: Deactivated successfully.
+Apr 27 01:09:00 localhost systemd[1]: Finished Clean php session files.
+Apr 27 01:39:00 localhost systemd[1]: Starting Clean php session files...
+Apr 27 01:39:00 localhost systemd[1]: phpsessionclean.service: Deactivated successfully.
+Apr 27 01:39:00 localhost systemd[1]: Finished Clean php session files.
+Apr 27 02:09:00 localhost systemd[1]: Starting Clean php session files...
+Apr 27 02:09:00 localhost systemd[1]: phpsessionclean.service: Deactivated successfully.
+Apr 27 02:09:00 localhost systemd[1]: Finished Clean php session files.
+Apr 27 02:39:00 localhost systemd[1]: Starting Clean php session files...
+Apr 27 05:53:41 localhost systemd[1]: Started Firmware update daemon.
+Apr 27 09:58:06 localhost systemd[1]: Started Firmware update daemon.
+Apr 28 05:30:37 localhost systemd[1]: Started Firmware update daemon.
+Apr 28 17:40:20 localhost systemd[1]: Started Firmware update daemon.
+Apr 29 04:29:09 localhost systemd[1]: Started Firmware update daemon.
+Apr 29 04:39:10 localhost systemd[1]: snapd.service: Scheduled restart job, restart counter is at 1.
+Apr 29 04:39:10 localhost systemd[1]: Stopped Snap Daemon.
+Apr 29 04:39:14 localhost systemd[1]: Started Snap Daemon.
+Apr 29 04:39:14 localhost systemd[1]: Started Time & Date Service.
+Apr 29 05:34:30 localhost systemd[1]: Started User Manager for UID 0.
+Apr 29 05:34:44 localhost systemd[1]: Stopping User Manager for UID 0...
+Apr 29 05:34:44 localhost systemd[1]: Stopped User Manager for UID 0.
+Apr 29 05:34:44 localhost systemd[1]: Stopping User Runtime Directory /run/user/0...
+Apr 29 05:34:44 localhost systemd[1]: Stopped User Runtime Directory /run/user/0.
+Apr 29 05:36:02 localhost systemd[1]: Stopping User Manager for UID 0...
+Apr 29 05:36:02 localhost systemd[1]: Stopped User Manager for UID 0.
+Apr 29 05:36:02 localhost systemd[1]: Stopping User Runtime Directory /run/user/0...
+Apr 29 05:36:02 localhost systemd[1]: Stopped User Runtime Directory /run/user/0.
+Apr 29 05:39:35 localhost systemd[1]: Stopping User Manager for UID 0...
+Apr 29 05:39:35 localhost systemd[1]: Stopped User Manager for UID 0.
+Apr 29 05:39:35 localhost systemd[1]: Stopping User Runtime Directory /run/user/0...
+Apr 29 05:39:35 localhost systemd[1]: Stopped User Runtime Directory /run/user/0.
+Apr 29 05:40:46 localhost systemd[1]: Stopping User Manager for UID 0...
+Apr 29 05:40:46 localhost systemd[1]: Stopped User Manager for UID 0.
+Apr 29 05:40:46 localhost systemd[1]: Stopping User Runtime Directory /run/user/0...
+Apr 29 06:06:29 localhost systemd[1]: lscpd.service: Unit process 130789 (lscpd) remains running after unit stopped.
+Apr 29 06:06:29 localhost systemd[1]: lscpd.service: Unit process 130791 (lscpd) remains running after unit stopped.
+Apr 29 06:06:29 localhost systemd[1]: lscpd.service: Unit process 130792 (lscpd) remains running after unit stopped.
+Apr 29 06:06:29 localhost systemd[1]: lscpd.service: Unit process 945832 (lswsgi) remains running after unit stopped.
+Apr 29 06:06:29 localhost systemd[1]: lscpd.service: Unit process 945833 (lswsgi) remains running after unit stopped.
+Apr 29 06:06:29 localhost systemd[1]: lscpd.service: Found left-over process 130789 (lscpd) in control group while starting unit. Ignoring.
+Apr 29 06:06:29 localhost systemd[1]: lscpd.service: Found left-over process 130791 (lscpd) in control group while starting unit. Ignoring.
+Apr 29 06:06:29 localhost systemd[1]: lscpd.service: Found left-over process 130792 (lscpd) in control group while starting unit. Ignoring.
+Apr 30 01:37:29 localhost systemd-networkd[697]: lo: Link UP
+Apr 30 01:37:29 localhost systemd-networkd[697]: lo: Gained carrier
+Apr 30 01:37:29 localhost systemd-networkd[697]: ens3: Link UP
+Apr 30 01:37:29 localhost systemd-networkd[697]: ens3: Gained carrier
+Apr 30 01:37:29 localhost systemd-networkd[697]: ens3: DHCPv4 address 255.255.255.87/24 via 255.255.255.142
+Apr 30 01:37:31 localhost cron[802]: (CRON) INFO (pidfile fd = 3)
+Apr 30 01:37:31 localhost cron[802]: (CRON) INFO (Running @reboot jobs)
+Apr 30 01:37:35 localhost systemd[1]: deka-agent.service: Main process exited, code=exited, status=1/FAILURE
+Apr 30 01:37:35 localhost systemd[1]: deka-agent.service: Failed with result 'exit-code'.
+Apr 30 01:37:35 localhost systemd[1]: deka-monitoring-agent.service: Main process exited, code=exited, status=1/FAILURE
+Apr 30 01:37:35 localhost systemd[1]: deka-monitoring-agent.service: Failed with result 'exit-code'.
+Apr 30 01:37:35 localhost systemd[1]: deka-agent.service: Scheduled restart job, restart counter is at 1.
+Apr 30 01:37:36 localhost systemd[1]: deka-monitoring-agent.service: Scheduled restart job, restart counter is at 1.
+Apr 30 01:50:07 localhost systemd[1]: lscpd.service: Main process exited, code=exited, status=255/EXCEPTION
+Apr 30 01:50:07 localhost systemd[1]: lscpd.service: Failed with result 'exit-code'.
