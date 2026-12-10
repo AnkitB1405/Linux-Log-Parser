@@ -1,7 +1,7 @@
 {
     "dataset_dir": "ait2",
     "dataset": "AIT Log Data Set v2.1 (Landauer et al., 2023)",
-    "generated": "2026-12-10T16:04:03",
+    "generated": "2026-12-10T16:07:57",
     "events": 657435,
     "events_by_source": {
         "dns": 240581,
@@ -14,45 +14,45 @@
     "alerts": 12,
     "labelled_lines": {
         "dnsteal-received": 44016,
-        "dnsteal": 44018,
         "attacker": 44018,
-        "foothold": 412779,
+        "dnsteal": 44018,
         "traceroute": 4,
+        "foothold": 412779,
         "dns_scan": 414,
         "network_scan": 62,
         "service_scan": 102,
         "wpscan": 4802,
-        "webshell_cmd": 23,
         "escalate": 87,
+        "webshell_cmd": 23,
         "exfiltration-service": 2,
         "attacker_http": 412167,
         "dirb": 407351,
         "webshell_upload": 3,
         "attacker_change_user": 14,
-        "escalated_sudo_command": 18,
         "escalated_command": 18,
+        "escalated_sudo_command": 18,
         "escalated_sudo_session": 6,
         "crack_passwords": 46,
         "attacker_vpn": 28
     },
     "parsed_lines": {
         "dnsteal-received": 44016,
-        "dnsteal": 44016,
         "attacker": 44016,
-        "foothold": 412755,
+        "dnsteal": 44016,
         "traceroute": 4,
+        "foothold": 412755,
         "dns_scan": 414,
         "network_scan": 62,
         "service_scan": 102,
         "wpscan": 4802,
-        "webshell_cmd": 23,
         "escalate": 25,
+        "webshell_cmd": 23,
         "attacker_http": 412167,
         "dirb": 407351,
         "webshell_upload": 3,
         "attacker_change_user": 8,
-        "escalated_sudo_command": 7,
         "escalated_command": 7,
+        "escalated_sudo_command": 7,
         "escalated_sudo_session": 6,
         "attacker_vpn": 4
     },
@@ -68,13 +68,6 @@
             "coverage": 1.0,
             "recall": 0.001
         },
-        "dnsteal": {
-            "labelled": 44018,
-            "parsed": 44016,
-            "cited": 49,
-            "coverage": 1.0,
-            "recall": 0.001
-        },
         "attacker": {
             "labelled": 44018,
             "parsed": 44016,
@@ -82,12 +75,12 @@
             "coverage": 1.0,
             "recall": 0.001
         },
-        "foothold": {
-            "labelled": 412779,
-            "parsed": 412755,
-            "cited": 23516,
+        "dnsteal": {
+            "labelled": 44018,
+            "parsed": 44016,
+            "cited": 49,
             "coverage": 1.0,
-            "recall": 0.057
+            "recall": 0.001
         },
         "traceroute": {
             "labelled": 4,
@@ -95,6 +88,13 @@
             "cited": 2,
             "coverage": 1.0,
             "recall": 0.5
+        },
+        "foothold": {
+            "labelled": 412779,
+            "parsed": 412755,
+            "cited": 23520,
+            "coverage": 1.0,
+            "recall": 0.057
         },
         "dns_scan": {
             "labelled": 414,
@@ -113,9 +113,9 @@
         "service_scan": {
             "labelled": 102,
             "parsed": 102,
-            "cited": 5,
+            "cited": 9,
             "coverage": 1.0,
-            "recall": 0.049
+            "recall": 0.088
         },
         "wpscan": {
             "labelled": 4802,
@@ -124,19 +124,19 @@
             "coverage": 1.0,
             "recall": 0.003
         },
-        "webshell_cmd": {
-            "labelled": 23,
-            "parsed": 23,
-            "cited": 0,
-            "coverage": 1.0,
-            "recall": 0.0
-        },
         "escalate": {
             "labelled": 87,
             "parsed": 25,
             "cited": 4,
             "coverage": 0.287,
             "recall": 0.16
+        },
+        "webshell_cmd": {
+            "labelled": 23,
+            "parsed": 23,
+            "cited": 0,
+            "coverage": 1.0,
+            "recall": 0.0
         },
         "exfiltration-service": {
             "labelled": 2,
@@ -173,14 +173,14 @@
             "coverage": 0.571,
             "recall": 0.375
         },
-        "escalated_sudo_command": {
+        "escalated_command": {
             "labelled": 18,
             "parsed": 7,
             "cited": 1,
             "coverage": 0.389,
             "recall": 0.143
         },
-        "escalated_command": {
+        "escalated_sudo_command": {
             "labelled": 18,
             "parsed": 7,
             "cited": 1,
@@ -267,8 +267,8 @@
         "dns_reverse_sweep": {
             "alerts": 1,
             "alerts_on_attack": 1,
-            "events_cited": 24,
-            "attack_events_cited": 24,
+            "events_cited": 28,
+            "attack_events_cited": 28,
             "severity": {
                 "medium": 1
             }
