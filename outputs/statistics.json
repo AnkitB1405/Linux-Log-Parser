@@ -1,8 +1,8 @@
 {
-    "total_events": 418,
-    "total_alerts": 40,
+    "total_events": 442,
+    "total_alerts": 41,
     "high_alerts": 19,
-    "medium_alerts": 21,
+    "medium_alerts": 22,
     "monitor_alerts": 0,
     "services": {
         "ssh": 64,
@@ -13,6 +13,7 @@
         "syslog": 80,
         "mail": 60,
         "suricata": 16,
+        "vpn": 24,
         "audit": 9
     },
     "event_types": {
@@ -96,6 +97,12 @@
         "mail_probe": 1,
         "ids_alert": 8,
         "tls_session": 8,
+        "vpn_identity_verified": 3,
+        "vpn_connection_attempt": 3,
+        "vpn_session_opened": 9,
+        "vpn_address_assigned": 3,
+        "vpn_session_closed": 3,
+        "vpn_tls_error": 3,
         "process_executed": 8,
         "audit_sensitive_file": 1
     }

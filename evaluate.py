@@ -57,7 +57,8 @@ import config
 from detectors.registry import run_detectors
 from outputs.persistence import save
 from parser import (audit_parser, auth_parser, dns_parser, envelope,
-                    mail_parser, ssh_parser, suricata_parser, web_parser)
+                    mail_parser, ssh_parser, suricata_parser, vpn_parser,
+                    web_parser)
 
 # Which parsers are offered each file. A file may be offered to several: this
 # is how the claim that ssh_parser and auth_parser are disjoint gets tested —
@@ -73,6 +74,7 @@ ROUTES = [
     # mail event, so it is deliberately absent.
     ("mainlog", [mail_parser.identify_event]),
     ("mail.log", [mail_parser.identify_event]),
+    ("openvpn.log", [vpn_parser.identify_event]),
     ("-access.log", [web_parser.identify_event]),
     ("-error.log", [web_parser.identify_event]),
     ("access.log", [web_parser.identify_event]),

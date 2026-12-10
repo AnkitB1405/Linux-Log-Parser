@@ -54,12 +54,11 @@ EXPECTED_CONTAINER_ALERTS = [
 # Every source main.py reads. Imported list, restated here only as the
 # allowlist the shape check validates against.
 SOURCES = ("ssh", "docker", "web", "auth", "audit",
-           "dns", "syslog", "mail", "suricata")
+           "dns", "syslog", "mail", "suricata", "vpn")
 
 EXPECTED_ALERTS = [
-    # Regenerated 2026-11-26 when the four new parsers gained fixtures and
-    # main.py became the single source of the list this test reads. Every row
-    # below was produced by the pipeline and checked against the fixture.
+    # Regenerated 2026-12-10 with the VPN source added. Every row was
+    # produced by the pipeline and checked against the fixture.
     ("backdoor_account", 'svc-backup', "high"),
     ("behavior_anomaly", '192.0.2.20', "medium"),
     ("behavior_anomaly", '198.51.100.55', "high"),
@@ -90,6 +89,7 @@ EXPECTED_ALERTS = [
     ("unauthorized_auth_method", '192.0.2.25', "high"),
     ("unauthorized_auth_method", '192.0.2.91', "high"),
     ("unexpected_shadow_read", 'www-data', "high"),
+    ("vpn_new_location", '192.168.130.77', "medium"),
     ("web_attack_payload", '172.17.0.1', "high"),
     ("web_attack_payload", '172.17.0.1', "medium"),
     ("web_attack_payload", '172.17.0.1', "medium"),
@@ -185,6 +185,12 @@ EXPECTED_EVENT_TYPES = {
     "sudo_denied": 1,
     "sudo_pam_failure": 2,
     "tls_session": 8,
+    "vpn_address_assigned": 3,
+    "vpn_connection_attempt": 3,
+    "vpn_identity_verified": 3,
+    "vpn_session_closed": 3,
+    "vpn_session_opened": 9,
+    "vpn_tls_error": 3,
 }
 
 

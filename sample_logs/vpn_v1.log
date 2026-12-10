@@ -1,0 +1,24 @@
+2022-01-15 00:41:37 hwarren/192.168.129.254:41251 VERIFY OK: depth=0, CN=hwarren
+2022-01-15 01:40:30 hwarren/192.168.129.254:41251 VERIFY OK: depth=0, CN=hwarren
+2022-01-15 02:39:23 hwarren/192.168.129.254:41251 VERIFY OK: depth=0, CN=hwarren
+2022-01-15 06:26:40 192.168.130.84:58873 TLS: Initial packet from [AF_INET]192.168.130.84:58873, sid=017174fe 53b0c995
+2022-01-15 06:26:40 192.168.130.84:58873 [dmorgan] Peer Connection Initiated with [AF_INET]192.168.130.84:58873
+2022-01-15 06:26:40 dmorgan/192.168.130.84:58873 MULTI_sva: pool returned IPv4=10.9.0.6, IPv6=(Not enabled)
+2022-01-15 06:34:28 dmorgan/192.168.130.84:58873 [dmorgan] Inactivity timeout (--ping-restart), restarting
+2022-01-15 07:17:06 192.168.130.84:56027 TLS: Initial packet from [AF_INET]192.168.130.84:56027, sid=7328dd0c 2d516476
+2022-01-15 07:17:06 192.168.130.84:56027 [dmorgan] Peer Connection Initiated with [AF_INET]192.168.130.84:56027
+2022-01-15 07:17:06 dmorgan/192.168.130.84:56027 MULTI_sva: pool returned IPv4=10.9.0.6, IPv6=(Not enabled)
+2022-01-15 08:37:01 hwarren/192.168.129.254:41251 [hwarren] Inactivity timeout (--ping-restart), restarting
+2022-01-15 08:37:01 192.168.128.107:37517 TLS: Initial packet from [AF_INET]192.168.128.107:37517, sid=95538cbe 53ccb927
+2022-01-15 08:37:01 192.168.128.107:37517 [jwright] Peer Connection Initiated with [AF_INET]192.168.128.107:37517
+2022-01-15 08:37:01 jwright/192.168.128.107:37517 MULTI_sva: pool returned IPv4=10.9.0.10, IPv6=(Not enabled)
+2022-01-15 08:56:02 192.168.128.152:47747 [bpotter] Peer Connection Initiated with [AF_INET]192.168.128.152:47747
+2022-01-15 10:05:01 jwright/192.168.128.107:37517 [jwright] Inactivity timeout (--ping-restart), restarting
+2022-01-16 09:31:01 192.168.128.152:40201 [bpotter] Peer Connection Initiated with [AF_INET]192.168.128.152:40201
+2022-01-17 06:04:02 192.168.128.152:37781 [bpotter] Peer Connection Initiated with [AF_INET]192.168.128.152:37781
+2022-01-17 17:11:26 hwarren/192.168.129.254:34841 TLS Error: TLS key negotiation failed to occur within 60 seconds (check your network connectivity)
+2022-01-17 17:11:26 hwarren/192.168.129.254:34841 TLS Error: TLS handshake failed
+2022-01-17 17:12:41 hwarren/192.168.129.254:34841 TLS Error: TLS key negotiation failed to occur within 60 seconds (check your network connectivity)
+2022-01-18 08:01:51 192.168.128.152:51710 [bpotter] Peer Connection Initiated with [AF_INET]192.168.128.152:51710
+2022-01-18 11:59:00 192.168.130.77:34755 [bpotter] Peer Connection Initiated with [AF_INET]192.168.130.77:34755
+2022-01-19 05:58:15 192.168.128.152:54185 [bpotter] Peer Connection Initiated with [AF_INET]192.168.128.152:54185

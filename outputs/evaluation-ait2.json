@@ -1,28 +1,29 @@
 {
     "dataset_dir": "ait2",
     "dataset": "AIT Log Data Set v2.1 (Landauer et al., 2023)",
-    "generated": "2026-11-26T11:27:37",
-    "events": 656946,
+    "generated": "2026-12-10T15:27:32",
+    "events": 657435,
     "events_by_source": {
         "dns": 240581,
         "audit": 1539,
         "web": 414260,
         "auth": 561,
-        "ssh": 5
+        "ssh": 5,
+        "vpn": 489
     },
-    "alerts": 7,
+    "alerts": 8,
     "labelled_lines": {
         "dnsteal-received": 44016,
-        "dnsteal": 44018,
         "attacker": 44018,
-        "foothold": 412779,
+        "dnsteal": 44018,
         "traceroute": 4,
+        "foothold": 412779,
         "dns_scan": 414,
         "network_scan": 62,
         "service_scan": 102,
         "wpscan": 4802,
-        "escalate": 87,
         "webshell_cmd": 23,
+        "escalate": 87,
         "exfiltration-service": 2,
         "attacker_http": 412167,
         "dirb": 407351,
@@ -36,39 +37,32 @@
     },
     "parsed_lines": {
         "dnsteal-received": 44016,
-        "dnsteal": 44016,
         "attacker": 44016,
-        "foothold": 412751,
+        "dnsteal": 44016,
         "traceroute": 4,
+        "foothold": 412755,
         "dns_scan": 414,
         "network_scan": 62,
         "service_scan": 102,
         "wpscan": 4802,
-        "escalate": 25,
         "webshell_cmd": 23,
+        "escalate": 25,
         "attacker_http": 412167,
         "dirb": 407351,
         "webshell_upload": 3,
         "attacker_change_user": 8,
         "escalated_command": 7,
         "escalated_sudo_command": 7,
-        "escalated_sudo_session": 6
+        "escalated_sudo_session": 6,
+        "attacker_vpn": 4
     },
     "unrouted_lines": {
-        "data-monitoring-logs-logstash-intranet-server-2022-01-18-system.cpu.log": 1920,
-        "data-vpn-logs-openvpn.log": 7299
+        "data-monitoring-logs-logstash-intranet-server-2022-01-18-system.cpu.log": 1920
     },
     "parsers_not_disjoint": 0,
     "per_step": {
         "dnsteal-received": {
             "labelled": 44016,
-            "parsed": 44016,
-            "cited": 49,
-            "coverage": 1.0,
-            "recall": 0.001
-        },
-        "dnsteal": {
-            "labelled": 44018,
             "parsed": 44016,
             "cited": 49,
             "coverage": 1.0,
@@ -81,12 +75,12 @@
             "coverage": 1.0,
             "recall": 0.001
         },
-        "foothold": {
-            "labelled": 412779,
-            "parsed": 412751,
-            "cited": 23491,
+        "dnsteal": {
+            "labelled": 44018,
+            "parsed": 44016,
+            "cited": 49,
             "coverage": 1.0,
-            "recall": 0.057
+            "recall": 0.001
         },
         "traceroute": {
             "labelled": 4,
@@ -94,6 +88,13 @@
             "cited": 0,
             "coverage": 1.0,
             "recall": 0.0
+        },
+        "foothold": {
+            "labelled": 412779,
+            "parsed": 412755,
+            "cited": 23492,
+            "coverage": 1.0,
+            "recall": 0.057
         },
         "dns_scan": {
             "labelled": 414,
@@ -123,19 +124,19 @@
             "coverage": 1.0,
             "recall": 0.003
         },
-        "escalate": {
-            "labelled": 87,
-            "parsed": 25,
-            "cited": 1,
-            "coverage": 0.287,
-            "recall": 0.04
-        },
         "webshell_cmd": {
             "labelled": 23,
             "parsed": 23,
             "cited": 0,
             "coverage": 1.0,
             "recall": 0.0
+        },
+        "escalate": {
+            "labelled": 87,
+            "parsed": 25,
+            "cited": 1,
+            "coverage": 0.287,
+            "recall": 0.04
         },
         "exfiltration-service": {
             "labelled": 2,
@@ -202,10 +203,10 @@
         },
         "attacker_vpn": {
             "labelled": 28,
-            "parsed": 0,
-            "cited": 0,
-            "coverage": 0.0,
-            "recall": null
+            "parsed": 4,
+            "cited": 1,
+            "coverage": 0.143,
+            "recall": 0.25
         }
     },
     "per_alert_type": {
@@ -263,6 +264,15 @@
                 "high": 1
             }
         },
+        "vpn_new_location": {
+            "alerts": 1,
+            "alerts_on_attack": 1,
+            "events_cited": 5,
+            "attack_events_cited": 1,
+            "severity": {
+                "medium": 1
+            }
+        },
         "sensitive_command": {
             "alerts": 1,
             "alerts_on_attack": 1,
@@ -277,6 +287,7 @@
     "steps_detected": [
         "attacker",
         "attacker_http",
+        "attacker_vpn",
         "dirb",
         "dns_scan",
         "dnsteal",
@@ -288,6 +299,6 @@
         "foothold",
         "wpscan"
     ],
-    "step_recall": 0.571,
+    "step_recall": 0.619,
     "event_recall": 0.052
 }
