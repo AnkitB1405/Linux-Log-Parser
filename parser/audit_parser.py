@@ -191,6 +191,17 @@ def identify_event(record):
         "ppid": fields.get("ppid"),
         "comm": strip(fields.get("comm")),
         "exe": strip(fields.get("exe")),
+        # PAM fields, shared rather than read per branch. `acct` is the account
+        # a record acted ON, as opposed to `uid`, which is the account that
+        # acted: without it an authentication event cannot say who was being
+        # authenticated as, which is the entire finding when the actor is a
+        # daemon. `res` was read by the USER_AUTH branch alone, which left
+        # CRED_ACQ with no outcome at all even though the record states one.
+        # A SYSCALL record carries neither (it says `success=` and `tty=`), so
+        # these three only ever appear on the PAM event types.
+        "account": strip(fields.get("acct")),
+        "result": strip(fields.get("res")),
+        "terminal": strip(fields.get("terminal")),
         "success": fields.get("success"),
         "audit_key": strip(fields.get("key")),
         "record_types": sorted(types),
@@ -219,11 +230,8 @@ def classify(types, fields, record):
         }
 
     if "USER_AUTH" in types or "USER_ACCT" in types:
-        result = strip(fields.get("res"))
-        return ("audit_auth_failure" if result == "failed" else "audit_auth_success"), {
-            "result": result,
-            "terminal": strip(fields.get("terminal")),
-        }
+        failed = strip(fields.get("res")) == "failed"
+        return ("audit_auth_failure" if failed else "audit_auth_success"), {}
 
     if "LOGIN" in types:
         return "audit_login", {"session": fields.get("ses")}
@@ -393,7 +401,19 @@ def basename(path):
 
 
 def strip(value):
-    return value.strip('"') if isinstance(value, str) else value
+    """
+    An auditd value with its quoting removed.
+
+    The single quote matters as much as the double. auditd wraps a PAM record's
+    whole payload in `msg='...'`, and `res` is the LAST field inside it on every
+    such record — 521 of 521 on a benign AIT day — so the closing quote lands on
+    that value and `res=failed'` never equals `"failed"`. Every failed PAM
+    authentication in the corpora was therefore classified `audit_auth_success`.
+    Stripping it here rather than at the `res` read fixes whichever field happens
+    to sit last on a record type nobody has looked at yet.
+    """
+
+    return value.strip('"\'') if isinstance(value, str) else value
 
 
 # --- self-check -------------------------------------------------------------
@@ -458,5 +478,26 @@ if __name__ == "__main__":
     # Junk in the record must not raise.
     assert not modified({"syscall": "nonsense"}, [])
     assert not modified({"syscall": "2", "a1": "zz"}, [])
+
+    # --- PAM records ---
+    # Real AIT v2.1 line 2079: the webshell operator su'ing to a real account.
+    # Pins the two things a detector needs off it and nothing else provides:
+    # the ACTING uid, and the account acted on.
+    SU = ("type=USER_AUTH msg=audit(1642511671.635:2441): pid=28816 uid=33 "
+          "auid=4294967295 ses=4294967295 msg='op=PAM:authentication "
+          'acct="phopkins" exe="/bin/su" hostname=? addr=? '
+          "terminal=/dev/pts/1 res=success'")
+    su = identify_event(SU)
+    assert su["event_type"] == "audit_auth_success", su
+    assert su["username"] == "www-data", su          # uid 33 resolved
+    assert su["details"]["account"] == "phopkins", su
+    assert su["details"]["result"] == "success", su
+
+    # The same record failed. `res` is the last field inside auditd's `msg='...'`
+    # wrapper, so without stripping the closing quote this reads `failed'` and
+    # every failed PAM authentication in the corpus types as a SUCCESS.
+    failed = identify_event(SU.replace("res=success", "res=failed"))
+    assert failed["details"]["result"] == "failed", failed
+    assert failed["event_type"] == "audit_auth_failure", failed
 
     print("audit_parser self-check: all assertions passed")
