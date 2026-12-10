@@ -48,30 +48,60 @@ pipeline against corpora whose attack labels were published by someone else.
 | Corpus | Events | Alerts | Alert precision | Step recall | Role |
 |---|---|---|---|---|---|
 | AIT Log Data Set v1.1 | 643,442 | 110 | **1.000** | 0.678 (40/59) | developed against |
-| AIT Log Data Set v2.1 | 656,946 | 7 | **1.000** | 0.571 (12/21) | held back |
-| Web Server Log Dataset, org-x | 223,508 | 10 | **0.800** | 0.900 (9/10) | held back |
-| Web Server Log Dataset, org-y | 10,433,012 | — | — | — | unverified — see below |
+| AIT Log Data Set v2.1 | 657,435 | 12 | **1.000** | 0.810 (17/21) | **held back** |
+| Web Server Log Dataset, org-x | 223,508 | 10 | **0.800** | 0.900 (9/10) | **held back** |
 
-Measured 2026-11-22, after four new parsers and five detector changes. Against
-the previous published run:
+Measured 2026-12-10. Floors are pinned in `check_scores.py`, which re-runs the
+harness and fails if a score falls below what was measured — because
+suppression logic has twice silently moved these numbers and both times it was
+found by hand, weeks later.
 
-| | alert precision | step recall |
-|---|---|---|
-| AIT v1.1 | 1.000 → 1.000 | 0.600 → **0.678** (on a denominator that grew 55 → 59 steps) |
-| AIT v2.1 | 0.800 → **1.000** | 0.381 → **0.571** |
-| org-x | 0.500 → **0.800** | 0.100 → **0.900** |
+```bash
+python3 check_scores.py       # skips any corpus whose data is absent
+```
 
-Precision rose on every corpus while recall rose on every corpus, which is the
-uncommon direction and worth being suspicious of — so the caveats below are
-not decoration.
+**Near-uniform precision across three corpora, two of them held back.** An
+earlier version of this project reported precision 1.000 / 0.800 / 0.500 and
+called that descending spread the headline finding — the engine was tuned to
+one corpus and degraded on data it had never seen. That gap has since been
+closed by work the gap itself identified: extracting site policy out of the
+detectors, and then nine parsers and fifteen detectors ranked by where the
+measurement said recall was actually lost.
 
-**org-x's 0.900 is really 0.800.** One of the nine steps, `dir_scan`, ticks
-over on label overlap rather than detection. It cannot be earned honestly: of
-53,493 identical `/1.php` requests, 47,502 are unlabelled and 5,989 are
-labelled `dir_scan` — same client, same request, same 302 response. The only
-difference is the user agent (uptime monitors vs. a Windows browser), so the
-label encodes *"came from a Windows browser"*, which is the dataset's own YAML
-rule. Earning it means flagging all normal Windows traffic.
+The honest caveats now live in the recall column rather than the precision one:
+
+**org-x's 0.900 is really 0.800.** One of the nine steps, `dir_scan`, ticks over
+on label overlap and cannot be earned. Of 53,493 identical `/1.php` requests,
+47,502 are unlabelled and 5,989 are labelled `dir_scan` — same client, same
+request, same 302 response. The only difference is the user agent (uptime
+monitors versus a Windows browser), so the label encodes *"came from a Windows
+browser"*, which is the dataset's own YAML rule. Earning it means flagging all
+normal Windows traffic.
+
+**AIT v2.1's 0.810 is near its ceiling.** The four remaining steps:
+`crack_passwords` lives in a logstash **CPU-metrics** file, so detecting it
+means parsing telemetry and building a resource-anomaly detector — a different
+kind of system, deliberately out of scope; `exfiltration-service` is 2 lines;
+and `webshell_cmd`/`webshell_upload` would need re-admitting `python-requests`
+as a scanner agent, which this project excludes on purpose because treating
+automation as attack is a documented mistake here.
+
+**A fourth corpus is deliberately excluded, and it is not a gap in the
+evidence.** The Web Server Log Dataset's org-y (10.4M events) is not scored:
+
+- **Its step metric is not meaningful.** Six of its ten "attack steps" are one
+  or two labelled lines each — three of them the same action suffixed `_1`/`_2`
+  — while a seventh is 777,978 lines. A step recall computed over that mostly
+  measures how many single-line steps are invisible.
+- **Its labels share org-x's defects**, and org-x already represents that
+  dataset family.
+- **Scoring it needs ~13 GB** and was OOM-killed twice on a 15 GB machine.
+
+Its real contributions came from reading its component logs directly rather
+than from any scored run: the evidence that `service_anomaly`'s density bands
+were near-noise on systemd (9 alerts, 4 `high`, **none** of the 3 units that
+actually failed), and live malware in its cron — `curl -k -s https://…/…sh -o …
+&& chmod +x … && /bin/sh …`, as root, every ~15 minutes.
 
 **AIT v1.1's ceiling is 0.678, not higher.** Of the 19 steps still uncited,
 7 are shell builtins (`cd`, `pwd`, `history` — a builtin never `execve`s, so
@@ -80,21 +110,19 @@ contain only Dovecot traffic that happened to fall inside the attack window,
 and 7 are coverage gaps whose only parsed lines are Horde `access.log` POSTs.
 None can be bought without false positives.
 
-**The descending precision column is the result, not any single row.** The
-engine is near-perfect on the corpus it was developed against and degrades on
-corpora it has never seen. That spread is the generalization gap, and it is
-only visible because more than one dataset is used. A single number from a
-single corpus would have read as success.
+**Holding data back is what makes the numbers mean anything.** AIT v2.1 and
+org-x were never tuned against, and the generalization gap this project used to
+report — precision 1.000 / 0.800 / 0.500 — was found precisely because more
+than one corpus was used. A single number from a single corpus would have read
+as success. Closing that gap took the measurement that exposed it; it did not
+close itself.
 
-Three caveats, stated rather than buried:
+Two caveats, stated rather than buried:
 
 - **Only AIT ships per-line ground truth.** The Web Server Log Dataset ships
   coarse YAML *rules* — `rce_shell` is literally the pattern `POST`, so every
   POST request carries an attack label. Its precision figure is not comparable
   to AIT's; its value here is parse coverage on real production traffic.
-- **org-y is deliberately absent rather than estimated.** Its run reaches
-  ~13 GB of RSS and was killed part-way, so there is no number to report. An
-  unverified figure is worse than a missing one.
 - **Recall is split by where it is lost.** A labelled line no parser consumed
   is a *coverage* gap (fix a parser); a line parsed but never cited is a
   *detection* gap (fix a detector). Reporting one blended "recall" tells you

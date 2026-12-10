@@ -529,9 +529,9 @@ Phase 0   ██████████ 100%
 
 Phase 1   ██████████ 100%
 
-Phase 2   █████████░ 90%
+Phase 2   █████████░ 92%
 
-Phase 3   ████████░░ 85%
+Phase 3   █████████░ 90%
 
 Phase 4   ██████████ 100%
 
@@ -546,7 +546,7 @@ Phase 8   ░░░░░░░░░░ 0%
 Phase 9   ░░░░░░░░░░ 0%
 
 Phase 10  ░░░░░░░░░░ 0%
-Phase 11  ████████░░ 80%
+Phase 11  █████████░ 90%
 ```
 
 Movement on 2026-11-21 (the overnight batch — seven parallel agents):

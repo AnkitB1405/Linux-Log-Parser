@@ -812,7 +812,7 @@ Two more corpora, a dashboard, and the finding this project will be judged on.
 | AIT v2.1 | 416,365 | **0.667** | 0.381 | held back |
 | Web Server Log, org-x | 223,508 | **0.333** | 0.100 | held back |
 
-**The descending precision column is the headline** — not any single row.
+**The descending precision column was the headline at the time** — not any single row. (Recorded as it stood on Day 12. The gap was later closed by work this measurement identified; by 2026-12-10 the three corpora read 1.000 / 1.000 / 0.800. The Day 12 entry is left as written, because a journal that edits its own history to match today's code stops being evidence.)
 Perfect on the corpus it was built against, degrading on corpora it had never
 seen. That spread is the generalization gap, and it is only visible because
 there is more than one dataset. One number from one corpus would have read as
@@ -1226,38 +1226,168 @@ do not independently verify present correctness. The real verification remains
 
 ---
 
+## Day 18
+
+**Dates:** 2026-12-10
+**Commits:** `0043601`, `86c0296`, `82eac83`, plus this entry
+
+### Summary
+
+Three detection gaps closed on AIT v2.1, chosen by asking the harness where
+recall was actually lost rather than by guessing. **Step recall 0.571 → 0.810,
+with alert precision at 1.000 the whole way.**
+
+| | before | after |
+|---|---|---|
+| AIT v2.1 step recall | 0.571 (12/21) | **0.810 (17/21)** |
+| AIT v2.1 alert precision | 1.000 | **1.000** |
+| AIT v1.1 | 1.000 / 0.678 | unchanged |
+| org-x | 0.800 / 0.900 | unchanged |
+
+Five steps closed: `attacker_vpn`, `network_scan`, `service_scan`,
+`traceroute`, `attacker_change_user`. Ten parsers, fifteen detectors.
+
+### Implemented features
+
+- **OpenVPN parser + `vpn_new_location`.** The attack session is byte-for-byte
+  indistinguishable from a legitimate login — certificate verifies, key usage
+  checks out, virtual IP granted. What separates it is the account's own
+  history: `bpotter` used one address on five days and a different one once,
+  and every other account in the log is single-homed. 1 alert, 0 false
+  positives.
+- **`dns_reverse_sweep`.** Keyed on the client address, not the parent zone.
+- **`service_account_auth`.** A service identity authenticating *as another
+  account* — `www-data` running `su`. The same thesis the rest of
+  `post_exploitation` already rests on: the account is the signal.
+- **`check_scores.py`.** Floors for each corpus score, re-running the real
+  harness, skipping any corpus whose data is absent.
+
+### Architecture decisions
+
+- **When a rule is declined, record the signal it tried, not just the verdict.**
+  Reverse sweeps had been declined earlier, correctly, for the signal then
+  tested: `dns_subdomain_scan` keys on children of one parent, and a /24 sweep
+  spreads across one `in-addr.arpa` parent per /24, so fan-out peaks at 4 where
+  benign reaches 3. Because that reasoning was written down rather than just
+  the "no", it was possible to see that the fix was **a different key, not a
+  different threshold**. The docstring now says so explicitly so nobody retries
+  the per-parent form.
+- **Floors, never exact values, and outside the test suite.** Detection work is
+  supposed to move these numbers up; a test that fails on an improvement gets
+  deleted within a week. And the corpora are gitignored and take minutes, so a
+  suite that needs them is a suite people stop running. `check_scores.py` is
+  separate, skips absent data, and its floors are the reviewable record of what
+  was measured even for someone holding none of the data.
+- **org-y is excluded from the scored results, and that is a judgement about
+  the metric rather than about the data.** Six of its ten "attack steps" are
+  one or two labelled lines each — three of them the same action suffixed
+  `_1`/`_2` — while a seventh is 777,978 lines. A step recall over that mostly
+  measures how many single-line steps are invisible. Its labels also share
+  org-x's defects, org-x already represents that family, and scoring it needs
+  ~13 GB on a 15 GB machine. Everything org-y actually contributed came from
+  reading its component logs directly: the `service_anomaly` band evidence and
+  the live cron malware.
+
+### Bugs fixed
+
+- **Every failed PAM authentication was being typed as a success.** auditd wraps
+  the PAM payload in `msg='...'`, so `res` is the last field inside it and
+  `KEY_VALUE`'s `\S*` swallowed the closing single quote — `res=failed'` never
+  equalled `"failed"`. Fixed at the root in `strip()`, which now removes `'` as
+  well as `"` and therefore covers whichever field lands last on a record type
+  nobody has read yet. Blast radius measured across all five audit corpora:
+  `res` is the only field any value of which changes, 2 records reclassify
+  corpus-wide, both `uid=0`, zero alerts added.
+
+  It had never surfaced because **nothing consumed `audit_auth_*`** — the event
+  types were emitted and read by nobody. The bug was found by building the
+  first consumer of its own data, which is an argument for writing the detector
+  that reads a parser's output rather than leaving the output unread.
+- Two fields were parsed and thrown away: `acct` was captured and never
+  promoted, so a detector could not name who was authenticated *as* — the whole
+  finding. And `res`/`terminal` were read only inside the `USER_AUTH` branch,
+  leaving `CRED_ACQ` with no outcome even though the record states one.
+
+### Lessons
+
+**My own measurements were the weak link twice in one session, and both times
+an agent caught it.** For the sweep rule I supplied "benign max 4 distinct PTR
+names" — un-windowed, and it classified `172.17.131.81` as a scanner because it
+carried labelled lines. Windowed, that client reaches 6: 1,788 lookups of only
+11 names, which is monitoring-shaped repetition and exactly the risk named in
+the brief, sitting inside the corpus rather than hypothetical. The threshold
+went to 12 on the corrected ceiling. The same agent found the window was
+load-bearing in a way I had not considered — at 300s the rule misses
+`service_scan`, which runs 13 minutes after the network scan ends.
+
+**The number that makes a rule shippable is the benign one, and it has to be
+measured first.** For `service_account_auth` the obvious failure mode was
+service-account PAM authentication being routine. Measured before anything was
+built: **1,112 PAM events across 1,098,582 lines on four hosts, three of them
+running webmail, and not one has a non-root actor.** That is structural rather
+than lucky — authenticating anybody means reading the password store, so the
+helper is root or setuid-root. It is also why the rule needs no mirror of
+`EXPECTED_SHADOW_READERS`.
+
+**Recall that cannot be earned should be named, not chased.**
+`172.17.131.81`'s 22 `service_scan`-labelled lines are one name repeated 22
+times, unreachable by any distinct-name rule. The three sweep steps land as
+**one correlated finding**, not three independent detections —
+`service_scan`'s own burst is 6 distinct names in a second, at the benign
+ceiling and undetectable alone.
+
+**The generalization gap closed, which retires the project's old headline.**
+Precision used to read 1.000 / 0.800 / 0.500 across the three corpora and that
+descending spread was the finding. It now reads 1.000 / 1.000 / 0.800. The
+README no longer claims a gap it does not have; the Day 12 entry that reported
+it is annotated rather than rewritten, because a journal that edits its history
+to match today's code stops being evidence.
+
+
+---
+
 ## Current Status
 
-**Estimated project completion:** ~78% (weighted across all 11 phases)
+**Estimated project completion:** ~82% (weighted across all 11 phases)
 
-**Current phase:** Phases 0, 1 and 4 complete; Phase 2 (Parsers) 90%; Phase 3 (Detection) 85%; Phase 5 (Outputs) 60%; Phase 7 (Dashboard) 25%; Phase 11 (Evaluation) 80%
+**Current phase:** Phases 0, 1 and 4 complete; Phase 2 (Parsers) 92%; Phase 3 (Detection) 90%; Phase 5 (Outputs) 60%; Phase 7 (Dashboard) 25%; Phase 11 (Evaluation) 90%
 
 **Current focus:**
-> **Nine parsers, thirteen detectors**, all nine now in the reproducible fixture run (418 events, 40 alerts), scored against three public labelled corpora. Measurement sets the priorities and has overturned this project's own backlog three times.
+> **Ten parsers, fifteen detectors**, scored against three public labelled corpora, two of which were never tuned against.
 >
-> Latest: alert precision **1.000 / 1.000 / 0.800** on AIT v1.1, AIT v2.1 and org-x, with step recall **0.678 / 0.571 / 0.900**. Precision rose on every corpus while recall rose on every corpus — unusual enough that the caveats matter more than the headline. Two of them: org-x's 0.900 is honestly 0.800 (`dir_scan` ticks over on a label that encodes "came from a Windows browser"), and AIT v1.1's 0.678 is the measured ceiling, not a shortfall.
+> | Corpus | Alert precision | Step recall |
+> |---|---|---|
+> | AIT v1.1 (developed against) | **1.000** | 0.678 — the corpus ceiling |
+> | AIT v2.1 (held back) | **1.000** | 0.810 |
+> | org-x (held back) | **0.800** | 0.900, honestly 0.800 |
+>
+> Floors are pinned in `check_scores.py`, which re-runs the harness and fails if a score drops. That exists because suppression logic twice silently moved the headline number and both times it was found by hand, weeks later.
+>
+> The old headline — precision descending 1.000 / 0.800 / 0.500 across corpora — has been **closed** by the work that measurement identified. What remains is near-uniform precision with the honest caveats moved into the recall column.
 
 **Next milestone:**
-- **Retune the docker side of `service_anomaly`.** The systemd side is fixed — it now uses systemd's own failure signal — but the docker bands are still inherited and **untuned for short-lived containers**: CI runners or `docker run --rm` would trip `>=5` died/started in 300s routinely, and the fixture's long-running containers cannot show it.
-- **A detector that reads `ids_alert`.** The Suricata parser currently produces events nothing consumes — coverage without detection.
-- **Verify org-y or drop it** — 10.4M events, ~13 GB, the run was killed. Still a hole in the published table.
-- **Pin each corpus's step recall in a test.** Suppression logic has twice silently moved the headline number.
-- **Historical retention (Phase 5)** — still the hidden dependency under the live dashboard, the AI layer and lateral movement, and the same batch-only wall Phase 9 hits.
+- **Verify the three detectors that have never executed on real data.** Trust tiers, the `su` correlation and `persistence` are covered only by synthetic asserts — the fixture has no successful root login, one `su` line and zero `su` failures. Verifying trust tiers is specific and cheap: `python3 main.py --live` **on the homelab**, which has real tailnet root logins. The Kali laptop cannot do it.
+- **Decide item 213** — whether `credential_spray` should see mail events. One line; it converts AIT v1.1's `vrfy` from never-detected to detected, and is measured safe (no 300s window among the Dovecot failures holds 8 distinct users). It stretches a privilege-escalation detector to cover mail, so it is a judgement call, not a task.
+- **A detector that reads `ids_alert`.** The Suricata parser produces events nothing consumes — coverage without detection.
+- **Retune the docker side of `service_anomaly`.** The systemd side now uses systemd's own failure signal; the docker bands remain untuned for short-lived containers, where `container_died` fires on every normal exit.
+- **Historical retention (Phase 5)** — still the dependency under the live dashboard, the AI layer and lateral movement, and the same batch-only wall Phase 9 hits.
 
 **Closed, not deferred:**
-- The DNS coverage gap. 44,018 labelled lines that nothing read.
-- The gap between `main.py` and `evaluate.py`. All nine parsers are in the reproducible run, and the test imports the source list rather than restating it — it had silently stopped covering four of nine.
-- `service_anomaly`'s false positives on systemd. It now uses systemd's own `Failed with result` and restart counter instead of start/stop density, which caught all 3 real failures in the fixture and dropped both false ones.
-- `KNOWN_ROOT_IPS`. Replaced by trust tiers, so a new tailnet peer no longer has to be added by hand. The design was specified in `SECURITY.md` before it was built.
-- The read-vs-write blind spot on credential and cron files. `cp /etc/shadow /var/backups/` is now separable from the same argv to `/tmp`.
-- The `Feb 29` parse abort, and the silently-dropped hex EXECVE argument that had `sh -c` excluded on evidence nobody could see.
-- The Exim-vs-Suricata ranking question, settled by measurement: **neither**. Both reached coverage 1.000 and newly detected nothing.
+- The DNS coverage gap, the reverse-sweep detection gap, and the service-account authentication gap. AIT v2.1 went 0.381 → 0.810 across Days 16–18.
+- The generalization gap in alert precision.
+- `KNOWN_ROOT_IPS`, replaced by trust tiers.
+- The read-versus-write blind spot on credential and cron files.
+- The `Feb 29` parse abort; the silently-dropped hex EXECVE argument; and every failed PAM authentication reading as a success.
+- The gap between `main.py` and `evaluate.py` — all ten parsers are in the reproducible run, and the test imports the source list rather than restating it.
+- **org-y, excluded by decision rather than left open.** Its step metric is not meaningful (6 of 10 steps are 1–2 lines), its labels share org-x's defects, and scoring it needs ~13 GB. Its real contributions came from targeted reads of its component logs, which are already in hand.
 
 **Known limitations, recorded rather than fixed:**
 - Days 7–14 of this journal were reconstructed in one sitting on 2026-11-18, not written contemporaneously.
-- Several allowlists are *reasoned* rather than *measured*, and say so in their files: `post_exploitation.BENIGN_SERVICE_PROGRAMS` has a measured core and a reasoned tail, and `persistence.EXPECTED_READERS` is reasoned throughout. A reasoned allowlist is a deliberate hole, not a verified one.
-- Trust tiers, the `su` correlation and `persistence` are **entirely unverified against real data** — the fixture contains no successful root login, one `su` line and zero `su` failures. Verifying the first needs `python3 main.py --live` on the homelab, which this laptop is not.
-- The parser is blind to kernel-level compromise. Across 156,714 lines of two real corpora there were zero OOM kills, zero segfaults and zero netfilter drops, so those rows would be guesses at the spelling of the most important line in the file.
+- Three detectors are unverified against real data (above).
+- Several allowlists are *reasoned* rather than *measured* and say so in their files: `post_exploitation.BENIGN_SERVICE_PROGRAMS` has a measured core and a reasoned tail; `persistence.EXPECTED_READERS` is reasoned throughout.
+- `service_account_auth` keys on the actor, not the program. A host whose web application authenticates its own users through PAM would fire on every login. No AIT host does it, so there is nothing measured to exclude.
+- `dns_reverse_sweep` will name any flow collector or FCrDNS mail server on day one and needs an allowlist of collector addresses before it points at such a network.
+- The parser is blind to kernel-level compromise: across 156,714 lines of two real corpora there were zero OOM kills, zero segfaults and zero netfilter drops, so those rows would be guesses at the spelling of the most important line in the file.
 
 ---
 

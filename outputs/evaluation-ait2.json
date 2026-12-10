@@ -1,7 +1,7 @@
 {
     "dataset_dir": "ait2",
     "dataset": "AIT Log Data Set v2.1 (Landauer et al., 2023)",
-    "generated": "2026-12-10T15:36:15",
+    "generated": "2026-12-10T16:04:03",
     "events": 657435,
     "events_by_source": {
         "dns": 240581,
@@ -16,8 +16,8 @@
         "dnsteal-received": 44016,
         "dnsteal": 44018,
         "attacker": 44018,
-        "traceroute": 4,
         "foothold": 412779,
+        "traceroute": 4,
         "dns_scan": 414,
         "network_scan": 62,
         "service_scan": 102,
@@ -39,8 +39,8 @@
         "dnsteal-received": 44016,
         "dnsteal": 44016,
         "attacker": 44016,
-        "traceroute": 4,
         "foothold": 412755,
+        "traceroute": 4,
         "dns_scan": 414,
         "network_scan": 62,
         "service_scan": 102,
@@ -82,19 +82,19 @@
             "coverage": 1.0,
             "recall": 0.001
         },
+        "foothold": {
+            "labelled": 412779,
+            "parsed": 412755,
+            "cited": 23516,
+            "coverage": 1.0,
+            "recall": 0.057
+        },
         "traceroute": {
             "labelled": 4,
             "parsed": 4,
             "cited": 2,
             "coverage": 1.0,
             "recall": 0.5
-        },
-        "foothold": {
-            "labelled": 412779,
-            "parsed": 412755,
-            "cited": 23517,
-            "coverage": 1.0,
-            "recall": 0.057
         },
         "dns_scan": {
             "labelled": 414,
@@ -113,9 +113,9 @@
         "service_scan": {
             "labelled": 102,
             "parsed": 102,
-            "cited": 6,
+            "cited": 5,
             "coverage": 1.0,
-            "recall": 0.059
+            "recall": 0.049
         },
         "wpscan": {
             "labelled": 4802,
@@ -267,8 +267,8 @@
         "dns_reverse_sweep": {
             "alerts": 1,
             "alerts_on_attack": 1,
-            "events_cited": 25,
-            "attack_events_cited": 25,
+            "events_cited": 24,
+            "attack_events_cited": 24,
             "severity": {
                 "medium": 1
             }
