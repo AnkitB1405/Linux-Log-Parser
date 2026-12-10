@@ -1,12 +1,14 @@
 """
-DNS exfiltration and subdomain enumeration in dnsmasq query logs.
+DNS exfiltration, subdomain enumeration and reverse sweeps in dnsmasq logs.
 
-Two findings, both correlated per client address, both counts over a window:
+Three findings, all correlated per client address, all counts over a window:
 
   dns_exfiltration     one client asking for long, distinct names — data
                        encoded into the labels, carried out by the resolver
   dns_subdomain_scan   one client asking for many distinct children of a
                        single parent domain — enumeration, or a tunnel
+  dns_reverse_sweep    one client reverse-resolving many distinct addresses —
+                       network recon mapping what is on the wire
 
 A DNS exfil channel cannot hide what it is. The name IS the payload, and a
 name has 253 bytes to work with, so a tool moving a spreadsheet packs every
@@ -35,15 +37,28 @@ obvious do not:
   too, so entropy adds false positives to signals that already separate
   perfectly without it.
 
-WHAT THIS DETECTOR DOES NOT SEE
+REVERSE SWEEPS NEED A DIFFERENT KEY, NOT A DIFFERENT THRESHOLD
 
-Reverse-DNS sweeps — AIT's `network_scan`, `service_scan` and `traceroute`
-steps — are not reported, deliberately. A sweep of 10.35.32.0/24 spreads
-across one `in-addr.arpa` parent per /24, so its fan-out per parent peaks at 4
-distinct names where ordinary benign PTR traffic reaches 3. There is no
-threshold between those, and widening the key to a /16 raises the benign side
-with it. Reverse sweeps are network recon rather than a DNS data channel; they
-belong to a port-scan detector that sees the connections, not to this one.
+The fan-out rule above cannot see a reverse sweep, and no threshold fixes
+that. A sweep of 10.35.32.0/24 spreads across one `in-addr.arpa` parent per
+/24, so its fan-out PER PARENT peaks at 4 distinct names where benign PTR
+traffic reaches 3, and widening the key to a /16 raises the benign side with
+it. That was measured, and it is still true.
+
+What separates is dropping the parent from the key entirely and counting
+distinct reverse names PER CLIENT. A scanner walks addresses across every
+range it can reach; a host doing legitimate reverse lookups resolves the few
+peers it actually talks to, over and over. Measured over the same 240,582
+lines, in the densest 1800s window per client:
+
+    benign                        6 distinct reverse names (172.17.131.81,
+                                  1,766 reverse lookups of 11 names)
+    labelled scanner             20 distinct reverse names in 30 queries
+
+Only 5 clients in this corpus do reverse lookups at all, so the benign side is
+a sample of four and the gap is wider than the evidence for it. REVERSE_BANDS'
+floor is set for margin on that, not to clear this corpus — see the comment on
+it, which also says what the rule would cost on a busier network.
 """
 
 from collections import Counter
@@ -55,6 +70,20 @@ from collections import Counter
 # wordlist as fast as the resolver answers.
 EXFIL_WINDOW = 600
 FANOUT_WINDOW = 300
+
+# Recon is paced by the tool, not by the resolver, and the labelled run spreads
+# its three sweeps over 18 minutes. 1800s is the measured ceiling: it is the
+# widest window where the busiest benign client stays at 6 distinct names, and
+# it is the narrowest that holds all three sweep phases in one window —
+# 300s catches two of them, 3600s adds no coverage and lifts benign to 7.
+REVERSE_WINDOW = 1800
+
+# A reverse lookup is a reverse lookup whatever record type carries it, and
+# these two zones are the whole of reverse DNS. Gating on the NAME rather than
+# on `record_type == "PTR"` also leaves out DNS-SD/Bonjour service discovery,
+# which is PTR, fans out hard, and is benign by construction. On this corpus
+# the two gates are identical — every PTR query here is a reverse name.
+REVERSE_ZONES = (".in-addr.arpa", ".ip6.arpa")
 
 # Characters in the whole query name. Benign traffic on the measured corpus
 # tops out at 82.
@@ -83,11 +112,39 @@ FANOUT_BANDS = [
                    "that domain at all"),
 ]
 
+# Distinct reverse names from one client in the window.
+#
+# 12 is TWICE the measured benign ceiling of 6, and 60% of the labelled
+# scanner's 20. It is deliberately not snug: the benign side here is four
+# clients, and a monitoring box, a mail server doing reverse checks, or a
+# NetFlow collector on a busier network would clear 6 without trying. 12 says
+# "this host resolved a dozen different addresses in half an hour", which a
+# monitor talking to a fixed set of peers does not do however busy it is.
+#
+# What it would cost on a busier network: anything that reverse-resolves
+# addresses it does not talk to is a false positive waiting to happen —
+# an IDS annotating flow records, a log pipeline enriching web access logs, a
+# mail server doing FCrDNS on every sender. Those are real and this corpus has
+# none of them, so on a network that runs one, expect this rule to name it on
+# day one and to need an allowlist of collector addresses before it is worth
+# keeping. It is a recon signal, not a safe-anywhere default.
+#
+# `high` is reasoned from the address space rather than measured: a /24 holds
+# 254 usable addresses, so 64 distinct names in one window is a quarter of a
+# range walked in half an hour. Nothing in this corpus reaches it — the
+# labelled sweep reports `medium` — so treat that row as untuned.
+REVERSE_BANDS = [
+    (64, "high", "block_ip — a contiguous address range is being walked"),
+    (12, "medium", "monitor — confirm this client has a reason to reverse-"
+                   "resolve addresses it does not talk to"),
+]
+
 
 def detect_dns_anomaly(events):
 
     long_names = {}   # ip -> [(timestamp, event_id, domain), ...]
     fanout = {}       # (ip, parent) -> [(timestamp, event_id, domain), ...]
+    reverse = {}      # ip -> [(timestamp, event_id, domain), ...]
 
     alerts = []
 
@@ -109,6 +166,15 @@ def detect_dns_anomaly(events):
 
         if len(domain) >= LONG_NAME:
             long_names.setdefault(ip, []).append(entry)
+
+        # Keyed on the client alone — the parent key below is structurally
+        # blind to these, see the module docstring. Lowercased because the
+        # zone suffix has case and the distinct count must not split on it.
+        name = domain.lower()
+
+        if name.endswith(REVERSE_ZONES):
+            reverse.setdefault(ip, []).append(
+                (event["timestamp"], event["id"], name))
 
         # Parent is the name minus its leftmost label: `a.b.fox.org` is a
         # child of `b.fox.org`.
@@ -175,6 +241,38 @@ def detect_dns_anomaly(events):
             "timestamp": max(e[0] for e in window),
             "event_ids": [e[1] for e in window],
             "recommended_action": action,
+        })
+
+    # --- reverse sweeps -----------------------------------------------------
+
+    for ip, entries in reverse.items():
+        entries.sort()
+        window = densest(entries, REVERSE_WINDOW)
+        severity, action = band(REVERSE_BANDS, distinct(window))
+
+        if not severity:
+            continue
+
+        # Which ranges were mapped is the finding an analyst acts on, and it is
+        # not readable from 20 reversed-digit names. Reported raw rather than
+        # rendered back into CIDR: that conversion is only correct for
+        # /24-aligned in-addr.arpa parents and silently wrong for everything
+        # else, including every ip6.arpa name.
+        zones = sorted({entry[2].partition(".")[2] for entry in window})
+
+        alerts.append({
+            "severity": severity,
+            "alert_type": "dns_reverse_sweep",
+            "service": "dns",
+            "source_ip": ip,
+            "reverse_names": distinct(window),
+            # Same reason the exfil alert carries a total: the window is the
+            # evidence, the run is the scale.
+            "reverse_names_total": len({e[2] for e in entries}),
+            "swept_zones": zones,
+            "timestamp": max(e[0] for e in window),
+            "event_ids": [e[1] for e in window],
+            "recommended_action": f"{action} ({len(zones)} ranges)",
         })
 
     return alerts
@@ -260,7 +358,7 @@ def band(bands, count):
 if __name__ == "__main__":
     import json
     import os
-    from datetime import datetime
+    from datetime import datetime, timedelta
 
     from parser.dns_parser import identify_event
     from parser.envelope import set_reference_time
@@ -295,6 +393,14 @@ if __name__ == "__main__":
 
     alerts = detect_dns_anomaly(events)
 
+    def subject(alert):
+        """What the alert is about, whichever finding raised it."""
+
+        return (alert.get("channel_domain")
+                or alert.get("parent_domain")
+                or f"{alert['reverse_names']} addresses in "
+                   f"{len(alert['swept_zones'])} ranges")
+
     print(f"{len(lines):,} lines, {len(events):,} events, "
           f"{len(alerts)} alerts\n")
 
@@ -321,7 +427,7 @@ if __name__ == "__main__":
         print(f"  {alert['severity']:<7} {alert['alert_type']:<19} "
               f"{alert['source_ip']:<15} "
               f"evidence={len(numbers):>4} labelled={len(attack):>4} "
-              f"{alert.get('channel_domain') or alert.get('parent_domain')}")
+              f"{subject(alert)}")
 
     precision = true_positives / len(alerts)
 
@@ -352,12 +458,32 @@ if __name__ == "__main__":
     assert precision == 1.0, precision
     assert cited_benign == 0, cited_benign
 
-    # Both findings fire, on the two steps they are built for. dnsteal is the
-    # exfil; dns_scan is the enumeration.
+    # All three findings fire, on the steps they are built for. dnsteal is the
+    # exfil, dns_scan the enumeration, and the three recon steps are the sweep.
     assert "dnsteal" in steps, steps
     assert "dns_scan" in steps, steps
     assert {a["alert_type"] for a in alerts} == {
-        "dns_exfiltration", "dns_subdomain_scan"}, alerts
+        "dns_exfiltration", "dns_subdomain_scan", "dns_reverse_sweep"}, alerts
+
+    # The sweep's evidence, checked against the labels rather than assumed.
+    # `service_scan` is in here only because REVERSE_WINDOW is 1800s: the
+    # service-scan phase runs 13 minutes after the network scan, so a 300s
+    # window cites the other two steps and misses it.
+    sweep = next(a for a in alerts if a["alert_type"] == "dns_reverse_sweep")
+    sweep_steps = {s for i in sweep["event_ids"] for s in labels[origin[i]]}
+
+    assert sweep["source_ip"] == "172.17.130.196", sweep
+    assert sweep["reverse_names"] == 20, sweep["reverse_names"]
+    assert sweep["severity"] == "medium", sweep
+    assert len(sweep["swept_zones"]) == 9, sweep["swept_zones"]
+    assert all(z.endswith(".in-addr.arpa") for z in sweep["swept_zones"])
+    assert {"network_scan", "service_scan", "traceroute"} <= sweep_steps, \
+        sweep_steps
+
+    # The client with 1,766 benign reverse lookups must stay silent. It is the
+    # only thing standing in for "a busy network's monitoring", so if a future
+    # threshold change starts alerting on it, that is the warning.
+    assert not any(a["source_ip"] == "172.17.131.81" for a in alerts), alerts
 
     # The exfil alert must report the scale of the run, not just its window,
     # and must name the channel domain an analyst has to block.
@@ -370,13 +496,19 @@ if __name__ == "__main__":
 
     # Bands must be mutually exclusive and ordered highest-first, or `high` is
     # unreachable and every real attack reports as medium.
-    for bands in (EXFIL_BANDS, FANOUT_BANDS):
+    for bands in (EXFIL_BANDS, FANOUT_BANDS, REVERSE_BANDS):
         thresholds = [t for t, _s, _a in bands]
         assert thresholds == sorted(thresholds, reverse=True), bands
 
     assert band(EXFIL_BANDS, 100)[0] == "high"
     assert band(EXFIL_BANDS, 5)[0] == "medium"
     assert band(EXFIL_BANDS, 4)[0] is None
+
+    # The sweep's `high` row is unreachable on this corpus, so it is pinned
+    # here instead — a quarter of a /24 walked in one window.
+    assert band(REVERSE_BANDS, 64)[0] == "high"
+    assert band(REVERSE_BANDS, 12)[0] == "medium"
+    assert band(REVERSE_BANDS, 11)[0] is None
 
     # densest() must find a burst in the MIDDLE of a list, not only at its end.
     # This is the bug that cost bruteforce a whole labelled attack.
@@ -390,6 +522,48 @@ if __name__ == "__main__":
     repeat = [(base.replace(second=i), f"e{i}", "same.fox.org") for i in range(50)]
 
     assert distinct(densest(repeat, FANOUT_WINDOW)) == 1
+
+    # The sweep rule, end to end on synthetic events, because the corpus only
+    # exercises one shape of it.
+    def query(second, ip, domain):
+        return {
+            "event_type": "dns_query",
+            "source_ip": ip,
+            "id": f"{ip}/{second}/{domain}",
+            "timestamp": base + timedelta(seconds=second),
+            "details": {"domain": domain},
+        }
+
+    # A /24 walk, one address a second. 20 names is what the labelled scanner
+    # managed, so this is the floor case, not a generous one.
+    walk = [query(i, "10.0.0.9", f"{i}.0.0.10.in-addr.arpa") for i in range(20)]
+    walked = detect_dns_anomaly(walk)
+
+    assert [a["alert_type"] for a in walked] == ["dns_reverse_sweep"], walked
+    assert walked[0]["reverse_names"] == 20, walked[0]
+    assert walked[0]["swept_zones"] == ["0.0.10.in-addr.arpa"], walked[0]
+
+    # A monitoring host hammering the four peers it actually talks to: 400
+    # reverse lookups, four names, and no alert. Volume is not the signal.
+    monitor = [query(i, "10.0.0.8", f"{i % 4}.0.0.10.in-addr.arpa")
+               for i in range(400)]
+
+    assert detect_dns_anomaly(monitor) == [], detect_dns_anomaly(monitor)
+
+    # Reverse lookups spread thin do not add up either — 20 names, but one an
+    # hour, so no window holds more than one.
+    slow = [query(i * 3600, "10.0.0.7", f"{i}.0.0.10.in-addr.arpa")
+            for i in range(20)]
+
+    assert detect_dns_anomaly(slow) == [], detect_dns_anomaly(slow)
+
+    # And forward names of the same shape are not reverse lookups. `arpa` as a
+    # plain label must not count, or `in-addr.arpa.example.com` would.
+    forward = [query(i, "10.0.0.6", f"{i}.0.0.10.in-addr.arpa.fox.org")
+               for i in range(20)]
+
+    assert detect_dns_anomaly(forward) == [], detect_dns_anomaly(forward)
+
     assert detect_dns_anomaly([]) == []
 
     print("\nOK")
