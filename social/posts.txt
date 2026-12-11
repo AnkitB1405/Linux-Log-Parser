@@ -1,0 +1,219 @@
+================================================================================
+LINUX LOG PARSER — SOCIAL POSTS
+Drafted 2026-12-11. Numbers below are the measured ones; check_scores.py
+re-runs the harness if you want to confirm before posting.
+Repo: https://github.com/AnkitB1405/Linux-Log-Parser
+================================================================================
+
+
+################################################################################
+# LINKEDIN — main version
+################################################################################
+
+I spent six months building a log detection engine for my homelab, and the
+most useful thing I learned had nothing to do with writing detections.
+
+It was this: until you measure against data someone else labelled, you have no
+idea whether your detector works.
+
+My first version looked great. It caught everything in my own test fixtures —
+which it would, because I'd written those fixtures alongside the parsers. They
+agreed with my code by construction. They couldn't have falsified anything.
+
+So I pointed it at public labelled attack corpora instead: 1.5 million events
+across the AIT Log Data Set and a production web-server dataset, with every
+attack line already marked by the researchers who built them. Two of the three
+I deliberately never tuned against.
+
+That's when it got interesting.
+
+→ 99.90% of real Apache lines parsed. The missing 0.10%? Every single one was
+  an XSS or command-injection payload. They failed on an escaped quote inside
+  the request field. Attack payloads carry quotes; ordinary browsing doesn't.
+
+→ One detector produced 318,116 alerts in a single run — 98.5% of all output,
+  burying 4,809 correct alerts underneath it. The cause was one line that read
+  a session from a list and never removed it.
+
+→ My fix for that flood then deleted 1,752 CORRECT alerts. I'd capped output at
+  50 per type. Measuring the uncapped output showed one detector raising 1,802
+  distinct alerts, every one citing a real labelled attack. Volume isn't a
+  defect. Duplication is.
+
+→ My engine's only false positives came from one line of code asserting that
+  SSH key logins are suspicious. True of my three machines — I use passwords
+  deliberately. False on almost every other server on earth. Stating local
+  policy as universal fact is a whole category of bug.
+
+Where it ended up:
+
+  AIT v1.1    alert precision 1.000    (developed against)
+  AIT v2.1    alert precision 1.000    (never tuned on)
+  org-x       alert precision 0.800    (never tuned on)
+
+Ten log sources — SSH, auth, Apache/Nginx, Docker, auditd, DNS, syslog, mail,
+Suricata, OpenVPN — normalised into one event shape that fourteen detectors
+read. Pure Python standard library. No dependencies, no framework, no database.
+
+Two things I'd tell anyone starting something similar:
+
+1. Split your recall metric by WHERE it fails. A labelled line no parser read
+   is a coverage problem. A line parsed but never alerted on is a detection
+   problem. Same miss, completely different fix — and one blended number tells
+   you which neither.
+
+2. Write down the recall you chose NOT to chase. Several rules in this project
+   exist as documented refusals: reverse-DNS sweeps where benign traffic peaks
+   at 3 lookups and the attack reaches 4, so no threshold fits. I left 156
+   labelled lines undetected rather than buy them with false positives.
+
+Code, measurements and the full write-up of everything that broke:
+https://github.com/AnkitB1405/Linux-Log-Parser
+
+#cybersecurity #detectionengineering #blueteam #python #homelab #siem
+#securityengineering #infosec
+
+
+################################################################################
+# LINKEDIN — shorter version (if the above runs long)
+################################################################################
+
+Six months on a log detection engine for my homelab taught me one thing I
+didn't expect: your own test data cannot tell you if your detector works.
+
+My fixtures passed everything — because I wrote them alongside the parsers.
+They agreed with my code by construction.
+
+So I scored it against 1.5M events from public labelled attack corpora
+instead, two of which I never tuned against. What that found:
+
+• 99.90% of real Apache lines parsed — and the missing 0.10% was 100% attacks,
+  all failing on an escaped quote inside the request field.
+• One detector emitted 318,116 alerts in a run, 98.5% of all output, burying
+  4,809 correct ones. One line that never removed an item from a list.
+• My fix for that flood deleted 1,752 correct alerts. Volume isn't a defect;
+  duplication is.
+• My only false positives came from asserting that SSH key logins are
+  suspicious — true of my machines, false nearly everywhere else.
+
+Final: alert precision 1.000 / 1.000 / 0.800, the last two on corpora never
+tuned against. Ten log sources, fourteen detectors, pure Python stdlib, zero
+dependencies.
+
+The most useful design decision was splitting recall by where it fails — a
+line no parser read is a coverage problem, a line parsed but never alerted on
+is a detection problem. Same miss, different fix.
+
+https://github.com/AnkitB1405/Linux-Log-Parser
+
+#cybersecurity #detectionengineering #python #blueteam #infosec
+
+
+################################################################################
+# X / TWITTER — single post
+################################################################################
+
+built a log detection engine for my homelab, then scored it against 1.5M
+labelled events from public attack corpora
+
+alert precision 1.000 / 1.000 / 0.800 — the last two on data I never tuned on
+
+10 log sources, 14 detectors, pure python stdlib, zero deps
+
+github.com/AnkitB1405/Linux-Log-Parser
+
+
+################################################################################
+# X / TWITTER — thread (7 posts)
+################################################################################
+
+[1/7]
+your own test fixtures cannot tell you if your detector works
+
+i wrote mine alongside the parsers. they agreed with my code by construction.
+they could not have falsified anything
+
+so i scored the engine against 1.5M labelled events from public attack corpora
+instead. a thread on what broke 🧵
+
+[2/7]
+99.90% of 100,445 real Apache lines parsed
+
+the missing 0.10% — all 100 of them — were XSS and command-injection payloads
+
+every one failed on an escaped quote inside the request field
+
+attack payloads carry quotes. ordinary browsing doesn't
+
+[3/7]
+one detector emitted 318,116 alerts in a single run
+
+98.5% of everything the engine said, burying 4,809 correct alerts
+
+the cause: one line that read a session off a list and never removed it, so
+every close re-matched every open still in there
+
+[4/7]
+then my fix for that flood deleted 1,752 CORRECT alerts
+
+i'd capped output at 50 per type. measuring the uncapped output showed one
+detector raising 1,802 distinct alerts, every one citing a real labelled attack
+
+volume isn't a defect. duplication is
+
+[5/7]
+my engine's only false positives came from one line:
+
+SANCTIONED_AUTH_METHODS = {"password"}
+
+true of my 3 machines — i use passwords on purpose. false on nearly every
+other server alive
+
+it fired `high` on every key login in every corpus it wasn't written for
+
+[6/7]
+the design decision that paid off most: split recall by WHERE it fails
+
+a labelled line no parser read → coverage problem, fix a parser
+a line parsed but never alerted on → detection problem, fix a detector
+
+same miss. completely different fix. one blended number tells you neither
+
+[7/7]
+final: precision 1.000 / 1.000 / 0.800, the last two never tuned against
+
+10 sources, 14 detectors, pure python stdlib, no deps, no framework, no db
+
+every threshold has the measurement next to it in the code
+
+github.com/AnkitB1405/Linux-Log-Parser
+
+
+################################################################################
+# NOTES BEFORE POSTING
+################################################################################
+
+- Every number above is measured and reproducible via `python3 check_scores.py`.
+  Nothing is rounded up or estimated.
+
+- "six months" is from the first commit (2026-06-16) to now. Adjust if you'd
+  rather not date it.
+
+- The org-x step recall reads 0.900 in the harness but is honestly 0.800 — one
+  step ticks over on a label that encodes "came from a Windows browser". The
+  posts quote PRECISION only, so this doesn't arise; don't add the recall
+  figure without that caveat.
+
+- If anyone asks why there's no fourth corpus: org-y (10.4M events) is excluded
+  because six of its ten "attack steps" are one or two lines each, so step
+  recall there measures how many single-line steps are invisible rather than
+  how well anything detects. It's in the README.
+
+- If anyone asks about ML: there isn't any, deliberately. This is rule-based,
+  every threshold has a measured justification beside it, and it runs on the
+  standard library. That's a feature in a homelab and it's defensible in a
+  conversation.
+
+- The honest framing if challenged on scale: this was scored on public corpora,
+  not in production. The detectors have never seen a real attack on my own
+  network, because nothing has attacked it. That's in the README too.

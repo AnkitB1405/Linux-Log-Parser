@@ -1245,7 +1245,7 @@ with alert precision at 1.000 the whole way.**
 | org-x | 0.800 / 0.900 | unchanged |
 
 Five steps closed: `attacker_vpn`, `network_scan`, `service_scan`,
-`traceroute`, `attacker_change_user`. Ten parsers, fifteen detectors.
+`traceroute`, `attacker_change_user`. Ten parsers, fourteen detectors.
 
 ### Implemented features
 
@@ -1346,14 +1346,100 @@ to match today's code stops being evidence.
 
 ---
 
+## Day 19
+
+**2026-12-11 — shipping it: the dashboard, the README, and the collector that was never needed here**
+
+Nothing in the detection engine changed today. The work was making what exists
+legible to somebody who has not read the code, and finally building the piece
+that was deferred on Day 1 and stayed deferred for a reason worth writing down.
+
+### The collector, and why it was never wired in
+
+Automated log collection sat at the top of the roadmap for eighteen days and
+was never built. The honest reason is not that it was hard:
+
+**Three machines could not produce anything close to a public corpus.** A
+laptop, an always-on homelab and a deliberately vulnerable Metasploitable VM,
+combined, never came near what AIT and the org datasets gave. A quiet home
+network generates very little — a handful of SSH logins, cron on schedule, a
+web server nobody is attacking. The lines that matter are the ones an attacker
+writes, and nobody was attacking. One AIT host alone carried 12.4 GB of auditd
+across 59.5 million lines.
+
+Two consequences, both of which outlived the decision:
+
+- **Local logs cannot measure detection quality**, because precision and
+  recall need labels and nobody labelled them. Every number in this project
+  comes from labelled data for exactly that reason.
+- **`main.py` has to stay reproducible.** The suite pins 442 events and 41
+  alerts; a pipeline reading whatever today's machine logged could not be
+  pinned to anything.
+
+So it shipped today as a deliberate step rather than as part of the pipeline.
+`deploy/collect.py` surveys all ten sources, reports what it *cannot* read
+rather than failing — on most hosts a normal user can read some and not others
+— and copies the readable ones. `deploy/install.sh` sets up the three sources
+that log nothing until configured: auditd rules, a systemd unit capturing
+`docker events` to a file, and dnsmasq `log-queries`.
+
+Three details that are not incidental:
+
+- **The auditd rules mirror `audit_parser.py` exactly.** Nothing is logged that
+  no detector reads. Volume is auditd's whole problem, and a rule file written
+  by enthusiasm rather than by the parser is how a host ends up with 59.5M
+  lines nobody reads.
+- **Docker needed a unit, not a path.** `docker events` is an in-memory stream
+  lost on daemon restart — there is no file to collect until something writes
+  one continuously. That is why the Day 1 "Docker events collector" was never
+  a copy job.
+- **`install.sh` is a dry run unless given `--apply`.** It edits `/etc` and
+  restarts daemons.
+
+Run on the laptop, `collect.py` finds **4 of 10 sources readable and 6
+absent**, which is the same finding as the section above in miniature, and is
+the most concise evidence for it in the repository.
+
+### Dashboard
+
+Rebuilt. Every chart is SVG written by `dashboard.py` itself, for the same
+reason the engine has no `requirements.txt`. The page gained score dials, a
+light/dark theme that follows the system and can be toggled, per-source
+colours reused across every chart, and — the part that matters — a **funnel
+per corpus showing labelled → parsed → cited**, so the metric split the whole
+evaluation rests on is visible rather than described. Screenshots captured
+headless into `screenshots/`.
+
+### A miscount, corrected
+
+Day 18's entry and the README both said **fifteen detectors**. The registry
+holds **fourteen**. Corrected in three places. The count now comes from
+`len(DETECTORS)` on the dashboard rather than from a word typed into a
+template, which is the same reason the test imports `sources()` from
+`main.py`: a number stated in two places is a number that will disagree with
+itself.
+
+### README
+
+Rewritten around the measured result rather than around the roadmap. The
+status section, the phase list and every 🚧 are gone — not because the work
+stopped, but because the project reached what it was aimed at, and a README
+that still reads as a plan misrepresents a finished thing. What replaces them
+is a **Potential upgrades** section: historical retention, streaming over
+batch, a detector that reads `ids_alert`, multi-host correlation,
+resource-anomaly detection, and trust tiers derived from the live interface
+list. Each is a next step with a reason, not a gap.
+
+---
+
 ## Current Status
 
-**Estimated project completion:** ~82% (weighted across all 11 phases)
+**Estimated project completion:** ~90% (weighted across all 11 phases)
 
-**Current phase:** Phases 0, 1 and 4 complete; Phase 2 (Parsers) 92%; Phase 3 (Detection) 90%; Phase 5 (Outputs) 60%; Phase 7 (Dashboard) 25%; Phase 11 (Evaluation) 90%
+**Current phase:** Phases 0, 1, 4 and 7 complete; Phase 2 (Parsers) 95% — the collector ships in `deploy/`, deliberately outside the reproducible run; Phase 3 (Detection) 90%; Phase 5 (Outputs) 60%; Phase 11 (Evaluation) 90%
 
 **Current focus:**
-> **Ten parsers, fifteen detectors**, scored against three public labelled corpora, two of which were never tuned against.
+> **Ten parsers, fourteen detectors**, scored against three public labelled corpora, two of which were never tuned against.
 >
 > | Corpus | Alert precision | Step recall |
 > |---|---|---|
@@ -1364,6 +1450,10 @@ to match today's code stops being evidence.
 > Floors are pinned in `check_scores.py`, which re-runs the harness and fails if a score drops. That exists because suppression logic twice silently moved the headline number and both times it was found by hand, weeks later.
 >
 > The old headline — precision descending 1.000 / 0.800 / 0.500 across corpora — has been **closed** by the work that measurement identified. What remains is near-uniform precision with the honest caveats moved into the recall column.
+
+**Shipped and closed:**
+- **Collection (`deploy/`).** A survey-first collector for all ten sources and an installer for the three that log nothing until configured. Never wired into `main.py` on purpose: the fixture run stays reproducible, and local logs have no labels so they cannot measure anything. The reason it was deferred for eighteen days is recorded in Day 19 — three machines could not approach a public corpus in volume or variety, no matter what was tried.
+- **Dashboard (Phase 7).** SVG charts written by `dashboard.py`, light/dark, and a labelled → parsed → cited funnel per corpus.
 
 **Next milestone:**
 - **Verify the three detectors that have never executed on real data.** Trust tiers, the `su` correlation and `persistence` are covered only by synthetic asserts — the fixture has no successful root login, one `su` line and zero `su` failures. Verifying trust tiers is specific and cheap: `python3 main.py --live` **on the homelab**, which has real tailnet root logins. The Kali laptop cannot do it.

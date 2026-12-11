@@ -1,222 +1,437 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parser Dashboard</title>
+<title>Log Parser</title>
 <style>
 :root {
-  --bg:#fbfaf8; --surface:#fff; --line:#e4e0d8; --ink:#1c1a17;
-  --muted:#6b655c; --faint:#9a938a; --high:#b5563a; --medium:#a8792b;
-  --good:#2f6f5e; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bg: #fbfaf8; --surface: #ffffff; --raised: #fdfcfa;
+  --line: #e6e1d8; --line-soft: #f0ece4;
+  --ink: #17150f; --muted: #6a6459; --faint: #b8b1a4;
+  --accent: #b5563a; --accent-soft: #e0a893;
+  --good: #2f6f5e; --fair: #a8792b; --poor: #b5563a;
+  --high: #b5563a; --medium: #a8792b; --monitor: #8c8578;
+  --ssh: #2f6f5e; --auth: #6a3f7a; --web: #8a5a2d; --docker: #2d5f8a;
+  --audit: #7a5a2d; --dns: #2f6470; --syslog: #55606e; --mail: #7a3f5a;
+  --suricata: #4a5f2d; --vpn: #3f5a7a;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow: 0 1px 2px rgba(23,21,15,.04), 0 8px 24px -12px rgba(23,21,15,.10);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#15140f; --surface:#1e1c17; --line:#322e26; --ink:#ece7dd;
-  --muted:#a39b8f; --faint:#756d61; --high:#e08063; --medium:#d8a94f;
-  --good:#5fab94;}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  -webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto;padding:44px 16px 72px}
-h1{font-size:clamp(26px,5vw,38px);margin:0 0 8px;letter-spacing:-.02em}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);
-  margin:52px 0 14px;font-weight:600}
-h3{font-size:14px;margin:22px 0 8px;font-family:var(--mono);color:var(--muted)}
-.sub{color:var(--muted);max-width:74ch;margin:0 0 6px}
-.stamp{color:var(--faint);font-size:12px;font-family:var(--mono);margin:12px 0 0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
-  gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;
-  overflow:hidden;margin-top:26px}
-.tile{background:var(--surface);padding:15px 17px}
-.tile b{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em}
-.tile span{font-size:12px;color:var(--muted)}
-.tile.high b{color:var(--high)} .tile.medium b{color:var(--medium)}
-.table-wrap{background:var(--surface);border:1px solid var(--line);
-  border-radius:10px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;
-  color:var(--faint);font-weight:600;padding:11px 14px;
-  border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-.n{text-align:right;font-family:var(--mono);white-space:nowrap}
-.mono{font-family:var(--mono);font-size:12.5px}
-.muted{color:var(--muted);font-size:12.5px}
-.good{color:var(--good);font-weight:600}
-.poor{color:var(--high);font-weight:600} .fair{color:var(--medium);font-weight:600}
-tr.miss td{opacity:.62}
-tr.hit td:first-child{box-shadow:inset 2px 0 0 var(--good)}
-.pill{display:inline-block;font-size:11px;font-family:var(--mono);
-  padding:2px 7px;border-radius:4px;border:1px solid currentColor}
-.pill.high{color:var(--high)} .pill.medium{color:var(--medium)}
-.pill.monitor{color:var(--muted)}
-footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);
-  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;
-  gap:8px 22px;justify-content:space-between}
-footer a{color:var(--muted)}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12110d; --surface: #1b1a15; --raised: #211f19;
+    --line: #302d25; --line-soft: #26241d;
+    --ink: #efeae0; --muted: #a39b8e; --faint: #6d6659;
+    --accent: #e08063; --accent-soft: #8a5340;
+    --good: #5fab94; --fair: #d8a94f; --poor: #e08063;
+    --high: #e08063; --medium: #d8a94f; --monitor: #8c8578;
+    --ssh: #5fab94; --auth: #b188c4; --web: #d19a5e; --docker: #6fa3d4;
+    --audit: #c9a05e; --dns: #6aa8b8; --syslog: #9aa6b5; --mail: #c37f9e;
+    --suricata: #9bb869; --vpn: #7d9ec4;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12110d; --surface: #1b1a15; --raised: #211f19;
+  --line: #302d25; --line-soft: #26241d;
+  --ink: #efeae0; --muted: #a39b8e; --faint: #6d6659;
+  --accent: #e08063; --accent-soft: #8a5340;
+  --good: #5fab94; --fair: #d8a94f; --poor: #e08063;
+  --high: #e08063; --medium: #d8a94f; --monitor: #8c8578;
+  --ssh: #5fab94; --auth: #b188c4; --web: #d19a5e; --docker: #6fa3d4;
+  --audit: #c9a05e; --dns: #6aa8b8; --syslog: #9aa6b5; --mail: #c37f9e;
+  --suricata: #9bb869; --vpn: #7d9ec4;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 56px 20px 72px; }
+
+header { margin-bottom: 40px; }
+.eyebrow {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .16em;
+  color: var(--accent); font-weight: 650; margin: 0 0 14px;
+}
+h1 {
+  font-size: clamp(34px, 6vw, 56px); line-height: 1.02; margin: 0 0 16px;
+  letter-spacing: -.03em; font-weight: 680;
+}
+.lede { font-size: clamp(16px, 2vw, 19px); color: var(--ink); max-width: 62ch; margin: 0 0 12px; }
+.meta { font-size: 13px; color: var(--faint); margin: 0; }
+h2 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .13em;
+  color: var(--faint); margin: 60px 0 6px; font-weight: 650;
+}
+h3 { font-size: 15px; margin: 0 0 4px; letter-spacing: -.01em; }
+.sub { color: var(--muted); max-width: 72ch; margin: 0 0 18px; font-size: 14px; }
+code { font-family: var(--mono); font-size: .9em; }
+
+.hero { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-bottom: 20px; }
+.hero-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; padding: 20px 20px 14px; box-shadow: var(--shadow);
+}
+.hero-card > header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; gap: 10px; }
+.pill {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em;
+  padding: 3px 9px; border-radius: 999px; font-weight: 650; white-space: nowrap;
+}
+.pill.held { color: var(--good); background: color-mix(in srgb, var(--good) 13%, transparent); }
+.pill.tuned { color: var(--muted); background: var(--line-soft); }
+.dials { display: flex; gap: 6px; justify-content: space-around; }
+.hero-foot { font-size: 12.5px; color: var(--faint); margin: 10px 0 0; text-align: center; font-family: var(--mono); }
+
+.dial { margin: 0; text-align: center; flex: 1; min-width: 0; }
+.dial svg { width: 100%; max-width: 132px; height: auto; display: block; margin: 0 auto; }
+.dial-track { stroke: var(--line); }
+.dial-fill { stroke: var(--accent); transition: stroke-dasharray .4s ease; }
+.dial-fill.good { stroke: var(--good); } .dial-fill.fair { stroke: var(--fair); } .dial-fill.poor { stroke: var(--poor); }
+.dial-value { font: 650 25px/1 var(--mono); fill: var(--ink); }
+.dial-value.good { fill: var(--good); } .dial-value.fair { fill: var(--fair); } .dial-value.poor { fill: var(--poor); }
+.dial figcaption { font-size: 11.5px; color: var(--muted); margin-top: -8px; }
+.dial figcaption span { display: block; color: var(--faint); font-size: 10.5px; font-family: var(--mono); }
+
+.callout {
+  background: var(--raised); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0;
+  padding: 16px 20px; margin: 0; color: var(--muted); font-size: 14px; max-width: 86ch;
+}
+.callout b { color: var(--ink); }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); min-width: 0;
+}
+.card .sub { font-size: 13px; margin-bottom: 14px; }
+
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 14px; }
+.tile {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px 16px 14px; box-shadow: var(--shadow);
+}
+.tile b { display: block; font: 650 27px/1.1 var(--mono); letter-spacing: -.02em; }
+.tile span { display: block; font-size: 12px; color: var(--muted); margin-top: 5px; }
+.tile em { display: block; font-size: 11px; color: var(--faint); font-style: normal; margin-top: 2px; }
+.tile.high b { color: var(--high); } .tile.medium b { color: var(--medium); }
+
+.strip { display: flex; height: 30px; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 8px; }
+.strip-part {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  font-size: 11px; color: #fff; white-space: nowrap; overflow: hidden; min-width: 0;
+}
+.strip-part b { font-family: var(--mono); }
+.strip-part.high { background: var(--high); } .strip-part.medium { background: var(--medium); } .strip-part.monitor { background: var(--monitor); }
+
+.bars { display: flex; flex-direction: column; gap: 7px; }
+.bar-row { display: grid; grid-template-columns: minmax(96px, 27%) 1fr auto; gap: 11px; align-items: center; }
+.bar-label { font-size: 12.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); }
+.bar-track { height: 9px; background: var(--line-soft); border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 999px; }
+.bar-value { font: 600 12.5px var(--mono); text-align: right; white-space: nowrap; }
+.bar-note { display: block; font-size: 10.5px; color: var(--faint); font-weight: 400; }
+
+.funnel { display: flex; flex-direction: column; gap: 8px; }
+.funnel-stage { display: grid; grid-template-columns: 68px 1fr auto; gap: 11px; align-items: center; }
+.funnel-name { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.funnel-track { height: 15px; background: var(--line-soft); border-radius: 5px; overflow: hidden; }
+.funnel-fill { display: block; height: 100%; border-radius: 5px; }
+.funnel-value { font: 600 12.5px var(--mono); text-align: right; }
+.funnel-legend { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+.funnel-legend b { font-family: var(--mono); color: var(--ink); }
+.funnel-legend em { color: var(--faint); font-style: normal; }
+
+.table-wrap { overflow-x: auto; margin: 0 -4px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+thead th {
+  text-align: left; font-weight: 650; font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--faint); padding: 7px 8px;
+  border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+tbody td { padding: 7px 8px; border-bottom: 1px solid var(--line-soft); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--raised); }
+.n { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.good { color: var(--good); font-weight: 650; }
+.fair { color: var(--fair); font-weight: 650; }
+.poor { color: var(--poor); font-weight: 650; }
+
+footer {
+  margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--faint);
+}
+footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+footer a:hover { color: var(--accent); }
+.toggle {
+  font: inherit; font-size: 12px; color: var(--muted); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer;
+}
+.toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 560px) {
+  .wrap { padding: 36px 16px 56px; }
+  .bar-row { grid-template-columns: minmax(80px, 36%) 1fr auto; }
+  .funnel-stage { grid-template-columns: 56px 1fr auto; }
+}
 </style></head><body><div class="wrap">
 
   <header>
-    <h1>Log Parser</h1>
-    <p class="sub">Detection engine for a Linux homelab &mdash; five log sources
-    normalised into one event stream that eleven detectors read. Pure standard
-    library, no dependencies.</p>
-    <p class="stamp">generated 2026-11-26 11:28</p>
+    <p class="eyebrow">Linux homelab &middot; detection engine</p>
+    <h1>Log&nbsp;Parser</h1>
+    <p class="lede">10 log sources normalised into one event
+    stream that 14 detectors read &mdash; then scored against public
+    labelled attack corpora rather than against its own fixtures.</p>
+    <p class="meta">Pure Python standard library &middot; no dependencies, no
+    framework, no database &middot; generated 2026-12-11 17:18</p>
   </header>
+<section class="hero">
 
+    <article class="hero-card">
+      <header>
+        <h3>ait</h3>
+        <span class="pill tuned">developed against</span>
+      </header>
+      <div class="dials">
+        
+<figure class="dial">
+  <svg viewBox="0 0 132 132" role="img" aria-label="alert precision 1.000">
+    <circle class="dial-track" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none"
+            stroke-dasharray="280.39 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <circle class="dial-fill good" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none" stroke-linecap="round"
+            stroke-dasharray="280.39 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <text class="dial-value good" x="66.0" y="64.0"
+          text-anchor="middle" dominant-baseline="middle">1.000</text>
+  </svg>
+  <figcaption>alert precision<span>110 of 110 alerts</span></figcaption>
+</figure>
+        
+<figure class="dial">
+  <svg viewBox="0 0 132 132" role="img" aria-label="step recall 0.678">
+    <circle class="dial-track" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none"
+            stroke-dasharray="280.39 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <circle class="dial-fill fair" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none" stroke-linecap="round"
+            stroke-dasharray="190.10 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <text class="dial-value fair" x="66.0" y="64.0"
+          text-anchor="middle" dominant-baseline="middle">0.678</text>
+  </svg>
+  <figcaption>step recall<span>40 of 59 steps</span></figcaption>
+</figure>
+      </div>
+      <p class="hero-foot">643,442 events &middot;
+      109,022 labelled lines</p>
+    </article>
+
+    <article class="hero-card">
+      <header>
+        <h3>ait2</h3>
+        <span class="pill held">held back</span>
+      </header>
+      <div class="dials">
+        
+<figure class="dial">
+  <svg viewBox="0 0 132 132" role="img" aria-label="alert precision 1.000">
+    <circle class="dial-track" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none"
+            stroke-dasharray="280.39 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <circle class="dial-fill good" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none" stroke-linecap="round"
+            stroke-dasharray="280.39 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <text class="dial-value good" x="66.0" y="64.0"
+          text-anchor="middle" dominant-baseline="middle">1.000</text>
+  </svg>
+  <figcaption>alert precision<span>12 of 12 alerts</span></figcaption>
+</figure>
+        
+<figure class="dial">
+  <svg viewBox="0 0 132 132" role="img" aria-label="step recall 0.810">
+    <circle class="dial-track" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none"
+            stroke-dasharray="280.39 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <circle class="dial-fill good" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none" stroke-linecap="round"
+            stroke-dasharray="227.11 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <text class="dial-value good" x="66.0" y="64.0"
+          text-anchor="middle" dominant-baseline="middle">0.810</text>
+  </svg>
+  <figcaption>step recall<span>17 of 21 steps</span></figcaption>
+</figure>
+      </div>
+      <p class="hero-foot">657,435 events &middot;
+      1,369,978 labelled lines</p>
+    </article>
+
+    <article class="hero-card">
+      <header>
+        <h3>webx</h3>
+        <span class="pill held">held back</span>
+      </header>
+      <div class="dials">
+        
+<figure class="dial">
+  <svg viewBox="0 0 132 132" role="img" aria-label="alert precision 0.800">
+    <circle class="dial-track" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none"
+            stroke-dasharray="280.39 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <circle class="dial-fill good" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none" stroke-linecap="round"
+            stroke-dasharray="224.31 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <text class="dial-value good" x="66.0" y="64.0"
+          text-anchor="middle" dominant-baseline="middle">0.800</text>
+  </svg>
+  <figcaption>alert precision<span>8 of 10 alerts</span></figcaption>
+</figure>
+        
+<figure class="dial">
+  <svg viewBox="0 0 132 132" role="img" aria-label="step recall 0.900">
+    <circle class="dial-track" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none"
+            stroke-dasharray="280.39 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <circle class="dial-fill good" cx="66.0" cy="66.0" r="59.50"
+            stroke-width="11" fill="none" stroke-linecap="round"
+            stroke-dasharray="252.35 373.85"
+            transform="rotate(135 66.0 66.0)"/>
+    <text class="dial-value good" x="66.0" y="64.0"
+          text-anchor="middle" dominant-baseline="middle">0.900</text>
+  </svg>
+  <figcaption>step recall<span>9 of 10 steps</span></figcaption>
+</figure>
+      </div>
+      <p class="hero-foot">223,508 events &middot;
+      31,054 labelled lines</p>
+    </article>
+</section>
+
+  <p class="callout">Two of the three corpora were <b>never tuned against</b>.
+  An earlier version of this engine scored precision 1.000 / 0.800 / 0.500 on
+  these same three &mdash; the engine was fitted to one corpus and degraded on
+  data it had not seen. Closing that gap took the measurement that exposed it.
+  Floors are pinned in <code>check_scores.py</code>, which re-runs the harness
+  and fails if a score drops.</p>
+
+  <h2>Where recall is lost</h2>
+  <p class="sub">Recall is split by <em>where</em> it fails, because the two
+  halves have different fixes. This is the most useful thing on the page.</p>
+  <div class="grid">
+
+    <article class="card">
+      <h3>ait</h3>
+      <div class="funnel"><div class="funnel-stage"><span class="funnel-name">labelled</span><span class="funnel-track"><span class="funnel-fill" style="width:100.00%;background:var(--faint)"></span></span><span class="funnel-value">109,022</span></div><div class="funnel-stage"><span class="funnel-name">parsed</span><span class="funnel-track"><span class="funnel-fill" style="width:33.11%;background:var(--accent-soft)"></span></span><span class="funnel-value">36,101</span></div><div class="funnel-stage"><span class="funnel-name">cited</span><span class="funnel-track"><span class="funnel-fill" style="width:6.11%;background:var(--accent)"></span></span><span class="funnel-value">6,658</span></div><div class="funnel-legend"><span><b>33.1%</b> consumed by a parser <em>&mdash; the rest is a coverage ceiling, fix a parser</em></span><span><b>18.4%</b> of those cited by a detector <em>&mdash; the rest is a detection miss, fix a detector</em></span></div></div>
+    </article>
+
+    <article class="card">
+      <h3>ait2</h3>
+      <div class="funnel"><div class="funnel-stage"><span class="funnel-name">labelled</span><span class="funnel-track"><span class="funnel-fill" style="width:100.00%;background:var(--faint)"></span></span><span class="funnel-value">1,369,978</span></div><div class="funnel-stage"><span class="funnel-name">parsed</span><span class="funnel-track"><span class="funnel-fill" style="width:99.99%;background:var(--accent-soft)"></span></span><span class="funnel-value">1,369,788</span></div><div class="funnel-stage"><span class="funnel-name">cited</span><span class="funnel-track"><span class="funnel-fill" style="width:5.15%;background:var(--accent)"></span></span><span class="funnel-value">70,554</span></div><div class="funnel-legend"><span><b>100.0%</b> consumed by a parser <em>&mdash; the rest is a coverage ceiling, fix a parser</em></span><span><b>5.2%</b> of those cited by a detector <em>&mdash; the rest is a detection miss, fix a detector</em></span></div></div>
+    </article>
+
+    <article class="card">
+      <h3>webx</h3>
+      <div class="funnel"><div class="funnel-stage"><span class="funnel-name">labelled</span><span class="funnel-track"><span class="funnel-fill" style="width:100.00%;background:var(--faint)"></span></span><span class="funnel-value">31,054</span></div><div class="funnel-stage"><span class="funnel-name">parsed</span><span class="funnel-track"><span class="funnel-fill" style="width:99.99%;background:var(--accent-soft)"></span></span><span class="funnel-value">31,052</span></div><div class="funnel-stage"><span class="funnel-name">cited</span><span class="funnel-track"><span class="funnel-fill" style="width:1.52%;background:var(--accent)"></span></span><span class="funnel-value">471</span></div><div class="funnel-legend"><span><b>100.0%</b> consumed by a parser <em>&mdash; the rest is a coverage ceiling, fix a parser</em></span><span><b>1.5%</b> of those cited by a detector <em>&mdash; the rest is a detection miss, fix a detector</em></span></div></div>
+    </article>
+</div>
+
+  <h2>The reproducible run</h2>
+  <p class="sub">What <code>python3 main.py</code> produces from the committed
+  fixtures &mdash; the result the test suite pins, so a change that moves it
+  has to be deliberate.</p>
   <section class="tiles">
-    <div class='tile '><b>418</b><span>events parsed</span></div>
-    <div class='tile '><b>9</b><span>log sources</span></div>
-    <div class='tile '><b>82</b><span>event types</span></div>
-    <div class='tile '><b>40</b><span>alerts</span></div>
-    <div class='tile high'><b>19</b><span>high severity</span></div>
-    <div class='tile medium'><b>21</b><span>medium severity</span></div>
+    <div class="tile "><b>442</b><span>events parsed</span></div>
+    <div class="tile "><b>10</b><span>log sources</span></div>
+    <div class="tile "><b>88</b><span>event types</span></div>
+    <div class="tile "><b>41</b><span>alerts</span></div>
+    <div class="tile "><b>22</b><span>alert types</span></div>
+    <div class="tile high"><b>19</b><span>high severity</span></div>
   </section>
-<h2>Evaluated against labelled datasets</h2>
-<p class="sub">Precision is the honest headline: of the
-        alerts raised, how many were about a real labelled attack. Recall is
-        split so you can see <em>where</em> it is lost &mdash; a labelled line no
-        parser consumed is a coverage ceiling needing a parser, a line parsed
-        but never cited is a detection miss needing a detector.</p>
-<div class="table-wrap"><table><thead><tr><th>dataset</th><th class="n">events</th><th class="n">labelled lines</th><th class="n">steps</th><th class="n">step recall</th><th class="n">alerts</th><th class="n">alert precision</th></tr></thead><tbody>
-<tr><td><b>ait</b><div class='sub'>AIT Log Data Set v1.1 (Landauer et al., 2022)</div></td><td class='n'>643,442</td><td class='n'>109,022</td><td class='n'>40/59</td><td class='n'>0.678</td><td class='n'>110</td><td class='n good'>1.000</td></tr>
-<tr><td><b>ait2</b><div class='sub'>AIT Log Data Set v2.1 (Landauer et al., 2023)</div></td><td class='n'>656,946</td><td class='n'>1,369,978</td><td class='n'>12/21</td><td class='n'>0.571</td><td class='n'>7</td><td class='n good'>1.000</td></tr>
-<tr><td><b>webx</b><div class='sub'>Web Server Log Dataset, organization-x (MIT)</div></td><td class='n'>223,508</td><td class='n'>31,054</td><td class='n'>9/10</td><td class='n'>0.900</td><td class='n'>10</td><td class='n good'>0.800</td></tr>
-</tbody></table></div>
-<h2>Per detector</h2>
-<h3>ait</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>webshell_command</td><td class='n'>79</td><td class='n'>79</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>web_attack_payload</td><td class='n'>23</td><td class='n'>23</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>web_scanning</td><td class='n'>2</td><td class='n'>2</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>web_auth_bruteforce</td><td class='n'>2</td><td class='n'>2</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>web_credential_compromise</td><td class='n'>2</td><td class='n'>2</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>slow_bruteforce</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>0.995</td></tr>
-<tr><td class='mono'>alert_flood</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-</tbody></table></div>
-<h3>ait2</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>web_scanning</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>web_auth_bruteforce</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>web_credential_compromise</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>web_server_errors</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>dns_exfiltration</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>dns_subdomain_scan</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-<tr><td class='mono'>sensitive_command</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-</tbody></table></div>
-<h3>webx</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">alert precision</th><th class="n">event precision</th></tr></thead><tbody>
-<tr><td class='mono'>web_attack_payload</td><td class='n'>7</td><td class='n'>7</td><td class='n good'>1.000</td><td class='n'>0.694</td></tr>
-<tr><td class='mono'>web_scanning</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
-<tr><td class='mono'>web_credential_compromise</td><td class='n'>1</td><td class='n'>0</td><td class='n poor'>0.000</td><td class='n'>0.000</td></tr>
-<tr><td class='mono'>web_server_errors</td><td class='n'>1</td><td class='n'>1</td><td class='n good'>1.000</td><td class='n'>1.000</td></tr>
-</tbody></table></div>
-<h2>Where recall is lost</h2>
-<p class="sub">Attack steps with the most labelled lines.
-        <strong>coverage</strong> is the fraction a parser consumed;
-        <strong>recall</strong> is the fraction of those a detector then cited.
-        A coverage of 1.0 with recall 0.0 means the lines were read and nothing
-        fired &mdash; that is a detector gap, not a parser one.</p>
-<h3>ait</h3><div class="table-wrap"><table><thead><tr><th>attack step</th><th class="n">labelled</th><th class="n">parsed</th><th class="n">cited</th><th class="n">coverage</th><th class="n">recall</th></tr></thead><tbody>
-<tr class='hit'><td class='mono'>nikto</td><td class='n'>51,613</td><td class='n'>32,577</td><td class='n'>6,111</td><td class='n'>0.631</td><td class='n'>0.188</td></tr>
-<tr class='miss'><td class='mono'>webshell-ifconfig</td><td class='n'>14,403</td><td class='n'>102</td><td class='n'>0</td><td class='n'>0.007</td><td class='n'>0.000</td></tr>
-<tr class='hit'><td class='mono'>hydra</td><td class='n'>4,316</td><td class='n'>2,411</td><td class='n'>429</td><td class='n'>0.559</td><td class='n'>0.178</td></tr>
-<tr class='miss'><td class='mono'>upload</td><td class='n'>3,547</td><td class='n'>83</td><td class='n'>0</td><td class='n'>0.023</td><td class='n'>0.000</td></tr>
-<tr class='hit'><td class='mono'>mail-curl</td><td class='n'>3,536</td><td class='n'>64</td><td class='n'>10</td><td class='n'>0.018</td><td class='n'>0.156</td></tr>
-<tr class='miss'><td class='mono'>vrfy</td><td class='n'>3,187</td><td class='n'>343</td><td class='n'>0</td><td class='n'>0.108</td><td class='n'>0.000</td></tr>
-<tr class='hit'><td class='mono'>webshell-find-null</td><td class='n'>2,425</td><td class='n'>23</td><td class='n'>3</td><td class='n'>0.009</td><td class='n'>0.130</td></tr>
-<tr class='hit'><td class='mono'>webshell-ps-aux</td><td class='n'>2,323</td><td class='n'>10</td><td class='n'>2</td><td class='n'>0.004</td><td class='n'>0.200</td></tr>
-<tr class='hit'><td class='mono'>webshell-lsbrelease-a</td><td class='n'>2,094</td><td class='n'>16</td><td class='n'>6</td><td class='n'>0.008</td><td class='n'>0.375</td></tr>
-<tr class='miss'><td class='mono'>okay-upload-webshell</td><td class='n'>1,952</td><td class='n'>1</td><td class='n'>0</td><td class='n'>0.001</td><td class='n'>0.000</td></tr>
-<tr class='hit'><td class='mono'>webshell-id</td><td class='n'>1,804</td><td class='n'>37</td><td class='n'>9</td><td class='n'>0.021</td><td class='n'>0.243</td></tr>
-<tr class='hit'><td class='mono'>webshell-netstat-t</td><td class='n'>1,549</td><td class='n'>32</td><td class='n'>8</td><td class='n'>0.021</td><td class='n'>0.250</td></tr>
-<tr class='hit'><td class='mono'>webshell-wget-eximsploitsh</td><td class='n'>1,479</td><td class='n'>11</td><td class='n'>2</td><td class='n'>0.007</td><td class='n'>0.182</td></tr>
-<tr class='hit'><td class='mono'>webshell-ls-home</td><td class='n'>1,467</td><td class='n'>11</td><td class='n'>2</td><td class='n'>0.007</td><td class='n'>0.182</td></tr>
-</tbody></table></div>
-<h3>ait2</h3><div class="table-wrap"><table><thead><tr><th>attack step</th><th class="n">labelled</th><th class="n">parsed</th><th class="n">cited</th><th class="n">coverage</th><th class="n">recall</th></tr></thead><tbody>
-<tr class='hit'><td class='mono'>foothold</td><td class='n'>412,779</td><td class='n'>412,751</td><td class='n'>23,491</td><td class='n'>1.000</td><td class='n'>0.057</td></tr>
-<tr class='hit'><td class='mono'>attacker_http</td><td class='n'>412,167</td><td class='n'>412,167</td><td class='n'>23,357</td><td class='n'>1.000</td><td class='n'>0.057</td></tr>
-<tr class='hit'><td class='mono'>dirb</td><td class='n'>407,351</td><td class='n'>407,351</td><td class='n'>23,343</td><td class='n'>1.000</td><td class='n'>0.057</td></tr>
-<tr class='hit'><td class='mono'>dnsteal</td><td class='n'>44,018</td><td class='n'>44,016</td><td class='n'>49</td><td class='n'>1.000</td><td class='n'>0.001</td></tr>
-<tr class='hit'><td class='mono'>attacker</td><td class='n'>44,018</td><td class='n'>44,016</td><td class='n'>49</td><td class='n'>1.000</td><td class='n'>0.001</td></tr>
-<tr class='hit'><td class='mono'>dnsteal-received</td><td class='n'>44,016</td><td class='n'>44,016</td><td class='n'>49</td><td class='n'>1.000</td><td class='n'>0.001</td></tr>
-<tr class='hit'><td class='mono'>wpscan</td><td class='n'>4,802</td><td class='n'>4,802</td><td class='n'>14</td><td class='n'>1.000</td><td class='n'>0.003</td></tr>
-<tr class='hit'><td class='mono'>dns_scan</td><td class='n'>414</td><td class='n'>414</td><td class='n'>134</td><td class='n'>1.000</td><td class='n'>0.324</td></tr>
-<tr class='miss'><td class='mono'>service_scan</td><td class='n'>102</td><td class='n'>102</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='hit'><td class='mono'>escalate</td><td class='n'>87</td><td class='n'>25</td><td class='n'>1</td><td class='n'>0.287</td><td class='n'>0.040</td></tr>
-<tr class='miss'><td class='mono'>network_scan</td><td class='n'>62</td><td class='n'>62</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-<tr class='miss'><td class='mono'>crack_passwords</td><td class='n'>46</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
-<tr class='miss'><td class='mono'>attacker_vpn</td><td class='n'>28</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
-<tr class='miss'><td class='mono'>webshell_cmd</td><td class='n'>23</td><td class='n'>23</td><td class='n'>0</td><td class='n'>1.000</td><td class='n'>0.000</td></tr>
-</tbody></table></div>
-<h3>webx</h3><div class="table-wrap"><table><thead><tr><th>attack step</th><th class="n">labelled</th><th class="n">parsed</th><th class="n">cited</th><th class="n">coverage</th><th class="n">recall</th></tr></thead><tbody>
-<tr class='hit'><td class='mono'>rce_shell</td><td class='n'>19,799</td><td class='n'>19,799</td><td class='n'>102</td><td class='n'>1.000</td><td class='n'>0.005</td></tr>
-<tr class='hit'><td class='mono'>dir_scan</td><td class='n'>10,866</td><td class='n'>10,866</td><td class='n'>7</td><td class='n'>1.000</td><td class='n'>0.001</td></tr>
-<tr class='hit'><td class='mono'>sql_injection_attempt</td><td class='n'>167</td><td class='n'>166</td><td class='n'>149</td><td class='n'>0.994</td><td class='n'>0.898</td></tr>
-<tr class='hit'><td class='mono'>rce_read_file</td><td class='n'>135</td><td class='n'>135</td><td class='n'>130</td><td class='n'>1.000</td><td class='n'>0.963</td></tr>
-<tr class='hit'><td class='mono'>remote_code</td><td class='n'>54</td><td class='n'>54</td><td class='n'>51</td><td class='n'>1.000</td><td class='n'>0.944</td></tr>
-<tr class='hit'><td class='mono'>cross_site_scripting</td><td class='n'>16</td><td class='n'>16</td><td class='n'>16</td><td class='n'>1.000</td><td class='n'>1.000</td></tr>
-<tr class='hit'><td class='mono'>rce_java</td><td class='n'>9</td><td class='n'>9</td><td class='n'>9</td><td class='n'>1.000</td><td class='n'>1.000</td></tr>
-<tr class='hit'><td class='mono'>file_inclusion</td><td class='n'>5</td><td class='n'>5</td><td class='n'>5</td><td class='n'>1.000</td><td class='n'>1.000</td></tr>
-<tr class='hit'><td class='mono'>shell_execution</td><td class='n'>2</td><td class='n'>2</td><td class='n'>2</td><td class='n'>1.000</td><td class='n'>1.000</td></tr>
-<tr class='miss'><td class='mono'>unkown_sync</td><td class='n'>1</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0.000</td><td class='n'>—</td></tr>
-</tbody></table></div>
-<h2>Sources in the last run</h2><div class="table-wrap"><table><thead><tr><th>source</th><th class="n">events</th><th class="n">event types</th></tr></thead><tbody>
-<tr><td class='mono'>docker</td><td class='n'>84</td><td class='n'>13</td></tr>
-<tr><td class='mono'>syslog</td><td class='n'>80</td><td class='n'>15</td></tr>
-<tr><td class='mono'>ssh</td><td class='n'>64</td><td class='n'>8</td></tr>
-<tr><td class='mono'>mail</td><td class='n'>60</td><td class='n'>13</td></tr>
-<tr><td class='mono'>dns</td><td class='n'>42</td><td class='n'>7</td></tr>
-<tr><td class='mono'>auth</td><td class='n'>37</td><td class='n'>19</td></tr>
-<tr><td class='mono'>web</td><td class='n'>26</td><td class='n'>6</td></tr>
-<tr><td class='mono'>suricata</td><td class='n'>16</td><td class='n'>2</td></tr>
-<tr><td class='mono'>audit</td><td class='n'>9</td><td class='n'>2</td></tr>
-</tbody></table></div>
-<h2>Alerts</h2><div class="table-wrap"><table><thead><tr><th>severity</th><th>type</th><th>subject</th><th>recommended action</th></tr></thead><tbody>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>backdoor_account</td><td class='mono'>svc-backup</td><td class='muted'>disable the account and audit what it did before removing it</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>behavior_anomaly</td><td class='mono'>198.51.100.55</td><td class='muted'>investigate immediately</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>container_exec</td><td class='mono'>lp-web</td><td class='muted'>interactive shell in a container — confirm who ran it</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>credential_spray</td><td class='mono'>203.0.113.40</td><td class='muted'>block_ip — one source guessing many accounts is enumeration, not a user mistyping</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>root_bruteforce</td><td class='mono'>203.0.113.40</td><td class='muted'>block_ip and report</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>sensitive_command</td><td class='mono'>svc-backup</td><td class='muted'>confirm this read was authorised; treat the credentials as exposed</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>service_instability</td><td class='mono'>lp-web</td><td class='muted'>investigate service immediately</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>service_instability</td><td class='mono'>ssh</td><td class='muted'>investigate service immediately</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>slow_bruteforce</td><td class='mono'>203.0.113.40</td><td class='muted'>block_ip and report</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>unauthorized_auth_method</td><td class='mono'>192.0.2.25</td><td class='muted'>inspect authorized_keys for this user and revoke unknown keys</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>unauthorized_auth_method</td><td class='mono'>192.0.2.91</td><td class='muted'>inspect authorized_keys for this user and revoke unknown keys</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>unexpected_shadow_read</td><td class='mono'>www-data</td><td class='muted'>treat every credential in that file as exposed</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>web_attack_payload</td><td class='mono'>172.17.0.1</td><td class='muted'>block_ip and treat as compromise — the application answered one of these with 2xx</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>web_credential_compromise</td><td class='mono'>203.0.113.77</td><td class='muted'>verify this session and reset the credential</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>web_scanning</td><td class='mono'>172.17.0.1</td><td class='muted'>block_ip — nikto identified itself in the user agent</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data is a service account with no terminal, and it ran `id` — treat the service as compromised and find how the command was delivered</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data is a service account with no terminal, and it ran `whoami` — treat the service as compromised and find how the command was delivered</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data is a service account with no terminal, and it ran `netstat` — treat the service as compromised and find how the command was delivered</td></tr>
-<tr><td><span class='pill high'>high</span></td><td class='mono'>webshell_command</td><td class='mono'>www-data</td><td class='muted'>www-data is a service account with no terminal, and it ran `wget` — treat the service as compromised and find how the command was delivered</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>behavior_anomaly</td><td class='mono'>203.0.113.40</td><td class='muted'>monitor activity</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>behavior_anomaly</td><td class='mono'>192.0.2.20</td><td class='muted'>monitor activity</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>bruteforce</td><td class='mono'>198.51.100.10</td><td class='muted'>monitor</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>bruteforce</td><td class='mono'>198.51.100.11</td><td class='muted'>monitor</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>bruteforce</td><td class='mono'>203.0.113.40</td><td class='muted'>monitor</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>bruteforce</td><td class='mono'>203.0.113.90</td><td class='muted'>monitor</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>container_exec</td><td class='mono'>lp-web</td><td class='muted'>confirm this exec was expected</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>credential_compromise</td><td class='mono'>192.0.2.20</td><td class='muted'>verify login</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>dns_exfiltration</td><td class='mono'>10.35.33.111</td><td class='muted'>capture the query names and decode them before blocking (ycgjslfptkev.com)</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>privilege_recon</td><td class='mono'>intern</td><td class='muted'>confirm who was testing their privileges</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>service_failure</td><td class='mono'>lscpd.service</td><td class='muted'>service failed once — confirm it recovered</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>service_failure</td><td class='mono'>deka-agent.service</td><td class='muted'>service failed once — confirm it recovered</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>service_failure</td><td class='mono'>deka-monitoring-agent.service</td><td class='muted'>service failed once — confirm it recovered</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user01</td><td class='muted'>verify these logins were expected</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user02</td><td class='muted'>verify these logins were expected</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>user03</td><td class='muted'>verify these logins were expected</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>short_session</td><td class='mono'>engineer</td><td class='muted'>verify these logins were expected</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>slow_bruteforce</td><td class='mono'>192.0.2.20</td><td class='muted'>monitor</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>web_attack_payload</td><td class='mono'>172.17.0.1</td><td class='muted'>review the request and whether the application answered it</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>web_attack_payload</td><td class='mono'>172.17.0.1</td><td class='muted'>review the request and whether the application answered it</td></tr>
-<tr><td><span class='pill medium'>medium</span></td><td class='mono'>web_server_errors</td><td class='mono'>198.51.100.9</td><td class='muted'>repeated 5xx from one address — check whether input is breaking the app</td></tr>
-</tbody></table></div>
+  <div class="strip"><span class="strip-part high" style="width:46.34%" title="19 high"><b>19</b> high</span><span class="strip-part medium" style="width:53.66%" title="22 medium"><b>22</b> medium</span></div>
+
+  <div class="grid two">
+    <article class="card">
+      <h3>Events by source</h3>
+      <p class="sub">Each parser is one file and one concern. No detector can
+      tell which produced an event &mdash; that is what made the tenth source
+      cost a pattern table rather than a rewrite.</p>
+      <div class="bars"><div class="bar-row"><span class="bar-label" title="docker">docker</span><span class="bar-track"><span class="bar-fill" style="width:100.00%;background:var(--docker)"></span></span><span class="bar-value">84<span class="bar-note">13 types · 19.0%</span></span></div><div class="bar-row"><span class="bar-label" title="syslog">syslog</span><span class="bar-track"><span class="bar-fill" style="width:95.24%;background:var(--syslog)"></span></span><span class="bar-value">80<span class="bar-note">15 types · 18.1%</span></span></div><div class="bar-row"><span class="bar-label" title="ssh">ssh</span><span class="bar-track"><span class="bar-fill" style="width:76.19%;background:var(--ssh)"></span></span><span class="bar-value">64<span class="bar-note">8 types · 14.5%</span></span></div><div class="bar-row"><span class="bar-label" title="mail">mail</span><span class="bar-track"><span class="bar-fill" style="width:71.43%;background:var(--mail)"></span></span><span class="bar-value">60<span class="bar-note">13 types · 13.6%</span></span></div><div class="bar-row"><span class="bar-label" title="dns">dns</span><span class="bar-track"><span class="bar-fill" style="width:50.00%;background:var(--dns)"></span></span><span class="bar-value">42<span class="bar-note">7 types · 9.5%</span></span></div><div class="bar-row"><span class="bar-label" title="auth">auth</span><span class="bar-track"><span class="bar-fill" style="width:44.05%;background:var(--auth)"></span></span><span class="bar-value">37<span class="bar-note">19 types · 8.4%</span></span></div><div class="bar-row"><span class="bar-label" title="web">web</span><span class="bar-track"><span class="bar-fill" style="width:30.95%;background:var(--web)"></span></span><span class="bar-value">26<span class="bar-note">6 types · 5.9%</span></span></div><div class="bar-row"><span class="bar-label" title="vpn">vpn</span><span class="bar-track"><span class="bar-fill" style="width:28.57%;background:var(--vpn)"></span></span><span class="bar-value">24<span class="bar-note">6 types · 5.4%</span></span></div><div class="bar-row"><span class="bar-label" title="suricata">suricata</span><span class="bar-track"><span class="bar-fill" style="width:19.05%;background:var(--suricata)"></span></span><span class="bar-value">16<span class="bar-note">2 types · 3.6%</span></span></div><div class="bar-row"><span class="bar-label" title="audit">audit</span><span class="bar-track"><span class="bar-fill" style="width:10.71%;background:var(--audit)"></span></span><span class="bar-value">9<span class="bar-note">2 types · 2.0%</span></span></div></div>
+    </article>
+    <article class="card">
+      <h3>Alerts raised</h3>
+      <p class="sub">Severity bands are ordered highest-first and mutually
+      exclusive, so exactly one fires per finding.</p>
+      <div class="bars"><div class="bar-row"><span class="bar-label" title="bruteforce">bruteforce</span><span class="bar-track"><span class="bar-fill" style="width:100.00%;background:var(--accent)"></span></span><span class="bar-value">4<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="short_session">short_session</span><span class="bar-track"><span class="bar-fill" style="width:100.00%;background:var(--accent)"></span></span><span class="bar-value">4<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="webshell_command">webshell_command</span><span class="bar-track"><span class="bar-fill" style="width:100.00%;background:var(--accent)"></span></span><span class="bar-value">4<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="service_failure">service_failure</span><span class="bar-track"><span class="bar-fill" style="width:75.00%;background:var(--accent)"></span></span><span class="bar-value">3<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="behavior_anomaly">behavior_anomaly</span><span class="bar-track"><span class="bar-fill" style="width:75.00%;background:var(--accent)"></span></span><span class="bar-value">3<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="web_attack_payload">web_attack_payload</span><span class="bar-track"><span class="bar-fill" style="width:75.00%;background:var(--accent)"></span></span><span class="bar-value">3<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="slow_bruteforce">slow_bruteforce</span><span class="bar-track"><span class="bar-fill" style="width:50.00%;background:var(--accent)"></span></span><span class="bar-value">2<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="service_instability">service_instability</span><span class="bar-track"><span class="bar-fill" style="width:50.00%;background:var(--accent)"></span></span><span class="bar-value">2<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="unauthorized_auth_method">unauthorized_auth_method</span><span class="bar-track"><span class="bar-fill" style="width:50.00%;background:var(--accent)"></span></span><span class="bar-value">2<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="container_exec">container_exec</span><span class="bar-track"><span class="bar-fill" style="width:50.00%;background:var(--accent)"></span></span><span class="bar-value">2<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="root_bruteforce">root_bruteforce</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="credential_compromise">credential_compromise</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="web_scanning">web_scanning</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="web_credential_compromise">web_credential_compromise</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="web_server_errors">web_server_errors</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="dns_exfiltration">dns_exfiltration</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="vpn_new_location">vpn_new_location</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="sensitive_command">sensitive_command</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="credential_spray">credential_spray</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="backdoor_account">backdoor_account</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="privilege_recon">privilege_recon</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div><div class="bar-row"><span class="bar-label" title="unexpected_shadow_read">unexpected_shadow_read</span><span class="bar-track"><span class="bar-fill" style="width:25.00%;background:var(--accent)"></span></span><span class="bar-value">1<span class="bar-note"></span></span></div></div>
+    </article>
+  </div>
+<h2>Per detector, per corpus</h2><p class="sub">Alert precision per detector. A detector that fires once and is right scores the same as one that fires a thousand times and is right &mdash; which is the point, because an analyst reads rows, not lines.</p><div class="grid">
+<article class="card"><h3>ait</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">precision</th></tr></thead><tbody>
+<tr><td><code>webshell_command</code></td><td class="n">79</td><td class="n">79</td><td class="n good">1.000</td></tr>
+<tr><td><code>web_attack_payload</code></td><td class="n">23</td><td class="n">23</td><td class="n good">1.000</td></tr>
+<tr><td><code>web_auth_bruteforce</code></td><td class="n">2</td><td class="n">2</td><td class="n good">1.000</td></tr>
+<tr><td><code>web_credential_compromise</code></td><td class="n">2</td><td class="n">2</td><td class="n good">1.000</td></tr>
+<tr><td><code>web_scanning</code></td><td class="n">2</td><td class="n">2</td><td class="n good">1.000</td></tr>
+<tr><td><code>alert_flood</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+<tr><td><code>slow_bruteforce</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+</tbody></table></div></article>
+<article class="card"><h3>ait2</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">precision</th></tr></thead><tbody>
+<tr><td><code>service_account_auth</code></td><td class="n">3</td><td class="n">3</td><td class="n good">1.000</td></tr>
+<tr><td><code>dns_exfiltration</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+<tr><td><code>dns_reverse_sweep</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+<tr><td><code>dns_subdomain_scan</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+<tr><td><code>sensitive_command</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+<tr><td><code>vpn_new_location</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+<tr><td><code>web_auth_bruteforce</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+<tr><td><code>web_credential_compromise</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+<tr><td><code>web_scanning</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+<tr><td><code>web_server_errors</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+</tbody></table></div></article>
+<article class="card"><h3>webx</h3><div class="table-wrap"><table><thead><tr><th>detector</th><th class="n">alerts</th><th class="n">on attack</th><th class="n">precision</th></tr></thead><tbody>
+<tr><td><code>web_attack_payload</code></td><td class="n">7</td><td class="n">7</td><td class="n good">1.000</td></tr>
+<tr><td><code>web_credential_compromise</code></td><td class="n">1</td><td class="n">0</td><td class="n poor">0.000</td></tr>
+<tr><td><code>web_scanning</code></td><td class="n">1</td><td class="n">0</td><td class="n poor">0.000</td></tr>
+<tr><td><code>web_server_errors</code></td><td class="n">1</td><td class="n">1</td><td class="n good">1.000</td></tr>
+</tbody></table></div></article>
+</div>
 
   <footer>
     <span>Ankit Bembalgi &middot;
-      <a href="https://github.com/AnkitB1405/Linux-Log-Parser">github.com/AnkitB1405/Linux-Log-Parser</a>
-    </span>
-    <span>21 alert types &middot; 3 evaluation
-      runs</span>
+    <a href="https://github.com/AnkitB1405/Linux-Log-Parser">github.com/AnkitB1405/Linux-Log-Parser</a></span>
+    <button class="toggle" id="theme" type="button">theme</button>
   </footer>
-</div></body></html>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem("lp-theme");
+    if (saved) { root.setAttribute("data-theme", saved); }
+  } catch (e) {}
+  var button = document.getElementById("theme");
+  if (!button) { return; }
+  button.addEventListener("click", function () {
+    var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    var now = root.getAttribute("data-theme") || (dark ? "dark" : "light");
+    var next = now === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("lp-theme", next); } catch (e) {}
+  });
+})();
+</script>
+</body></html>
