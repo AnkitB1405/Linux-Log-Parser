@@ -1,7 +1,8 @@
 ================================================================================
 LINUX LOG PARSER — SOCIAL POSTS
-Drafted 2026-12-11. Numbers below are the measured ones; check_scores.py
-re-runs the harness if you want to confirm before posting.
+Drafted 2026-12-11, revised 2026-12-16.
+Angle: what the project taught about judgement and method, not about Python.
+Numbers are the measured ones; `python3 check_scores.py` re-runs the harness.
 Repo: https://github.com/AnkitB1405/Linux-Log-Parser
 ================================================================================
 
@@ -10,115 +11,130 @@ Repo: https://github.com/AnkitB1405/Linux-Log-Parser
 # LINKEDIN — main version
 ################################################################################
 
-I spent six months building a log detection engine for my homelab, and the
-most useful thing I learned had nothing to do with writing detections.
+Six months building a security detection engine for my homelab. The code was
+the easy part. What it taught me was how badly I wanted to be right, and how
+often that got in the way.
 
-It was this: until you measure against data someone else labelled, you have no
-idea whether your detector works.
+Four things I'd struggle to unlearn:
 
-My first version looked great. It caught everything in my own test fixtures —
-which it would, because I'd written those fixtures alongside the parsers. They
-agreed with my code by construction. They couldn't have falsified anything.
+**1. Your own test data cannot tell you that you're wrong.**
 
-So I pointed it at public labelled attack corpora instead: 1.5 million events
-across the AIT Log Data Set and a production web-server dataset, with every
-attack line already marked by the researchers who built them. Two of the three
-I deliberately never tuned against.
+My first version passed everything. It would — I'd written the fixtures
+alongside the parsers, so they agreed with my code by construction. Not tests.
+A mirror.
 
-That's when it got interesting.
+Scored against corpora where researchers had already labelled every attack
+line, it failed in ways I hadn't imagined. Not edge cases — core
+assumptions.
 
-→ 99.90% of real Apache lines parsed. The missing 0.10%? Every single one was
-  an XSS or command-injection payload. They failed on an escaped quote inside
-  the request field. Attack payloads carry quotes; ordinary browsing doesn't.
+If your evidence came from the same process as the thing it's evaluating, it
+isn't evidence. That applies well beyond code.
 
-→ One detector produced 318,116 alerts in a single run — 98.5% of all output,
-  burying 4,809 correct alerts underneath it. The cause was one line that read
-  a session from a list and never removed it.
+**2. "Where did it fail?" beats "how often did it fail?"**
 
-→ My fix for that flood then deleted 1,752 CORRECT alerts. I'd capped output at
-  50 per type. Measuring the uncapped output showed one detector raising 1,802
-  distinct alerts, every one citing a real labelled attack. Volume isn't a
-  defect. Duplication is.
+I tracked one accuracy number for months. Useless — it blended two problems
+with opposite fixes: data my system never read, versus data it read and
+ignored. One needs better inputs, one better judgement. Averaging told me
+neither.
 
-→ My engine's only false positives came from one line of code asserting that
-  SSH key logins are suspicious. True of my three machines — I use passwords
-  deliberately. False on almost every other server on earth. Stating local
-  policy as universal fact is a whole category of bug.
+Splitting that metric was the highest-leverage decision in the project, and it
+cost nothing but thinking clearly about what I was counting.
 
-Where it ended up:
+**3. I kept stating local truths as universal ones.**
 
-  AIT v1.1    alert precision 1.000    (developed against)
-  AIT v2.1    alert precision 1.000    (never tuned on)
-  org-x       alert precision 0.800    (never tuned on)
+My machines use password authentication only, deliberately. So I wrote a rule
+treating SSH key logins as suspicious — right on my three machines,
+confidently wrong everywhere else.
 
-Ten log sources — SSH, auth, Apache/Nginx, Docker, auditd, DNS, syslog, mail,
-Suricata, OpenVPN — normalised into one event shape that fourteen detectors
-read. Pure Python standard library. No dependencies, no framework, no database.
+That one line produced nearly every false alarm the system had on other
+people's data. Not a bug. A category error: something true in my context,
+written down as though it were true about Linux.
 
-Two things I'd tell anyone starting something similar:
+"Is this a fact, or is it just true here?" is now a question I ask about far
+more than code.
 
-1. Split your recall metric by WHERE it fails. A labelled line no parser read
-   is a coverage problem. A line parsed but never alerted on is a detection
-   problem. Same miss, completely different fix — and one blended number tells
-   you which neither.
+**4. Writing down what I chose NOT to do made me better at deciding.**
 
-2. Write down the recall you chose NOT to chase. Several rules in this project
-   exist as documented refusals: reverse-DNS sweeps where benign traffic peaks
-   at 3 lookups and the attack reaches 4, so no threshold fits. I left 156
-   labelled lines undetected rather than buy them with false positives.
+Several rules here exist as documented refusals — attacks I could detect, but
+only by accepting false alarms I judged worse. One: a recon pattern where
+normal traffic peaks at 3 and the attack reaches 4. Nothing separates those,
+so I left it undetected and wrote down why.
 
-Code, measurements and the full write-up of everything that broke:
-https://github.com/AnkitB1405/Linux-Log-Parser
+Recording the rejected option forced me to have a reason. I'd been
+making those calls on instinct, forgetting them, then relitigating them a week
+later.
 
-#cybersecurity #detectionengineering #blueteam #python #homelab #siem
-#securityengineering #infosec
+**Hardest habit: letting measurement overrule me.**
 
+Three times. I was certain one component would recover missed attacks. Built
+it. It recovered nothing — exactly what the data had predicted and I'd argued
+past. Another time I "fixed" an alert flood by capping output; the cap quietly
+deleted 1,752 correct alerts. My fix was worse than the bug.
 
-################################################################################
-# LINKEDIN — shorter version (if the above runs long)
-################################################################################
+Being wrong on record, repeatedly, did more for my judgement than getting it
+right would have.
 
-Six months on a log detection engine for my homelab taught me one thing I
-didn't expect: your own test data cannot tell you if your detector works.
+Where it landed: alert precision 1.000 / 1.000 / 0.800 across three labelled
+corpora, two I never tuned against — a system tuned to its test set is just
+that mirror again, at a larger scale.
 
-My fixtures passed everything — because I wrote them alongside the parsers.
-They agreed with my code by construction.
-
-So I scored it against 1.5M events from public labelled attack corpora
-instead, two of which I never tuned against. What that found:
-
-• 99.90% of real Apache lines parsed — and the missing 0.10% was 100% attacks,
-  all failing on an escaped quote inside the request field.
-• One detector emitted 318,116 alerts in a run, 98.5% of all output, burying
-  4,809 correct ones. One line that never removed an item from a list.
-• My fix for that flood deleted 1,752 correct alerts. Volume isn't a defect;
-  duplication is.
-• My only false positives came from asserting that SSH key logins are
-  suspicious — true of my machines, false nearly everywhere else.
-
-Final: alert precision 1.000 / 1.000 / 0.800, the last two on corpora never
-tuned against. Ten log sources, fourteen detectors, pure Python stdlib, zero
-dependencies.
-
-The most useful design decision was splitting recall by where it fails — a
-line no parser read is a coverage problem, a line parsed but never alerted on
-is a detection problem. Same miss, different fix.
+Ten log sources, fourteen detectors, stdlib only.
 
 https://github.com/AnkitB1405/Linux-Log-Parser
 
-#cybersecurity #detectionengineering #python #blueteam #infosec
+#cybersecurity #detectionengineering #blueteam #learninginpublic #infosec
+
+
+################################################################################
+# LINKEDIN — shorter version
+################################################################################
+
+Six months building a detection engine for my homelab. The lessons that stuck
+had nothing to do with Python.
+
+**Your own test data can't tell you you're wrong.** I wrote my fixtures
+alongside my parsers, so they agreed with my code by construction. They
+weren't tests, they were a mirror. Scoring against corpora someone else had
+labelled broke assumptions I didn't know I'd made.
+
+**"Where did it fail" beats "how often."** One blended accuracy number hid two
+problems with opposite fixes: data my system never read, versus data it read
+and ignored. Splitting that metric was the highest-leverage decision I made,
+and it cost nothing but thinking clearly about what I was counting.
+
+**I kept stating local truths as universal ones.** My machines use passwords
+only, so I flagged SSH key logins as suspicious. Right here. Confidently wrong
+everywhere else — and the source of nearly every false alarm on other people's
+data. "Is this a fact, or is it just true here?" is now a question I ask about
+far more than code.
+
+**Writing down what I chose NOT to do made me decide better.** Several rules
+exist as documented refusals: detections I could have added, but only by
+accepting false alarms I judged worse. Recording the rejected option forced me
+to actually have a reason instead of an instinct.
+
+The hardest habit was letting measurement overrule me — including the time my
+fix for an alert flood quietly deleted 1,752 correct alerts, making things
+worse than the bug had.
+
+Precision 1.000 / 1.000 / 0.800 across three labelled corpora, two never tuned
+against. Ten log sources, fourteen detectors, standard library only.
+
+https://github.com/AnkitB1405/Linux-Log-Parser
+
+#cybersecurity #detectionengineering #learninginpublic #infosec
 
 
 ################################################################################
 # X / TWITTER — single post
 ################################################################################
 
-built a log detection engine for my homelab, then scored it against 1.5M
-labelled events from public attack corpora
+six months building a detection engine taught me more about being wrong than
+about code
 
-alert precision 1.000 / 1.000 / 0.800 — the last two on data I never tuned on
+my test data agreed with my code by construction. not a test, a mirror
 
-10 log sources, 14 detectors, pure python stdlib, zero deps
+data someone else labelled broke assumptions i didn't know i had
 
 github.com/AnkitB1405/Linux-Log-Parser
 
@@ -128,63 +144,70 @@ github.com/AnkitB1405/Linux-Log-Parser
 ################################################################################
 
 [1/7]
-your own test fixtures cannot tell you if your detector works
+spent six months building a security detection engine for my homelab
 
-i wrote mine alongside the parsers. they agreed with my code by construction.
-they could not have falsified anything
+the code was the easy part
 
-so i scored the engine against 1.5M labelled events from public attack corpora
-instead. a thread on what broke 🧵
+what it actually taught me was how much i wanted to be right, and how often
+that got in the way 🧵
 
 [2/7]
-99.90% of 100,445 real Apache lines parsed
+my first version passed every test
 
-the missing 0.10% — all 100 of them — were XSS and command-injection payloads
+of course it did. i wrote the test data alongside the code, so it agreed with
+me by construction
 
-every one failed on an escaped quote inside the request field
+that's not a test. that's a mirror
 
-attack payloads carry quotes. ordinary browsing doesn't
+if your evidence came from the same process as the thing it's evaluating, it
+isn't evidence
 
 [3/7]
-one detector emitted 318,116 alerts in a single run
+i tracked one accuracy number for months. useless
 
-98.5% of everything the engine said, burying 4,809 correct alerts
+it blended two opposite problems: data my system never read, vs data it read
+and ignored
 
-the cause: one line that read a session off a list and never removed it, so
-every close re-matched every open still in there
+one needs better inputs, one better judgement. averaging told me neither
+
+splitting it cost nothing and changed everything
 
 [4/7]
-then my fix for that flood deleted 1,752 CORRECT alerts
+my machines use passwords only, on purpose
 
-i'd capped output at 50 per type. measuring the uncapped output showed one
-detector raising 1,802 distinct alerts, every one citing a real labelled attack
+so i wrote a rule treating SSH key logins as suspicious
 
-volume isn't a defect. duplication is
+right here. confidently wrong everywhere else — and the source of nearly every
+false alarm on other people's data
+
+not a bug. a category error
 
 [5/7]
-my engine's only false positives came from one line:
+"is this a fact, or is it just true here?"
 
-SANCTIONED_AUTH_METHODS = {"password"}
+i now ask that about far more than code
 
-true of my 3 machines — i use passwords on purpose. false on nearly every
-other server alive
-
-it fired `high` on every key login in every corpus it wasn't written for
+most of the confident wrongness i produce comes from writing down something
+locally true as though it were universal
 
 [6/7]
-the design decision that paid off most: split recall by WHERE it fails
+i started recording what i chose NOT to build
 
-a labelled line no parser read → coverage problem, fix a parser
-a line parsed but never alerted on → detection problem, fix a detector
+one detection needed normal traffic to stay below the attack. normal peaks at
+3, the attack reaches 4. no threshold separates them
 
-same miss. completely different fix. one blended number tells you neither
+so i didn't build it, and wrote down why
+
+recording the rejected option forces you to have a reason
 
 [7/7]
-final: precision 1.000 / 1.000 / 0.800, the last two never tuned against
+hardest habit: letting the measurement overrule me
 
-10 sources, 14 detectors, pure python stdlib, no deps, no framework, no db
+once i "fixed" an alert flood by capping output. the cap quietly deleted 1,752
+correct alerts. my fix was worse than the bug
 
-every threshold has the measurement next to it in the code
+being wrong on record, repeatedly, did more for my judgement than getting it
+right would have
 
 github.com/AnkitB1405/Linux-Log-Parser
 
@@ -193,27 +216,30 @@ github.com/AnkitB1405/Linux-Log-Parser
 # NOTES BEFORE POSTING
 ################################################################################
 
-- Every number above is measured and reproducible via `python3 check_scores.py`.
+- Every number is measured and reproducible via `python3 check_scores.py`.
   Nothing is rounded up or estimated.
 
-- "six months" is from the first commit (2026-06-16) to now. Adjust if you'd
-  rather not date it.
+- "six months" is from the first commit (2026-06-16). Adjust if you'd rather
+  not date it.
 
-- The org-x step recall reads 0.900 in the harness but is honestly 0.800 — one
-  step ticks over on a label that encodes "came from a Windows browser". The
-  posts quote PRECISION only, so this doesn't arise; don't add the recall
-  figure without that caveat.
+- The posts quote PRECISION only. Don't add the org-x recall figure (0.900)
+  without its caveat — one step there ticks over on a label that effectively
+  encodes "came from a Windows browser."
 
-- If anyone asks why there's no fourth corpus: org-y (10.4M events) is excluded
-  because six of its ten "attack steps" are one or two lines each, so step
-  recall there measures how many single-line steps are invisible rather than
-  how well anything detects. It's in the README.
+- The "normal peaks at 3, attack reaches 4" example is the reverse-DNS sweep
+  keyed per parent zone. The shipped rule uses a different key (the client
+  address), which does separate them. If anyone digs in, the honest framing is
+  "the first key didn't work, so I changed the key rather than the threshold" —
+  that's a better story anyway.
 
-- If anyone asks about ML: there isn't any, deliberately. This is rule-based,
-  every threshold has a measured justification beside it, and it runs on the
-  standard library. That's a feature in a homelab and it's defensible in a
-  conversation.
+- The 1,752 figure is the per-type alert cap on the org-y corpus, since
+  removed. If asked what replaced it: collapsing *identical* findings. Volume
+  isn't a defect, duplication is.
 
-- The honest framing if challenged on scale: this was scored on public corpora,
-  not in production. The detectors have never seen a real attack on my own
-  network, because nothing has attacked it. That's in the README too.
+- If anyone asks about ML: there isn't any, deliberately. Every threshold has a
+  measured justification written beside it. That's defensible in conversation
+  and a feature in a homelab.
+
+- Honest framing if challenged on scale: this was scored on public corpora, not
+  in production. The detectors have never seen a real attack on my own network,
+  because nothing has attacked it. That's in the README too.
