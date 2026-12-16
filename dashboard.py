@@ -18,8 +18,11 @@ import collections
 import glob
 import html
 import json
+import math
 import os
 from datetime import datetime
+
+from detectors.registry import DETECTORS
 
 OUT = "outputs/dashboard.html"
 
@@ -76,7 +79,7 @@ def dial(value, label, sub=""):
     centre = size / 2
     # 270 degrees, starting bottom-left, so the gap sits under the number.
     sweep = 0.75
-    circumference = 2 * 3.14159265 * radius
+    circumference = math.tau * radius
     track = circumference * sweep
     filled = track * (value or 0)
     tone = grade(value)
@@ -137,7 +140,6 @@ def funnel(labelled, parsed, cited):
     if not labelled:
         return ""
 
-    width = 100.0
     stages = [("labelled", labelled, "var(--faint)"),
               ("parsed", parsed, "var(--accent-soft)"),
               ("cited", cited, "var(--accent)")]
@@ -150,7 +152,7 @@ def funnel(labelled, parsed, cited):
             f'<div class="funnel-stage">'
             f'<span class="funnel-name">{name}</span>'
             f'<span class="funnel-track"><span class="funnel-fill" '
-            f'style="width:{min(share, width):.2f}%;background:{fill}"></span></span>'
+            f'style="width:{min(share, 100):.2f}%;background:{fill}"></span></span>'
             f'<span class="funnel-value">{num(value)}</span></div>')
 
     coverage = parsed / labelled if labelled else 0
@@ -185,10 +187,9 @@ def severity_strip(counts):
     return "".join(out)
 
 
-def tile(value, label, flavour="", note=""):
+def tile(value, label, flavour=""):
     return (f'<div class="tile {flavour}"><b>{value}</b>'
-            f'<span>{esc(label)}</span>'
-            f'{f"<em>{esc(note)}</em>" if note else ""}</div>')
+            f'<span>{esc(label)}</span></div>')
 
 
 # ---------------------------------------------------------------------------
@@ -230,28 +231,21 @@ def build():
     for event in events:
         types_per_source[event["log_source"]].add(event["event_type"])
 
-    detectors = len({a["alert_type"] for a in alerts})
-
     # From the registry, not from how many happened to fire: a detector that
-    # stayed silent on the fixture is still part of the engine.
-    try:
-        from detectors.registry import DETECTORS
-        registered = len(DETECTORS)
-    except Exception:
-        registered = detectors
+    # stayed silent on the fixture is still part of the engine. The earlier
+    # version wrapped this in try/except and fell back to the alert-type count,
+    # which silently rendered 22 when the import failed.
+    alert_types = len({a["alert_type"] for a in alerts})
 
     doc = [HEAD]
 
     # ---- hero -----------------------------------------------------------
-    held_back = [e for e in evaluations if e["_name"] != "ait"]
-    best = max((scored(e)[2] or 0 for e in evaluations), default=0)
-
     doc.append(f"""
   <header>
     <p class="eyebrow">Linux homelab &middot; detection engine</p>
     <h1>Log&nbsp;Parser</h1>
     <p class="lede">{len(sources)} log sources normalised into one event
-    stream that {registered} detectors read &mdash; then scored against public
+    stream that {len(DETECTORS)} detectors read &mdash; then scored against public
     labelled attack corpora rather than against its own fixtures.</p>
     <p class="meta">Pure Python standard library &middot; no dependencies, no
     framework, no database &middot; generated {datetime.now():%Y-%m-%d %H:%M}</p>
@@ -318,7 +312,7 @@ def build():
     {tile(len(sources), "log sources")}
     {tile(len({e["event_type"] for e in events}), "event types")}
     {tile(num(len(alerts)), "alerts")}
-    {tile(detectors, "alert types")}
+    {tile(alert_types, "alert types")}
     {tile(severity.get("high", 0), "high severity", "high")}
   </section>
   {severity_strip(severity)}""")

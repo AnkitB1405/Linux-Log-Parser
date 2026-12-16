@@ -31,9 +31,6 @@ import shutil
 import subprocess
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-
 # (name the pipeline uses, candidate paths, journalctl fallback, note)
 #
 # Candidates are tried in order and the first readable one wins. The fallbacks
@@ -129,7 +126,7 @@ def survey():
         if pick:
             found.append((name, "file", pick, note))
         elif journal_available(fallback):
-            found.append((name, "journal", " ".join(fallback[:4]) + " …", note))
+            found.append((name, "journal", fallback, note))
         elif existing:
             found.append((name, "denied", existing[0], note))
         else:
@@ -164,10 +161,9 @@ def harvest(found, out):
                 continue
 
         elif kind == "journal":
-            command = next(f for n, _p, f, _x in SOURCES if n == name)
             try:
                 with open(target, "w") as handle:
-                    subprocess.run(command, stdout=handle, timeout=300,
+                    subprocess.run(where, stdout=handle, timeout=300,
                                    check=True)
             except (subprocess.SubprocessError, OSError) as problem:
                 print(f"  !! {name}: {problem}")
@@ -186,8 +182,6 @@ def main():
         description="Collect this machine's logs for the Log Parser pipeline.")
     parser.add_argument("--out", metavar="DIR",
                         help="write the collected logs here (default: survey only)")
-    parser.add_argument("--run", action="store_true",
-                        help="after collecting, score the result with evaluate.py")
     args = parser.parse_args()
 
     found = survey()
@@ -197,9 +191,10 @@ def main():
     print("  " + "-" * 72)
 
     for name, kind, where, note in found:
+        shown = " ".join(where[:4]) + " …" if kind == "journal" else where
         mark = {"file": "ok", "journal": "journal", "denied": "no perm",
                 "absent": "absent"}[kind]
-        print(f"  {name:<11}{mark:<9}{where[:42]:<44}")
+        print(f"  {name:<11}{mark:<9}{shown[:42]:<44}")
         if kind in ("denied", "absent"):
             print(f"  {'':<20}{note[:60]}")
 
@@ -235,11 +230,6 @@ def main():
           f"      # score it (needs labels to report precision)")
     print(f"    python3 main.py                  # the pinned fixture run")
     print(f"    python3 dashboard.py             # rebuild outputs/dashboard.html\n")
-
-    if args.run:
-        print("  Scoring...\n")
-        return subprocess.call([sys.executable, "evaluate.py",
-                                args.out.rstrip("/")], cwd=ROOT)
 
     return 0
 

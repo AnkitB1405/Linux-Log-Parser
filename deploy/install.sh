@@ -4,7 +4,6 @@
 #
 #   bash deploy/install.sh              # print what it WOULD do, change nothing
 #   sudo bash deploy/install.sh --apply # do it
-#   sudo bash deploy/install.sh --apply --audit-only
 #
 # Most of the ten sources need no setup — sshd, sudo, cron and the web server
 # already write logs. Three do not exist until something is configured, and
@@ -24,15 +23,11 @@
 set -euo pipefail
 
 APPLY=0
-AUDIT_ONLY=0
-DOCKER_ONLY=0
 
 for arg in "$@"; do
   case "$arg" in
-    --apply)       APPLY=1 ;;
-    --audit-only)  AUDIT_ONLY=1 ;;
-    --docker-only) DOCKER_ONLY=1 ;;
-    -h|--help)     sed -n '2,25p' "$0" | sed 's/^#//'; exit 0 ;;
+    --apply)   APPLY=1 ;;
+    -h|--help) sed -n '2,24p' "$0" | sed 's/^#//'; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -80,20 +75,19 @@ fi
 # ---------------------------------------------------------------------------
 # auditd
 # ---------------------------------------------------------------------------
-if [ "$DOCKER_ONLY" = 0 ]; then
-  head2 "auditd"
+head2 "auditd"
 
-  if ! command -v auditctl >/dev/null 2>&1; then
-    say "auditd is not installed. On Debian/Ubuntu/Mint:"
-    say "    sudo apt install auditd audispd-plugins"
-    say "Skipping the rules — install it first, then re-run."
-  else
-    say "Rules below match exactly what parser/audit_parser.py reads, so"
-    say "nothing is logged that no detector consumes. Volume is the whole"
-    say "problem with auditd: one unfiltered host produced 59.5M lines."
-    echo
+if ! command -v auditctl >/dev/null 2>&1; then
+  say "auditd is not installed. On Debian/Ubuntu/Mint:"
+  say "    sudo apt install auditd audispd-plugins"
+  say "Skipping the rules — install it first, then re-run."
+else
+  say "Rules below match exactly what parser/audit_parser.py reads, so"
+  say "nothing is logged that no detector consumes. Volume is the whole"
+  say "problem with auditd: one unfiltered host produced 59.5M lines."
+  echo
 
-    write_file "$AUDIT_RULES" <<'RULES'
+  write_file "$AUDIT_RULES" <<'RULES'
 ## Log Parser — auditd rules
 ##
 ## Deliberately narrow. These mirror parser/audit_parser.py's WATCHED_PATHS
@@ -132,26 +126,24 @@ if [ "$DOCKER_ONLY" = 0 ]; then
 -w /root/.kube/config         -p rwa -k lp_cred
 RULES
 
-    run augenrules --load
-    run systemctl restart auditd
-    say "auditd will now log execve and the watched paths to /var/log/audit/audit.log"
-  fi
+  run augenrules --load
+  run systemctl restart auditd
+  say "auditd will now log execve and the watched paths to /var/log/audit/audit.log"
 fi
 
 # ---------------------------------------------------------------------------
 # docker events
 # ---------------------------------------------------------------------------
-if [ "$AUDIT_ONLY" = 0 ]; then
-  head2 "docker event capture"
+head2 "docker event capture"
 
-  if ! command -v docker >/dev/null 2>&1; then
-    say "docker is not installed — skipping."
-  else
-    say "\`docker events\` is in-memory and lost on daemon restart, so there is"
-    say "no file to read until something writes one. This unit does that."
-    echo
+if ! command -v docker >/dev/null 2>&1; then
+  say "docker is not installed — skipping."
+else
+  say "\`docker events\` is in-memory and lost on daemon restart, so there is"
+  say "no file to read until something writes one. This unit does that."
+  echo
 
-    write_file "$DOCKER_UNIT" <<UNIT
+  write_file "$DOCKER_UNIT" <<UNIT
 [Unit]
 Description=Log Parser — capture docker events to a file
 Documentation=https://github.com/AnkitB1405/Linux-Log-Parser
@@ -172,39 +164,38 @@ StandardError=journal
 WantedBy=multi-user.target
 UNIT
 
-    if [ "$APPLY" = 1 ]; then
-      touch "$DOCKER_CAPTURE"
-      chmod 640 "$DOCKER_CAPTURE"
-    else
-      say "would create $DOCKER_CAPTURE (mode 640)"
-    fi
-
-    run systemctl daemon-reload
-    run systemctl enable --now log-parser-docker-events.service
-
-    say "Rotate it — this file only grows:"
-    say "    printf '${DOCKER_CAPTURE} {\\n  weekly\\n  rotate 4\\n  compress\\n}\\n' \\"
-    say "      | sudo tee /etc/logrotate.d/log-parser-docker-events"
+  if [ "$APPLY" = 1 ]; then
+    touch "$DOCKER_CAPTURE"
+    chmod 640 "$DOCKER_CAPTURE"
+  else
+    say "would create $DOCKER_CAPTURE (mode 640)"
   fi
 
-  # -------------------------------------------------------------------------
-  # dnsmasq
-  # -------------------------------------------------------------------------
-  head2 "dnsmasq query logging"
+  run systemctl daemon-reload
+  run systemctl enable --now log-parser-docker-events.service
 
-  if [ ! -d /etc/dnsmasq.d ]; then
-    say "dnsmasq is not installed — skipping."
-    say "Without it the DNS detectors (exfiltration, reverse sweeps) have"
-    say "nothing to read. They are among the strongest rules here."
-  else
-    write_file "$DNSMASQ_CONF" <<'DNSCONF'
+  say "Rotate it — this file only grows:"
+  say "    printf '${DOCKER_CAPTURE} {\\n  weekly\\n  rotate 4\\n  compress\\n}\\n' \\"
+  say "      | sudo tee /etc/logrotate.d/log-parser-docker-events"
+fi
+
+# -------------------------------------------------------------------------
+# dnsmasq
+# -------------------------------------------------------------------------
+head2 "dnsmasq query logging"
+
+if [ ! -d /etc/dnsmasq.d ]; then
+  say "dnsmasq is not installed — skipping."
+  say "Without it the DNS detectors (exfiltration, reverse sweeps) have"
+  say "nothing to read. They are among the strongest rules here."
+else
+  write_file "$DNSMASQ_CONF" <<'DNSCONF'
 # Log Parser — log every query, which is what the DNS detectors read.
 # Without this dnsmasq logs almost nothing and DNS exfiltration is invisible.
 log-queries
 log-facility=/var/log/dnsmasq.log
 DNSCONF
-    run systemctl restart dnsmasq
-  fi
+  run systemctl restart dnsmasq
 fi
 
 # ---------------------------------------------------------------------------
