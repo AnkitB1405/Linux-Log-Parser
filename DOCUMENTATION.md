@@ -972,7 +972,7 @@ caught up with three months of work.
   naive. What keeps the two classes from meeting is the deployment model (one
   copy per device, reading only that device's log), not luck.
 - **`short_full`'s timezone is discarded on purpose.** Its stamp reads
-  `Tue 2026-08-19 10:09:15 IST`, and `IST` is India, Israel *and* Irish
+  `Wed 2026-08-19 10:09:15 IST`, and `IST` is India, Israel *and* Irish
   Standard Time. No stdlib call resolves an abbreviation, and guessing shifts
   every timestamp by hours — silently. Dropped rather than guessed.
 - **The facility severities are enumerated, not `\w+\.\w+`.** A loose pattern

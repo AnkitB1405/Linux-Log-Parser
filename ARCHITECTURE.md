@@ -163,7 +163,7 @@ the format, and a file mixing formats parses line by line.
 | `rfc3339` | `2026-08-19T10:09:15.247212+05:30 host sshd[123]:` | Linux Mint homelab — the primary target; also journald `-o short-iso[-precise]`, whose offset has no colon |
 | `rfc5424` | `<34>1 2026-08-19T10:09:15.003Z host sshd 123 ID47 - msg` | The IETF standard — rsyslog forwarding over the network, `systemd-journal-remote` |
 | `bsd` | `Aug 19 10:09:15 host sshd-session[123]:` | Kali (journald `-o short`), Metasploitable (classic syslog), busybox/OpenWrt/Alpine, anything `<pri>`-prefixed |
-| `short_full` | `Tue 2026-08-19 10:09:15 IST host sshd[123]:` | journald `-o short-full` |
+| `short_full` | `Wed 2026-08-19 10:09:15 IST host sshd[123]:` | journald `-o short-full` |
 
 Two modifiers are optional on every row rather than rows of their own, because
 they appear across formats: a `<pri>` prefix (present on forwarded lines,

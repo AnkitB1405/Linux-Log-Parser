@@ -201,7 +201,7 @@ normal, five in ten seconds is an attack. Each window is the **densest run
 anywhere in the data**, found with two pointers. That is not a detail: the
 window used to be anchored on the file's last event, and a labelled brute
 force of **286 failures in 222 seconds went entirely undetected** because that
-file's last line was 24 hours later.
+file's last *failure* was 24 hours later.
 
 Severity bands are ordered highest-first and mutually exclusive, in a table
 per detector. Three separate bugs here were non-exclusive tiers.
