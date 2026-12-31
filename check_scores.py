@@ -13,7 +13,10 @@ noticed:
   - a per-type cap of 50 deleted 1,752 TRUE positives on org-y, took
     dir_scan's only citation with it, and dropped step recall 0.300 -> 0.200
 
-Both were found by hand, weeks later, by someone going back to look. Neither
+Both were found by hand -- not by a test -- by someone going back to look.
+The per-type cap lasted four days (added 2026-10-31, removed 2026-11-04), so
+"weeks later" overstated it; the point was never how long it sat there, but
+that nothing failed while it did. Neither
 `test_detectors.py` nor the fixture could see them: the fixture is 442 events
 and the behaviour that broke only appears at corpus scale.
 

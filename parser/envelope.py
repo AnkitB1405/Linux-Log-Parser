@@ -54,14 +54,20 @@ from datetime import datetime
 
 # rsyslog and anything reading /dev/log prefix the PRI value, e.g. `<13>`.
 # Present on forwarded lines and absent on locally-written files, so it is
-# optional on every row rather than a row of its own.
+# optional on the three classic rows that share _TAIL rather than a row of its
+# own. RFC 5424 is the exception: that row is built separately and *requires*
+# <pri>, the version digit and a hostname.
 _PRI = r"(?:<\d{1,3}>)?"
 
 # busybox syslogd (OpenWrt, Alpine, many containers) inserts the
 # `facility.severity` pair between host and process. The severities are
-# enumerated rather than matched as `\w+\.\w+` on purpose: a loose pattern
-# would also swallow a dotted PROCESS name like `systemd.service` and then
-# demand a second process token.
+# enumerated rather than matched as `\w+\.\w+` on purpose -- but NOT for the
+# reason this comment gave for months. Tested both forms on 294 fixture lines:
+# the loose pattern does NOT lose a dotted PROCESS name like `systemd.service`,
+# because the row backtracks and hands the name back. Zero differences.
+# What the enumeration actually buys is failing closed on an unknown shape:
+# `host foo.bar baz: hi` is SKIPPED rather than parsed as severity `foo.bar`
+# plus process `baz`. Guessing a program name is worse than reading no line.
 _FACILITY = (
     r"(?:\s+\w+\.(?:emerg|alert|crit|err|error|warn|warning|notice|info|debug))?"
 )

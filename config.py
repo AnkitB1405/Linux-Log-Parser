@@ -6,10 +6,14 @@ homelab, the Kali laptop and the Metasploitable VM. None of it is true of Linux
 in general, and asserting it against a log from somewhere else produces a
 confident alert about a policy that server never had.
 
-That is not hypothetical. `unauthorized_auth_method` was the project's only
-source of false positives, and it produced one on every corpus it was not
-written for — 1 on AIT v2.1, 1 on org-x, 3 on org-y, 0 of them real — purely
-because `{"password"}` was stated as a fact rather than as a local setting.
+That is not hypothetical. `unauthorized_auth_method` was the project's most
+systematic false-positive source, and it fired on three outside corpora — 1 on
+AIT v2.1, 1 on org-x, 3 on org-y, 0 of them real — purely because
+`{"password"}` was stated as a fact rather than as a local setting. It was not
+the *only* source: AIT v2.1 also carried a false `web_scanning` and org-x a
+false `web_credential_compromise`, which is why dropping site policy alone
+moved precision 0.667 -> 0.800 and 0.333 -> 0.500 rather than to 1.000. It did
+not fire on AIT v1.1, which is also a machine the owner does not administer.
 
 WHAT BELONGS HERE: a value that would be wrong on a machine the owner does not
 administer. WHAT DOES NOT: detection thresholds (they define what a detector

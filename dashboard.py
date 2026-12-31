@@ -255,12 +255,12 @@ def build():
         doc.append('<section class="hero">')
         for ev in sorted(evaluations, key=lambda e: e["_name"]):
             raised, on_attack, precision = scored(ev)
-            role = "developed against" if ev["_name"] == "ait" else "held back"
+            role = "developed against" if ev["_name"] == "ait" else "blind at first contact"
             doc.append(f"""
     <article class="hero-card">
       <header>
         <h3>{esc(ev['_name'])}</h3>
-        <span class="pill {'held' if role == 'held back' else 'tuned'}">{role}</span>
+        <span class="pill {'tuned' if role == 'developed against' else 'held'}">{role}</span>
       </header>
       <div class="dials">
         {dial(precision, "alert precision", f"{on_attack} of {raised} alerts")}
@@ -273,12 +273,14 @@ def build():
         doc.append("</section>")
 
         doc.append(f"""
-  <p class="callout">Two of the three corpora were <b>never tuned against</b>.
-  An earlier version of this engine scored precision 1.000 / 0.800 / 0.500 on
-  these same three &mdash; the engine was fitted to one corpus and degraded on
-  data it had not seen. Closing that gap took the measurement that exposed it.
-  Floors are pinned in <code>check_scores.py</code>, which re-runs the harness
-  and fails if a score drops.</p>""")
+  <p class="callout">Two of the three corpora were <b>scored blind on first
+  contact</b> &mdash; and the first contact was bad: alert precision 0.667 and
+  0.333, step recall 0.381 and 0.100. The engine was fitted to one corpus and
+  degraded on data it had not seen. The gap has since been <b>closed by work
+  that used those corpora</b>, so the figures below are no longer blind
+  holdouts; what they measure is that the gap was found and fixed rather than
+  never existing. Floors are pinned in <code>check_scores.py</code>, which
+  re-runs the harness and fails if a score drops.</p>""")
 
     # ---- the metric split, per corpus -----------------------------------
     if evaluations:
