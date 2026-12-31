@@ -509,7 +509,7 @@ def check_envelopes():
         ("bsd",        f"Aug 19 10:09:15.247212 shadow sshd[123]: {MSG}"),
         ("bsd",        f"<13>Aug 19 10:09:15 shadow sshd[123]: {MSG}"),
         ("bsd",        f"Aug 19 10:09:15 shadow authpriv.info sshd[123]: {MSG}"),
-        ("short_full", f"Tue 2026-08-19 10:09:15 IST shadow sshd[123]: {MSG}"),
+        ("short_full", f"Wed 2026-08-19 10:09:15 IST shadow sshd[123]: {MSG}"),
     ]
 
     AWARE = {"rfc3339", "rfc5424"}

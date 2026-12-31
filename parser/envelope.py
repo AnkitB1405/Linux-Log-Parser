@@ -155,7 +155,7 @@ def _parse_bsd(stamp):
 
 def _parse_short_full(stamp):
     """
-    journald `-o short-full`: `Tue 2026-08-19 10:09:15 IST`.
+    journald `-o short-full`: `Wed 2026-08-19 10:09:15 IST`.
 
     The weekday is redundant and the zone is an ABBREVIATION, which is not
     resolvable: IST is India, Israel and Irish Standard Time, and no stdlib

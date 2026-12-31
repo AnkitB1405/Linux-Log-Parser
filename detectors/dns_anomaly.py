@@ -52,7 +52,7 @@ peers it actually talks to, over and over. Measured over the same 240,582
 lines, in the densest 1800s window per client:
 
     benign                        6 distinct reverse names (172.17.131.81,
-                                  1,766 reverse lookups of 11 names)
+                                  1,766 reverse lookups of 10 names)
     labelled scanner             20 distinct reverse names in 30 queries
 
 Only 5 clients in this corpus do reverse lookups at all, so the benign side is
