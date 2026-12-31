@@ -586,8 +586,8 @@ Current Focus:
 > | Corpus | Alert precision | Step recall |
 > |---|---|---|
 > | AIT v1.1 (developed against) | **1.000** | 0.678 (40/59) |
-> | AIT v2.1 (held back) | **1.000** | 0.571 (12/21) |
-> | org-x (held back) | **0.800** | 0.900 (9/10) |
+> | AIT v2.1 (blind at first contact) | **1.000** | 0.571 (12/21) |
+> | org-x (blind at first contact) | **0.800** | 0.900 (9/10) |
 >
 > The 2026-11-21 batch raised precision on every corpus while raising recall on
 > every corpus. That is the uncommon direction, so two caveats travel with the

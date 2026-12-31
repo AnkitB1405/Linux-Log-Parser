@@ -165,12 +165,18 @@ the format, and a file mixing formats parses line by line.
 | `bsd` | `Aug 19 10:09:15 host sshd-session[123]:` | Kali (journald `-o short`), Metasploitable (classic syslog), busybox/OpenWrt/Alpine, anything `<pri>`-prefixed |
 | `short_full` | `Wed 2026-08-19 10:09:15 IST host sshd[123]:` | journald `-o short-full` |
 
-Two modifiers are optional on every row rather than rows of their own, because
-they appear across formats: a `<pri>` prefix (present on forwarded lines,
-absent on local files) and a `facility.severity` token between host and process
-(busybox syslogd). That token's severities are **enumerated** rather than
-matched as `\w+\.\w+` — a loose pattern also swallows a dotted process name
-like `systemd.service` and then demands a second process token.
+Two modifiers are optional on the **three classic rows** that share `_TAIL`,
+rather than rows of their own, because they appear across formats: a `<pri>`
+prefix (present on forwarded lines, absent on local files) and a
+`facility.severity` token between host and process (busybox syslogd). RFC 5424
+is the exception — that row is built separately and *requires* `<pri>`, the
+version digit and a hostname. That token's severities are **enumerated** rather
+than matched as `\w+\.\w+`, but not for the reason given here for months: both
+forms were tested on 294 fixture lines and the loose one does **not** lose a
+dotted process name like `systemd.service` — the row backtracks and hands it
+back, zero differences. The enumeration buys failing closed instead, so
+`host foo.bar baz: hi` is skipped rather than read as severity `foo.bar` plus
+process `baz`.
 
 These four rows replaced two after measuring the gap: **seven real-world
 formats were silently skipped, and none were mis-parsed.** Silent skipping is

@@ -7,7 +7,7 @@ event stream that fourteen detectors read.**
 
 Pure Python standard library. No dependencies, no framework, no database.
 
-`alert precision 1.000` · `1.5M labelled events scored` · `2 of 3 corpora never tuned against`
+`alert precision 1.000` · `1.5M labelled events scored` · `2 of 3 corpora scored blind first`
 
 </div>
 
@@ -16,14 +16,18 @@ Pure Python standard library. No dependencies, no framework, no database.
 ## The result
 
 The engine is scored against **public labelled attack corpora**, not against
-its own test fixtures. Two of the three were deliberately held back and never
-tuned on.
+its own test fixtures. Two of the three were held back until first contact —
+and first contact was bad: **alert precision 0.667 and 0.333, step recall
+0.381 and 0.100.** The gaps those two runs exposed were then closed by work
+that used those corpora, so the figures below are not blind-holdout scores.
+What they show is a gap found and fixed, which is the more useful claim and
+the only one the git history supports.
 
 | Corpus | Events | Alerts | Alert precision | Step recall | Role |
 |:---|---:|---:|:---:|:---:|:---|
 | AIT Log Data Set v1.1 | 643,442 | 110 | **1.000** | 0.678 | developed against |
-| AIT Log Data Set v2.1 | 657,435 | 12 | **1.000** | 0.810 | **held back** |
-| Web Server Log Dataset, org-x | 223,508 | 10 | **0.800** | 0.900 | **held back** |
+| AIT Log Data Set v2.1 | 657,435 | 12 | **1.000** | 0.810 | blind at first contact |
+| Web Server Log Dataset, org-x | 223,508 | 10 | **0.800** | 0.900 | blind at first contact |
 
 ```bash
 python3 check_scores.py     # re-runs the harness; fails if a score drops
@@ -39,9 +43,10 @@ later.
 <br>
 
 **org-x's 0.900 is honestly 0.800.** One of the nine steps, `dir_scan`, ticks
-over on label overlap and cannot be earned. Of 53,493 identical `/1.php`
-requests, 47,502 are unlabelled and 5,989 are labelled `dir_scan` — same
-client, same request, same 302 response. The only difference is the user agent
+over on label overlap and cannot be earned. Take one exact request —
+`GET /1.php` answered 302 — which appears **27,097** times: **24,034 are
+unlabelled, 3,061 are labelled `dir_scan`**, and 2 carry a different label.
+One client address, one protocol version. The only difference is the user agent
 (uptime monitors versus a Windows browser), so the label encodes *"came from a
 Windows browser"*, which is the dataset's own rule. Earning it means flagging
 all normal Windows traffic.
@@ -66,7 +71,7 @@ POST request carries an attack label. Its precision is not comparable to
 AIT's; its value here is parse coverage on real production traffic.
 
 **A fourth corpus is excluded by decision.** The Web Server Log Dataset's
-org-y (10.4M events) is not scored: six of its ten "attack steps" are one or
+org-y (10.4M lines) is not scored: six of its ten "attack steps" are one or
 two labelled lines each — three of them the same action suffixed `_1`/`_2` —
 while a seventh is 777,978 lines, so a step recall over that mostly measures
 how many single-line steps are invisible. Its real contributions came from
@@ -250,9 +255,11 @@ captured the process name and ignored it. Pointed at a real `auth.log` — 910
 cron lines, 314 Dovecot lines, no sshd at all — it produced 1,224 events
 labelled as SSH. Worse than a parse failure, because a failure is visible.
 
-**318,116 alerts from one line that never ran.** A detector read the open
-session it needed but never removed it, so every close re-matched every open
-still in the list: 98.5% of all output, burying 4,809 correct alerts.
+**One finding, repeated 318,116 times.** Three faults in one detector: an open
+session was read but never removed, so every close re-matched every open still
+in the list; a close from a *failed* login was counted as closing a session;
+and one alert per session pair was the wrong granularity even when correct.
+98.5% of all output, burying 4,809 correct alerts.
 
 **The fix for that flood then deleted 1,752 correct answers.** A cap of 50
 alerts per type was added to make flooding impossible. Probing the uncapped
@@ -369,7 +376,7 @@ them rather than just run them:
 | `check_escape_assessment` | 4 findings on a captured privileged config, 0 on every real data-volume layout |
 | `check_docker` | health-check probes are seen and *rejected*, not merely absent |
 
-Eight of the ten fixtures are real captures. The SSH one is synthetic and was
+Nine of the ten fixtures are real captures. The SSH one is synthetic and was
 written alongside its parser, so it agrees with it by construction and cannot
 falsify it — which is why the evaluation harness exists.
 
@@ -391,7 +398,7 @@ Linux-Log-Parser/
 ├── parser/                  # ten parsers + the shared envelope + the schema
 ├── detectors/               # fourteen detectors + the registry and rate limiter
 ├── deploy/                  # collector and installer for a real machine
-├── sample_logs/             # ten fixtures, eight of them real captures
+├── sample_logs/             # ten fixtures, nine of them real captures
 ├── outputs/                 # events, alerts, statistics, dashboard, scores
 ├── screenshots/             # dashboard captures
 ├── social/                  # write-up drafts
@@ -412,9 +419,10 @@ is compared across time. This is the single dependency under a live
 operational dashboard, lateral-movement detection and any trend analysis.
 
 **Streaming instead of batch.** The whole corpus is held in memory and every
-detector rescans the full list, which puts the practical ceiling around 5M
-events per run. A windowed event buffer that evicts anything older than the
-widest window (1800s) fixes it, and is the same piece of work as following a
+detector rescans the full list. There is no measured ceiling for that — this
+file claimed "around 5M events per run" for months with nothing behind it, and
+org-y's 10.4M-line run contradicts it. A windowed event buffer that evicts
+anything older than the widest window (1800s) fixes the design regardless, and is the same piece of work as following a
 live log rather than reading it once.
 
 **A detector that reads `ids_alert`.** The Suricata parser produces events

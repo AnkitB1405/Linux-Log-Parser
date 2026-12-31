@@ -975,9 +975,13 @@ caught up with three months of work.
   `Wed 2026-08-19 10:09:15 IST`, and `IST` is India, Israel *and* Irish
   Standard Time. No stdlib call resolves an abbreviation, and guessing shifts
   every timestamp by hours — silently. Dropped rather than guessed.
-- **The facility severities are enumerated, not `\w+\.\w+`.** A loose pattern
-  also swallows a dotted *process* name like `systemd.service` and then demands
-  a second process token. A tighter pattern is a safer pattern.
+- **The facility severities are enumerated, not `\w+\.\w+`** — though not for
+  the reason recorded here for months. Both forms were tested against 294
+  fixture lines and the loose one does **not** lose a dotted *process* name
+  like `systemd.service`: the row backtracks and hands the name back, with zero
+  differences. What the enumeration actually buys is failing closed — `host
+  foo.bar baz: hi` is *skipped* rather than read as severity `foo.bar` plus
+  process `baz`. Guessing a program name is worse than reading no line.
 - **macOS unified logging is deliberately unsupported.** No Mac in this fleet,
   and its layout shares nothing with syslog. It stays unparsed rather than
   half-parsed — the cheapest correct answer is often "no".
@@ -1110,10 +1114,15 @@ headline detector gap. It has **no `execve` anywhere** in either audit slice —
 one grep hit, a man-page path — and it was already on `RECON_COMMANDS`. The
 figure conflated *a parser read some line labelled with this step* with *a
 parser read the command*. The real ceiling is 0.678 and it was reached; of the
-19 steps still uncited, 7 are shell builtins (a builtin never `execve`s, so no
-record can exist at any volume), 5 are label noise whose audit groups contain
-only Dovecot traffic that fell inside the attack window, and 7 are coverage
-gaps. None can be bought without false positives.
+19 steps still uncited, **5 are coverage gaps** (nothing parsed at all:
+`webshell-pwd` 47 labelled lines, `cd-tmp` 20, `uname-a` 2, `cat-meminfo` 1,
+`cat-fstab` 1) and **14 are detection gaps** (parsed but never cited, the most
+parsed being `vrfy` at 343 of 3,187 labelled). Cutting the same 19 by cause
+rather than by mechanism: 7 are shell builtins (a builtin never `execve`s, so
+no record can exist at any volume) — but those 7 are **not a third bucket**,
+they straddle both, 2 in coverage and 5 in detection. An earlier version of
+this file reported a 7/5/7 partition; the coverage figure was 5, not 7. None
+can be bought without false positives.
 
 **Two negative results are worth more than the coverage numbers that came with
 them.** The mail parser reached coverage 1.000 and newly detected **nothing** —
@@ -1138,9 +1147,13 @@ second job world-restricting a webshell directory. PAM's view of both is
 `session opened for user root`.
 
 **A label that is learnable and worthless.** org-x's `dir_scan` step appears
-detected but cannot be earned honestly: of 53,493 identical `/1.php` requests,
-47,502 are unlabelled and 5,989 are labelled `dir_scan` — same client, same
-request, same 302. The only difference is the user agent. The label encodes
+detected but cannot be earned honestly. Recounted 2026-12-31, because the
+figures this file carried (53,493 / 47,502) were 2 short of their own total and
+counted 5,374 Apache *error*-log lines as requests: take one exact request,
+`GET /1.php` answered 302, and it appears **27,097** times — **24,034
+unlabelled, 3,061 labelled `dir_scan`**, 2 carrying `sql_injection_attempt`.
+One client address, one protocol version. The only difference is the user
+agent. The label encodes
 "came from a Windows browser", which is the dataset's own YAML rule, so
 earning it means flagging all normal Windows traffic. Honest org-x step recall
 is 0.800, not 0.900.
@@ -1439,15 +1452,15 @@ list. Each is a next step with a reason, not a gap.
 **Current phase:** Phases 0, 1, 4 and 7 complete; Phase 2 (Parsers) 95% — the collector ships in `deploy/`, deliberately outside the reproducible run; Phase 3 (Detection) 90%; Phase 5 (Outputs) 60%; Phase 11 (Evaluation) 90%
 
 **Current focus:**
-> **Ten parsers, fourteen detectors**, scored against three public labelled corpora, two of which were never tuned against.
+> **Ten parsers, fourteen detectors**, scored against three public labelled corpora, two of which were scored blind on first contact — and then used to close the gaps that first contact exposed.
 >
 > | Corpus | Alert precision | Step recall |
 > |---|---|---|
 > | AIT v1.1 (developed against) | **1.000** | 0.678 — the corpus ceiling |
-> | AIT v2.1 (held back) | **1.000** | 0.810 |
-> | org-x (held back) | **0.800** | 0.900, honestly 0.800 |
+> | AIT v2.1 (blind at first contact) | **1.000** | 0.810 |
+> | org-x (blind at first contact) | **0.800** | 0.900, honestly 0.800 |
 >
-> Floors are pinned in `check_scores.py`, which re-runs the harness and fails if a score drops. That exists because suppression logic twice silently moved the headline number and both times it was found by hand, weeks later.
+> Floors are pinned in `check_scores.py`, which re-runs the harness and fails if a score drops. That exists because suppression logic twice silently moved the headline number and both times it was found by hand rather than by a test. (The per-type cap lasted four days, 2026-10-31 to 2026-11-04 — the point is not how long it sat there, but that nothing failed while it did.)
 >
 > The old headline — precision descending 1.000 / 0.800 / 0.500 across corpora — has been **closed** by the work that measurement identified. What remains is near-uniform precision with the honest caveats moved into the recall column.
 

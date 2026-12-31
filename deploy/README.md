@@ -90,8 +90,10 @@ EXPECTED_PRIVILEGE      = {"portainer": {"docker_socket"}}
 
 **If you use SSH keys, the first one will raise `high` on every single
 login.** That exact mistake — stating local policy as universal fact — was
-this engine's only source of false positives on foreign data, which is why the
-values live in one file with `config.foreign_logs()` next to them.
+this engine's most systematic source of false positives on foreign data,
+firing on three outside corpora, which is why the values live in one file with
+`config.foreign_logs()` next to them. (Not its *only* source: dropping site
+policy moved precision 0.667 -> 0.800 and 0.333 -> 0.500, not to 1.000.)
 
 Two detector thresholds also deserve a look before you deploy:
 
